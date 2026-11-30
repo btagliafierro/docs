@@ -11,10 +11,10 @@
         <link rel="canonical" href="https://btagliafierro.github.io/docs/benchmarks/dambreak_3d/">
       
       
-        <link rel="prev" href="../dambreak_2d/">
+        <link rel="prev" href="../sloshing/">
       
       
-        <link rel="next" href="../sloshing/">
+        <link rel="next" href="../wave_generation/">
       
       
         
@@ -1468,8 +1468,6 @@
       
         
       
-        
-      
     
     
     
@@ -1542,6 +1540,34 @@
     
   
     Dambreak 2D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sloshing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sloshing Tank
   
 
     
@@ -2003,34 +2029,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../sloshing/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Sloshing Tank
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../wave_generation/" class="md-nav__link">
         
   
@@ -2067,34 +2065,6 @@
     
   
     Wave Run-up
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../dambreak_debris/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Dambreak Debris
   
 
     
@@ -4350,7 +4320,7 @@ Reading this file for reference is allowed.
 </p>
 
 <p>This benchmark is a 3-D dambreak with an obstacle. A rectangular column of water, held at rest, is released at <span class="arithmatex">\(t=0\)</span>, and it collapses under gravity. The water flows and runs along the tank, hitting a fixed box downstream, and running over the obstacle. The water level is measured at four gauge positions and the pressure is sampled at eight sensors on the obstacle; a final comparison is presented against the experimental data of <a href="#SPHERIC_Test02">SPHERIC Benchmark Test 02</a>.</p>
-<p>The case is supplied in <code>examples/benchmarks/01_Dambreak</code>. This page explains its configuration in detail, and in particular how the geometry is placed with respect to the particle grid.</p>
+<p>The case is supplied in <code>examples/benchmarks/02_Dambreak</code>. This page explains its configuration in detail, and in particular how the geometry is placed with respect to the particle grid.</p>
 <div class="admonition abstract">
 <p class="admonition-title">What's Covered in This Tutorial</p>
 <ul>
@@ -4363,7 +4333,13 @@ Reading this file for reference is allowed.
 </ul>
 <p>The general idea is also summarized in <a href="../../getting_started/advanced/#aligning-geometry-with-the-particle-grid">Aligning geometry with the particle grid</a>.</p>
 </div>
-<p><strong>Video: To be updated.</strong></p>
+<figure id="fig-video" style="text-align: center;">
+  <a href="../../assets/images/benchmarks/dambreak_3d.gif" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/images/benchmarks/dambreak_3d.gif" alt="Simulation of the Dambreak 3D case." loading="lazy" style="width: 150%; max-width: 1300px; height: auto;">
+  </a>
+  <figcaption>Dambreak 3D.</figcaption>
+</figure>
+
 <h2 id="case-configuration">Case configuration<a class="headerlink" href="#case-configuration" title="Link to this heading">&para;</a></h2>
 <h3 id="physical-setup">Physical setup<a class="headerlink" href="#physical-setup" title="Link to this heading">&para;</a></h3>
 <figure id="fig-setup" style="text-align: center;">
@@ -4427,26 +4403,27 @@ Reading this file for reference is allowed.
 <h2 id="geometry-definition">Geometry definition<a class="headerlink" href="#geometry-definition" title="Link to this heading">&para;</a></h2>
 <h3 id="real-dimensions-and-particle-spacing">Real dimensions and particle spacing<a class="headerlink" href="#real-dimensions-and-particle-spacing" title="Link to this heading">&para;</a></h3>
 <p>All dimensions are defined once, as constants in <code>case/casedef/geometry/predefinition</code>:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">waterHeight=</span><span class="s">&quot;0.55&quot;</span><span class="w"> </span><span class="na">_rem=</span><span class="s">&quot;Water level&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">waterLength=</span><span class="s">&quot;1.228&quot;</span><span class="w"> </span><span class="na">_rem=</span><span class="s">&quot;Water column length (test case definition)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">timeMax=</span><span class="s">&quot;7.40&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">timeOut=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">domainDown=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">domainUp=</span><span class="s">&quot;1.228+1.248+0.744&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">domainBeach=</span><span class="s">&quot;domainUp&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">domainWidthY=</span><span class="s">&quot;1.00&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">domainHeight=</span><span class="s">&quot;1.00&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">BoxPosX=</span><span class="s">&quot;1.228+1.248&quot;</span><span class="w"> </span><span class="na">_rem=</span><span class="s">&quot;Centre of the box in x&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">BoxPosY=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">_rem=</span><span class="s">&quot;Centre of the box in y&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">BoxPosZ=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">_rem=</span><span class="s">&quot;Base of the box&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">BoxLength=</span><span class="s">&quot;0.161&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">BoxWidth=</span><span class="s">&quot;0.403&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">BoxHeight=</span><span class="s">&quot;0.161&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">Dp=</span><span class="s">&quot;BoxLength/20&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">Dpm=</span><span class="s">&quot;Dp/2&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cm">&lt;!-- general inputs --&gt;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">waterHeight=</span><span class="s">&quot;0.55&quot;</span><span class="w"> </span><span class="na">_rem=</span><span class="s">&quot;Water level&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">waterLength=</span><span class="s">&quot;1.228&quot;</span><span class="w"> </span><span class="na">_rem=</span><span class="s">&quot;Water column length (test case definition)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">timeMax=</span><span class="s">&quot;7.40&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">timeOut=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="cm">&lt;!-- tank size --&gt;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">domainDown=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">domainUp=</span><span class="s">&quot;1.228+1.248+0.744&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">domainBeach=</span><span class="s">&quot;domainUp&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">domainWidthY=</span><span class="s">&quot;1.00&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">domainHeight=</span><span class="s">&quot;1.00&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="cm">&lt;!-- obstacle definition --&gt;</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">BoxPosX=</span><span class="s">&quot;1.228+1.248&quot;</span><span class="w"> </span><span class="na">_rem=</span><span class="s">&quot;Centre of the box in x&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">BoxPosY=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">_rem=</span><span class="s">&quot;Centre of the box in y&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">BoxPosZ=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">_rem=</span><span class="s">&quot;Base of the box&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">BoxLength=</span><span class="s">&quot;0.161&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">BoxWidth=</span><span class="s">&quot;0.403&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">BoxHeight=</span><span class="s">&quot;0.161&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="cm">&lt;!-- particle size --&gt;</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">Dp=</span><span class="s">&quot;BoxLength/20&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">Dpm=</span><span class="s">&quot;Dp/2&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
 <p><strong>Real dimensions</strong>: the tank length is written as the sum of the three distances given in the test description (1.228 + 1.248 + 0.744 = 3.22 m), and the obstacle center as 1.228 + 1.248 = 2.476 m, so that you can track them back to Figure 1.</p>
 <p><strong>Variables</strong>: <code>Dp</code> is the particle spacing, taken as <code>BoxLength/20</code> = 0.00805 m, so that the obstacle is 20 particles long and high. We define the <code>Dpm</code> as the half spacing, which we use in almost every position below. The expressions are evaluated by the expression solver implemented in GenCase.</p>
@@ -4574,9 +4551,10 @@ Reading this file for reference is allowed.
 <p>Only the side wall at <span class="arithmatex">\(y=+0.50\)</span> moves, by 1.8 mm. With a different <code>Dp</code>, a different wall may move, always by less than Dp/2.</p>
 <h3 id="exact-position-with-freedraw">Exact position with FreeDraw<a class="headerlink" href="#exact-position-with-freedraw" title="Link to this heading">&para;</a></h3>
 <p>The obstacle is positioned using a different procedure:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">Boxpx1=</span><span class="s">&quot;DefBoxpx+Dpm&quot;</span><span class="w"> </span><span class="na">Boxpx2=</span><span class="s">&quot;roundpos(DefBoxpx+DefBoxsx-Dpm,Boxpx1,Dp)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">Boxpy1=</span><span class="s">&quot;DefBoxpy+Dpm&quot;</span><span class="w"> </span><span class="na">Boxpy2=</span><span class="s">&quot;roundpos(DefBoxpy+DefBoxsy-Dpm,Boxpy1,Dp)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">Boxpz2=</span><span class="s">&quot;DefBoxpz+DefBoxsz-Dpm&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="w"> </span><span class="cm">&lt;!-- offsets --&gt;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">Boxpx1=</span><span class="s">&quot;DefBoxpx+Dpm&quot;</span><span class="w"> </span><span class="na">Boxpx2=</span><span class="s">&quot;roundpos(DefBoxpx+DefBoxsx-Dpm,Boxpx1,Dp)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">Boxpy1=</span><span class="s">&quot;DefBoxpy+Dpm&quot;</span><span class="w"> </span><span class="na">Boxpy2=</span><span class="s">&quot;roundpos(DefBoxpy+DefBoxsy-Dpm,Boxpy1,Dp)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">Boxpz2=</span><span class="s">&quot;DefBoxpz+DefBoxsz-Dpm&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
 <p><strong>Near faces</strong>: <code>Boxpx1</code> and <code>Boxpy1</code> are the first obstacle layer, exactly Dp/2 inside the real front face and side. They are not rounded to the lattice of the tank.</p>
 <p><strong>Far faces</strong>: <code>roundpos(..., Boxpx1, Dp)</code> uses <code>Boxpx1</code> as the origin, so that <code>Boxpx2</code> is a whole number of spacings away from <code>Boxpx1</code>. The obstacle particles then form a regular lattice of their own, independent of the fluid lattice. The top layer <code>Boxpz2</code> is exactly Dp/2 below the real top.</p>
@@ -4786,11 +4764,11 @@ Reading this file for reference is allowed.
 <p>The walls and the obstacle use <strong>mDBC</strong> with zero tangential velocity on the boundary particles (<code>V0</code>), and the <strong>no-penetration</strong> option, which stops fluid particles from crossing the walls during the impact. The time integration uses the <strong>symplectic</strong> scheme, and the kernel is Wendland C2.</p>
 <h3 id="viscosity">Viscosity<a class="headerlink" href="#viscosity" title="Link to this heading">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ViscoTreatment&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;ART&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Viscosity formulation: LAM:Laminar, ART:Artificial (default=LAM)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Visco&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;#1e-6*10/(CoefSound*H)&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Viscosity value. Typically 0.01 for Artificial and 1e-6 m^2/s (water kinematic viscosity) for Laminar&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Visco&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;#1e-6*10/(H*CoefSound*sqrt(9.81*waterHeight))&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Viscosity value. Typically 0.01 for Artificial and 1e-6 m^2/s (water kinematic viscosity) for Laminar&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ViscoBoundFactor&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Multiply viscosity value with boundary (default=1)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Turbulence&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;NO&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Turbulence model: NO:None, SPS:Sub-particle scale (default=NO)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
-<p><strong>Viscosity</strong>: artificial viscosity, with the coefficient computed from the kinematic viscosity of water, 10⁻⁶ m²/s, using <code>CoefSound</code> and the smoothing length <code>H</code> from <code>&lt;constantsdef&gt;</code>, so that it follows any change of <code>coefsound</code> or <code>Dp</code>. With the values of this case, it evaluates to <span class="arithmatex">\(\alpha = 2.8\times10^{-5}\)</span>. <code>ViscoBoundFactor=1</code> applies the same viscosity between fluid and walls.</p>
+<p><strong>Viscosity</strong>: artificial viscosity, with the coefficient computed from the kinematic viscosity of water, 10⁻⁶ m²/s, using the relation <span class="arithmatex">\(\nu = \alpha\,h\,c/10\)</span> of artificial viscosity in 3D, with the smoothing length <code>H</code> and the speed of sound, <code>CoefSound</code> times <span class="arithmatex">\(\sqrt{g\,h}\)</span> with the water height <code>waterHeight</code> (46 m/s). It follows any change of <code>coefsound</code>, <code>Dp</code>, or the water height. With the values of this case, it evaluates to <span class="arithmatex">\(\alpha = 1.2\times10^{-5}\)</span>. <code>ViscoBoundFactor=1</code> applies the same viscosity between fluid and walls.</p>
 <h3 id="density-diffusion-and-shifting">Density diffusion and shifting<a class="headerlink" href="#density-diffusion-and-shifting" title="Link to this heading">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DensityDT&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;FO&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Density Diffusion Term: NO:None, FO:Fourtakas (default=NO)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DensityDTvalue&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.10&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;DDT value (default=0.1)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4802,12 +4780,17 @@ Reading this file for reference is allowed.
 <p><strong>Density diffusion</strong>: the Fourtakas formulation with coefficient 0.10 smooths the pressure field (<a href="#Fourtakas_2019">Fourtakas et al., 2019</a>).</p>
 <p><strong>Shifting</strong>: standard shifting, ignoring the boundary particles, with the 3-D free-surface threshold 2.75.</p>
 <h3 id="time-step-output-and-domain">Time step, output, and domain<a class="headerlink" href="#time-step-output-and-domain" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtIni&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;#2*Dp/1500&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Initial time step. Use 0 to default use (default=h/speedsound)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;CoefDtMin&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.001&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient to calculate minimum time step dtmin=coefdtmin*h/speedsound (default=0.05)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;TimeMax&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;#timeMax&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Time of simulation&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;TimeOut&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;#timeOut&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Time out data&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;RhopOutMin&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;700&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Minimum density valid (default=700)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;RhopOutMax&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1300&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Maximum density valid (default=1300)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;CoefDtMin&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.001&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient to calculate minimum time step dtmin=coefdtmin*h/speedsound (default=0.05)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtIni&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Initial time step. Use 0 to default use (default=h/speedsound)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtMin&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Minimum time step. Use 0 to default use (default=coefdtmin*h/speedsound)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtFixed&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Fixed Dt value. Use 0 to disable (default=disabled)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtFixedFile&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;NONE&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Dt values are loaded from file. Use NONE to disable (default=disabled)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;milliseconds (ms)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtAllParticles&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;N&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Velocity of all the particles is used to calculate DT. Y:All, N:Only fluid/floating (default=N)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;TimeMax&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;#timeMax&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Time of simulation&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;TimeOut&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;#timeOut&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Time out data&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;TimeOutExtra&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.05&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;RhopOutMin&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;700&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Minimum density valid (default=700)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;RhopOutMax&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1300&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Maximum density valid (default=1300)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
 <div class="highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nt">&lt;simulationdomain</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Defines domain of simulation (default=Uses minimum and maximum position of the generated particles)&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="nt">&lt;posmin</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;default&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;default&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;default&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;e.g.: x=0.5, y=default-1, z=default-10%&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4815,12 +4798,12 @@ Reading this file for reference is allowed.
 </span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="nt">&lt;/simulationdomain&gt;</span>
 </span></code></pre></div>
 <p><strong>Duration and output</strong>: the simulation runs for 7.40 s and saves the particles every 0.01 s, in double precision (<code>SavePosDouble=Y</code>).</p>
-<p><strong>Time step</strong>: is computed automatically at every step. <code>DtIni</code> sets the initial time step to 2·Dp/1500, and <code>CoefDtMin=0.001</code> sets the minimum value.</p>
+<p><strong>Time step</strong>: is computed automatically at every step. <code>DtIni=0</code> uses the default initial time step, <span class="arithmatex">\(h\)</span> divided by the speed of sound, and <code>CoefDtMin=0.001</code> sets the minimum value.</p>
 <p><strong>Excluded particles</strong>: a fluid particle whose density leaves the range 700–1300 kg/m³ is removed from the simulation, with a warning. Particles that leave the domain are removed in the same way.</p>
 <p><strong>Domain</strong>: <code>default</code> determines the solver domain as the box around all the generated particles, in this case, up to the top of the walls at <span class="arithmatex">\(z=1.00\)</span> m. The tank is open at the top, so any particle that goes higher than that is excluded from the simulation.</p>
 <h2 id="running-the-simulation">Running the simulation<a class="headerlink" href="#running-the-simulation" title="Link to this heading">&para;</a></h2>
 <h3 id="input-files">Input files<a class="headerlink" href="#input-files" title="Link to this heading">&para;</a></h3>
-<p>Work in <code>examples/benchmarks/01_Dambreak/</code>:</p>
+<p>Work in <code>examples/benchmarks/02_Dambreak/</code>:</p>
 <table>
 <thead>
 <tr>
@@ -4862,13 +4845,18 @@ Reading this file for reference is allowed.
 </span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">set</span> <span class="nv">dirout</span><span class="p">=</span><span class="nv">%name%</span>_out
 </span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="k">set</span> <span class="nv">diroutdata</span><span class="p">=</span><span class="nv">%dirout%</span>\data
 </span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>
-</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="k">set</span> <span class="nv">dirbin</span><span class="p">=</span>../../../bin/windows
-</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="k">set</span> <span class="nv">gencase</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/GenCase_win64.exe&quot;</span>
-</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="k">set</span> <span class="nv">dualsphysicsgpu</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/DualSPHysics6.0_win64.exe&quot;</span>
-</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="k">set</span> <span class="nv">partvtk</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/PartVTK_win64.exe&quot;</span>
-</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="k">set</span> <span class="nv">partvtkout</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/PartVTKOut_win64.exe&quot;</span>
-</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="k">set</span> <span class="nv">measuretool</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/MeasureTool_win64.exe&quot;</span>
-</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="k">set</span> <span class="nv">isosurface</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/IsoSurface_win64.exe&quot;</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1">rem Defines executable paths.</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="k">set</span> <span class="nv">dirbin</span><span class="p">=</span>../../../bin/windows
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="k">set</span> <span class="nv">gencase</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/GenCase_win64.exe&quot;</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="k">set</span> <span class="nv">dualsphysicscpu</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/DualSPHysics6.0CPU_win64.exe&quot;</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="k">set</span> <span class="nv">dualsphysicsgpu</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/DualSPHysics6.0_win64.exe&quot;</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="k">set</span> <span class="nv">boundaryvtk</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/BoundaryVTK_win64.exe&quot;</span>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a><span class="k">set</span> <span class="nv">partvtk</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/PartVTK_win64.exe&quot;</span>
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a><span class="k">set</span> <span class="nv">partvtkout</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/PartVTKOut_win64.exe&quot;</span>
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a><span class="k">set</span> <span class="nv">measuretool</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/MeasureTool_win64.exe&quot;</span>
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a><span class="k">set</span> <span class="nv">computeforces</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/ComputeForces_win64.exe&quot;</span>
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a><span class="k">set</span> <span class="nv">isosurface</span><span class="p">=</span><span class="s2">&quot;</span><span class="nv">%dirbin%</span><span class="s2">/IsoSurface_win64.exe&quot;</span>
 </span></code></pre></div>
 <div class="highlight"><span class="filename">wDambreak_win64_GPU.bat</span><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1">rem Executes GenCase to create initial files for simulation.</span>
 </span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="nv">%gencase%</span> <span class="nv">%name%</span>_Def <span class="nv">%dirout%</span>/<span class="nv">%name%</span> -save:all
@@ -4926,8 +4914,9 @@ Reading this file for reference is allowed.
 </span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="nv">%measuretool%</span> -dirdata <span class="nv">%diroutdata%</span> -points elevation.txt -onlytype:-all,+fluid -elevation:0.5 -savecsv <span class="nv">%dirout2%</span>/SurfaceElevation
 </span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="k">if</span> <span class="k">not</span> <span class="s2">&quot;</span><span class="nv">%ERRORLEVEL%</span><span class="s2">&quot;</span> <span class="o">==</span> <span class="s2">&quot;0&quot;</span> <span class="k">goto</span> <span class="nl">fail</span>
 </span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>
-</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="nv">%measuretool%</span> -dirdata <span class="nv">%diroutdata%</span> -points elevation.txt -onlytype:-all,+fluid -elevation:0.5 -hvars:+depthfirst -savecsv <span class="nv">%dirout2%</span>/WaterColumn
-</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="k">if</span> <span class="k">not</span> <span class="s2">&quot;</span><span class="nv">%ERRORLEVEL%</span><span class="s2">&quot;</span> <span class="o">==</span> <span class="s2">&quot;0&quot;</span> <span class="k">goto</span> <span class="nl">fail</span>
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="c1">rem Executes MeasureTool to export the selected measurements to CSV files.</span>
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="nv">%measuretool%</span> -dirdata <span class="nv">%diroutdata%</span> -points elevation.txt -onlytype:-all,+fluid -elevation:0.5 -hvars:+depthfirst -savecsv <span class="nv">%dirout2%</span>/WaterColumn
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="k">if</span> <span class="k">not</span> <span class="s2">&quot;</span><span class="nv">%ERRORLEVEL%</span><span class="s2">&quot;</span> <span class="o">==</span> <span class="s2">&quot;0&quot;</span> <span class="k">goto</span> <span class="nl">fail</span>
 </span></code></pre></div>
 <p><strong>MeasureTool</strong>: <code>-elevation:0.5</code> takes the free surface where the kernel sum of the fluid drops below 0.5. The second call adds <code>-hvars:+depthfirst</code>, the first fluid depth from the bottom of each line.</p>
 <h3 id="pressures-at-p1p8">Pressures at P1–P8<a class="headerlink" href="#pressures-at-p1p8" title="Link to this heading">&para;</a></h3>
@@ -5002,8 +4991,9 @@ Reading this file for reference is allowed.
 </tbody>
 </table>
 <p>All eight points are 2/3·Dp (0.0054 m) above the sensor heights, which places P5–P8 just above the top face, in the fluid. The position <span class="arithmatex">\(y\)</span> = −0.0255 m is 0.176 m away from the side of the obstacle, as in the test description.</p>
-<div class="highlight"><span class="filename">wDambreak_win64_GPU.bat</span><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nv">%measuretool%</span> -dirdata <span class="nv">%diroutdata%</span> -points pressure_points.txt -onlytype:-all,+fluid -vars:-all,+press -kcusedummy:0 -kclimit:0.01 -savecsv <span class="nv">%dirout2%</span>/Pressure
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="k">if</span> <span class="k">not</span> <span class="s2">&quot;</span><span class="nv">%ERRORLEVEL%</span><span class="s2">&quot;</span> <span class="o">==</span> <span class="s2">&quot;0&quot;</span> <span class="k">goto</span> <span class="nl">fail</span>
+<div class="highlight"><span class="filename">wDambreak_win64_GPU.bat</span><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1">rem Executes MeasureTool to export the selected measurements to CSV files.</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="nv">%measuretool%</span> -dirdata <span class="nv">%diroutdata%</span> -points pressure_points.txt -onlytype:-all,+fluid -vars:-all,+press -kcusedummy:0 -kclimit:0.01 -savecsv <span class="nv">%dirout2%</span>/Pressure
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="k">if</span> <span class="k">not</span> <span class="s2">&quot;</span><span class="nv">%ERRORLEVEL%</span><span class="s2">&quot;</span> <span class="o">==</span> <span class="s2">&quot;0&quot;</span> <span class="k">goto</span> <span class="nl">fail</span>
 </span></code></pre></div>
 <p><strong>MeasureTool</strong>: <code>-vars:-all,+press</code> exports only the pressure, interpolated from the fluid particles. <code>-kclimit:0.01</code> sets the minimum kernel sum for applying the kernel correction, and <code>-kcusedummy:0</code> disables the dummy value when the correction is not applied.</p>
 <h3 id="surface-visualization">Surface visualization<a class="headerlink" href="#surface-visualization" title="Link to this heading">&para;</a></h3>
@@ -5072,7 +5062,7 @@ Reading this file for reference is allowed.
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../dambreak_2d/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Dambreak 2D">
+          <a href="../sloshing/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Sloshing Tank">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -5082,20 +5072,20 @@ Reading this file for reference is allowed.
                 Previous
               </span>
               <div class="md-ellipsis">
-                Dambreak 2D
+                Sloshing Tank
               </div>
             </div>
           </a>
         
         
           
-          <a href="../sloshing/" class="md-footer__link md-footer__link--next" aria-label="Next: Sloshing Tank">
+          <a href="../wave_generation/" class="md-footer__link md-footer__link--next" aria-label="Next: Wave Generation">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Sloshing Tank
+                Wave Generation
               </div>
             </div>
             <div class="md-footer__button md-icon">

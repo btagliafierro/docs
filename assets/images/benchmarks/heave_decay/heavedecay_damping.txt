@@ -1,0 +1,4 @@
+| | Damped period [s] | Linear damping ratio $\zeta$ [-] | Quadratic damping $c$ [1/m] | Half cycles |
+| --- | ---: | ---: | ---: | ---: |
+| Experiment | 0.879 | 0.0139 | 2.259 | 10 |
+| DualSPHysics | 0.865 | 0.0496 | 0.000 | 12 |

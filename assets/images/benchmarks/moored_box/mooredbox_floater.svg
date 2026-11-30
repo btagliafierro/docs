@@ -268,21 +268,18 @@
 <line x1="42.0" y1="434.0" x2="42.0" y2="162.0" stroke="#8a94a3" stroke-width="1.6" marker-start="url(#a)" marker-end="url(#a)" opacity="1.0"/>
 <text x="36.0" y="303.0" font-size="13" fill="#8a94a3" text-anchor="end" font-weight="normal">8·Dp</text>
 <circle cx="742.0" cy="70.0" r="10.0" fill="#f2a541" stroke="none" stroke-width="0" opacity="1.0"/>
-<text x="766.0" y="75.2" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">box particles (mk 50)</text>
+<text x="766.0" y="75.2" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">Box particles</text>
 <circle cx="742.0" cy="106.0" r="10.0" fill="#4c8bf5" stroke="none" stroke-width="0" opacity="1.0"/>
-<text x="766.0" y="111.2" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">fluid particles</text>
+<text x="766.0" y="111.2" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">Fluid particles</text>
 <circle cx="742.0" cy="142.0" r="3.2" fill="#8a94a3" stroke="none" stroke-width="0" opacity="1.0"/>
-<text x="766.0" y="147.2" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">lattice nodes</text>
+<text x="766.0" y="147.2" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">Lattice nodes</text>
 <line x1="732.0" y1="178.0" x2="754.0" y2="178.0" stroke="#9b7bea" stroke-width="4" opacity="1.0"/>
-<text x="766.0" y="183.2" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">box faces (hdp)</text>
+<text x="766.0" y="183.2" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">Box faces (hdp)</text>
 <line x1="732.0" y1="214.0" x2="754.0" y2="214.0" stroke="#2fb36b" stroke-width="2.5" stroke-dasharray="6 4" opacity="1.0"/>
-<text x="766.0" y="219.2" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">nominal box</text>
+<text x="766.0" y="219.2" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">Nominal box</text>
 <circle cx="742.0" cy="250.0" r="7.0" fill="#e8574a" stroke="#8a94a3" stroke-width="1.5" opacity="1.0"/>
-<text x="766.0" y="255.0" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">fairleads</text>
+<text x="766.0" y="255.0" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">Fairleads</text>
 <circle cx="742.0" cy="286.0" r="8.0" fill="none" stroke="#8a94a3" stroke-width="2.5" opacity="1.0"/>
-<text x="766.0" y="291.0" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">center of gravity</text>
-<text x="732.0" y="340.0" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">Section through the box, normal to y. The</text>
-<text x="732.0" y="359.5" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">faces are rounded to an integer number of</text>
-<text x="732.0" y="379.0" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">spacings from the origin, so they lie halfway</text>
-<text x="732.0" y="398.5" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">between nodes: 12 × 12 × 8 particles.</text>
+<text x="766.0" y="291.0" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal">Center of gravity</text>
+<text x="732.0" y="340.0" font-size="15" fill="#8a94a3" text-anchor="start" font-weight="normal"></text>
 </svg>
