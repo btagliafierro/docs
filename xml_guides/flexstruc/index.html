@@ -91,6 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
+  Last updated: 01 December 2026, 14:17 UTC.
 
           </div>
           
@@ -2584,6 +2585,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#time-stepping-and-riemann-stabilisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time stepping and Riemann stabilisation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Time stepping and Riemann stabilisation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#staggered-time-stepping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Staggered time stepping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#riemann-stabilisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riemann stabilisation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#constitutive-models-and-dimensional-assumptions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2734,15 +2774,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#additional-current-controls-and-limits" class="md-nav__link">
+  <a href="#implementation-limits" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Additional current controls and limits
+        Implementation limits
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Additional current controls and limits">
+    <nav class="md-nav" aria-label="Implementation limits">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2766,6 +2806,17 @@
     <span class="md-ellipsis">
       
         Full Flexible Structures XML format reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
       
     </span>
   </a>
@@ -3960,6 +4011,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#time-stepping-and-riemann-stabilisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time stepping and Riemann stabilisation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Time stepping and Riemann stabilisation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#staggered-time-stepping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Staggered time stepping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#riemann-stabilisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riemann stabilisation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#constitutive-models-and-dimensional-assumptions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4110,15 +4200,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#additional-current-controls-and-limits" class="md-nav__link">
+  <a href="#implementation-limits" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Additional current controls and limits
+        Implementation limits
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Additional current controls and limits">
+    <nav class="md-nav" aria-label="Implementation limits">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4142,6 +4232,17 @@
     <span class="md-ellipsis">
       
         Full Flexible Structures XML format reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
       
     </span>
   </a>
@@ -4224,12 +4325,12 @@
 
 <p><em>Total Lagrangian SPH structural dynamics, material models, clamps and fluid–structure interaction in DualSPHysics v6.</em></p>
 <h2 id="scope-and-structural-formulation">Scope and structural formulation<a class="headerlink" href="#scope-and-structural-formulation" title="Link to this heading">&para;</a></h2>
-<p>The Flexible Structures functionality represents deformable solids using a <strong>Total Lagrangian SPH (TL-SPH)</strong> formulation integrated into DualSPHysics. Structural particles carry the displacement, velocity and deformation of the solid. When fluid is present, the fluid treats the structure as a moving boundary and the structural dynamics responds to the fluid loading. This supports structural-only configurations as well as flexible fluid–structure interaction (FSI).</p>
+<p>The Flexible Structures functionality represents deformable solids using a <strong>Total Lagrangian SPH (TL-SPH)</strong> formulation integrated into DualSPHysics. Structural particles represent material points of the solid, tracking their displacement and velocity, with local deformation characterised by the deformation gradient. When fluid is present, the fluid treats the structure as a moving boundary and the structural dynamics responds to the fluid loading. This supports structural-only configurations as well as flexible fluid–structure interaction (FSI).</p>
 <p>This page documents the <code>flexstrucs</code> functionality. Its structural model is an internal particle formulation, distinct from the partitioned SPH–FEA coupling through ChronoFEA. It does not require a beam mesh, beam-node declarations or a Chrono mechanical link to compute the deformation described here. A constitutive model number under <code>flexstrucbody</code> must not be interpreted as a ChronoFEA element type. The two approaches are complementary modelling choices, rather than interchangeable XML interfaces.</p>
-<p>The formulation is described by J. O'Connor and B. D. Rogers, <em>Journal of Fluids and Structures</em> (2021). Three parts of the documented method are particularly relevant to configuration:</p>
+<p>The formulation is described by <a href="#references">O’Connor and Rogers (2021)</a>. Three parts of the documented method are particularly relevant to configuration:</p>
 <ul>
 <li>A material reference frame describes the solid relative to its initial configuration. Structural neighbour pairs and reference gradients use that configuration; the formulation addresses the tensile-instability problems associated with conventional solid SPH treatments.</li>
-<li>Kernel correction restores linear consistency near geometric boundaries, where a truncated particle neighbourhood would otherwise affect the structural approximation.</li>
+<li>Kernel correction restores linear consistency in the reference configuration, including near geometric boundaries where particle neighbourhoods are truncated.</li>
 <li>Hourglass suppression controls zero-energy modes associated with rank deficiency in the collocated particle discretisation. Its coefficient can change the effective stiffness and is therefore a numerical modelling choice.</li>
 </ul>
 <p>These are the roles of the formulation's components, not guarantees of stability or accuracy for every geometry and material. The structural model must still be resolved adequately and checked for the intended deformation and loading.</p>
@@ -4237,25 +4338,20 @@
 <p>The structure is generated as boundary particles with its own <code>mkbound</code>. A motion declaration classifies that marker as moving, while <code>flexstrucbody</code> assigns the structural material and links it to its clamp. Structural connectivity comes from particle neighbours in the material reference configuration; no user-specified finite-element connectivity or nodal rotational degrees of freedom are defined by this XML.</p>
 <div class="admonition danger">
 <p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarised here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
+<p>This theoretical material is retained here for review and may subsequently be moved to the Theory section.</p>
 <hr />
-<p>Let <span class="arithmatex">\(\mathbf X\)</span> denote the initial material position and <span class="arithmatex">\(\mathbf x\)</span> the current position. The current structural implementation evaluates a deformation gradient and Green–Lagrange strain:</p>
+<p>Let <span class="arithmatex">\(\mathbf X\)</span> denote the initial material position and <span class="arithmatex">\(\mathbf x\)</span> the current position. The current structural implementation evaluates a deformation gradient <span class="arithmatex">\(\mathbf F\)</span> and Green–Lagrange strain <span class="arithmatex">\(\mathbf E\)</span>:</p>
 <div class="arithmatex">\[
 \mathbf F=\frac{\partial\mathbf x}{\partial\mathbf X},
 \qquad
 \mathbf E=\frac12(\mathbf F^{\mathsf T}\mathbf F-\mathbf I).
 \]</div>
-<p>The selected constitutive matrix maps the strain to second Piola–Kirchhoff stress; the internal force calculation uses first Piola–Kirchhoff stress:</p>
+<p>The selected constitutive relationship maps the strain to second Piola–Kirchhoff stress <span class="arithmatex">\(\mathbf S\)</span>; the internal force calculation uses first Piola–Kirchhoff stress <span class="arithmatex">\(\mathbf P\)</span>:</p>
 <div class="arithmatex">\[
-\mathbf S=\mathsf C:\mathbf E,
+\mathbf S=\mathbb C:\mathbf E,
 \qquad \mathbf P=\mathbf F\mathbf S.
 \]</div>
-<p>Here <span class="arithmatex">\(\mathsf C\)</span> is constructed from the material properties and the chosen two- or three-dimensional model. These material stress measures differ from the fluid pressure used at the FSI boundary. The plane-stress and plane-strain choices below determine the appropriate reduced constitutive coefficients. They are not options to change the fluid equation of state.</p>
+<p>Here, <span class="arithmatex">\(\mathbb C\)</span> is the fourth-order elasticity tensor constructed from the material properties and the selected constitutive model. In matrix form, the constitutive relationship can be expressed using Voigt notation. These material stress measures differ from the fluid pressure used at the FSI boundary. The plane-stress and plane-strain choices below determine the appropriate reduced constitutive coefficients. They are not options to change the fluid equation of state.</p>
 </div>
 <h2 id="xml-organisation-and-setup-sequence">XML organisation and setup sequence<a class="headerlink" href="#xml-organisation-and-setup-sequence" title="Link to this heading">&para;</a></h2>
 <p>The setup has three linked parts: generate the clamp and structure, declare the structure as moving, and assign its structural properties. All three must use consistent marker values.</p>
@@ -4298,7 +4394,7 @@
 <h3 id="structural-only-turekhron-configuration">Structural-only Turek–Hron configuration<a class="headerlink" href="#structural-only-turekhron-configuration" title="Link to this heading">&para;</a></h3>
 <p>The CSM3 example defines the clamp first using <code>mkbound=0</code>, then draws the flexible strip with <code>mkbound=1</code> embedded in it. Drawing order and embedding establish the intended attachment; <code>mkclamp</code> alone does not create missing clamp particles or repair a geometric gap.</p>
 <p>The clamp is a sphere of radius 0.05 m centred at (0.2, 0, 0.2) m. In the two-dimensional x–z case, it appears as a circular support. The strip starts at (0.2, −0.01, 0.19) m and has size (0.4, 0.02, 0.02) m. Retain the out-of-plane generation coordinates even though the computational case is two-dimensional.</p>
-<p><strong>XML excerpt — csm3-geometry.</strong> XML location: <code>case/casedef/geometry/commands</code>. Source: <code>examples/flexstruc/02_TurekHron/CaseTurekHronCSM3_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<p><strong>XML excerpt 1 — csm3-geometry.</strong> XML location: <code>case/casedef/geometry/commands</code>. Source: <code>examples/flexstruc/02_TurekHron/CaseTurekHronCSM3_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">&lt;mainlist&gt;</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nt">&lt;setdrawmode</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;full&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">&lt;setmkbound</span><span class="w"> </span><span class="na">mk=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4320,7 +4416,7 @@
 </figure>
 <h3 id="moving-classification-with-mvnull">Moving classification with mvnull<a class="headerlink" href="#moving-classification-with-mvnull" title="Link to this heading">&para;</a></h3>
 <p>The flexible marker must belong to the moving-boundary category. The current reader rejects a body marker that is not a moving boundary. In the CSM3 case, <code>objreal ref="1"</code> refers to that marker and <code>mvnull</code> supplies the required motion classification without prescribing a rigid trajectory to replace the structural solution:</p>
-<p><strong>XML excerpt — csm3-runtime-motion.</strong> XML location: <code>case/casedef</code>. Source: <code>examples/flexstruc/02_TurekHron/CaseTurekHronCSM3_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<p><strong>XML excerpt 2 — csm3-runtime-motion.</strong> XML location: <code>case/casedef</code>. Source: <code>examples/flexstruc/02_TurekHron/CaseTurekHronCSM3_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">&lt;motion&gt;</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="nt">&lt;objreal</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">        </span><span class="nt">&lt;begin</span><span class="w"> </span><span class="na">mov=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">start=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4332,7 +4428,7 @@
 <p><code>mkbound</code> on <code>flexstrucbody</code> identifies the deformable population. <code>mkclamp</code> identifies the associated clamp population. The current reader accepts fixed or moving boundary markers as clamps and rejects a clamp marker that is itself a flexible structure. A prescribed moving support can therefore be represented separately from the deformable material. These clamp declarations do not define arbitrary hinge, contact or multibody joints.</p>
 <h2 id="material-properties-and-hourglass-control">Material properties and hourglass control<a class="headerlink" href="#material-properties-and-hourglass-control" title="Link to this heading">&para;</a></h2>
 <p>The CSM3 structural definition uses density 1000 kg/m³, Young's modulus <span class="arithmatex">\(1.4\times10^6\)</span> Pa, Poisson's ratio 0.4, plane strain and zero hourglass correction. Its <code>mkbound=1</code> and <code>mkclamp=0</code> match the preceding geometry and motion:</p>
-<p><strong>XML excerpt — csm3-material.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/flexstruc/02_TurekHron/CaseTurekHronCSM3_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<p><strong>XML excerpt 3 — csm3-material.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/flexstruc/02_TurekHron/CaseTurekHronCSM3_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">&lt;flexstrucs&gt;</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nt">&lt;flexstrucbody</span><span class="w"> </span><span class="na">mkbound=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">mkclamp=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="nt">&lt;density</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1000.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Mass density&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4387,12 +4483,43 @@
 <td>Hourglass suppression coefficient</td>
 <td>Optional; default 0</td>
 </tr>
+<tr>
+<td><a href="#staggered-time-stepping"><code>dtstaggered</code></a></td>
+<td>Enables staggered fluid–structure time stepping.</td>
+<td>Optional; 0=No, 1=Yes; default 0</td>
+</tr>
+<tr>
+<td><a href="#riemann-stabilisation"><code>rsterm</code></a></td>
+<td>Enables Riemann stabilisation to reduce structural stress oscillations.</td>
+<td>Optional; 0=No, 1=Yes; default 0</td>
+</tr>
 </tbody>
 </table>
 <p>Structural mass follows the structural density and the reference particle volume. Do not replace <code>density</code> with the fluid's <code>rhop0</code> merely because both are densities. Similarly, <code>youngmod</code> is a continuum elastic modulus, rather than a spring stiffness in N/m or an FEA sectional rigidity. The documented material definition does not introduce a generic physical damping coefficient; hourglass suppression is not a substitute for a calibrated material damping law.</p>
 <h3 id="selecting-the-hourglass-factor">Selecting the hourglass factor<a class="headerlink" href="#selecting-the-hourglass-factor" title="Link to this heading">&para;</a></h3>
 <p>Non-zero <code>hgfactor</code> suppresses zero-energy deformation modes but can increase effective structural stiffness. The documented setup guidance is to start at zero and increase it only if hourglass instabilities appear. A value of 0.1 is reported as useful in the source examples, not a universal optimum or an innocuous default.</p>
 <p>The source cases intentionally differ: CSM3 uses 0, while the FSI2 and dam-break examples use 0.1. These values are retained below. Reducing a copied 0.1 to zero, or increasing a copied zero to 0.1, changes the numerical model even though the material density, modulus and Poisson's ratio remain the same. Review the deformation response when selecting the coefficient for a new configuration.</p>
+<h2 id="time-stepping-and-riemann-stabilisation">Time stepping and Riemann stabilisation<a class="headerlink" href="#time-stepping-and-riemann-stabilisation" title="Link to this heading">&para;</a></h2>
+<h3 id="staggered-time-stepping">Staggered time stepping<a class="headerlink" href="#staggered-time-stepping" title="Link to this heading">&para;</a></h3>
+<p>The staggered time-stepping strategy accounts for the different time scales of the fluid and structural phases, following <a href="#references">Sun et al. (2021)</a>. When enabled (<code>dtstaggered = 1</code>), the fluid and structural timesteps are determined independently according to their respective stability criteria.</p>
+<p>The default is <code>dtstaggered = 0</code>. When staggered time stepping is enabled, the structure advances through complete structural substeps and, when required, a residual substep to synchronise the structural solution with the fluid solution at the end of the fluid timestep.</p>
+<p>Staggered time stepping can improve computational efficiency when the structural timestep is significantly smaller than the fluid timestep. The actual performance gain depends on the computational cost of the structural substeps, the integration scheme and the characteristics of the simulation.</p>
+<div class="admonition danger">
+<p class="admonition-title">Editorial review: potential content for Theory</p>
+<p>This theoretical material is retained here for review and may subsequently be moved to the Theory section.</p>
+<hr />
+<p>The number of complete structural substeps and the residual duration are</p>
+<div class="arithmatex">\[
+k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
+\qquad
+\Delta t_r=\Delta t_f-k\Delta t_s.
+\]</div>
+<p>Here <span class="arithmatex">\(\Delta t_f\)</span> is the fluid timestep, <span class="arithmatex">\(\Delta t_s\)</span> is the structural timestep, <span class="arithmatex">\(k\)</span> is the number of complete structural substeps and <span class="arithmatex">\(\Delta t_r\)</span> is the residual structural timestep. If the complete substeps cover the fluid timestep exactly, no residual substep is needed. A residual substep is performed when required to synchronise the solutions at the end of the fluid timestep.</p>
+</div>
+<p>The staggered path's availability depends on compilation; a GPU build with that path disabled rejects its activation. Merely seeing the element in a reader does not establish availability in every binary.</p>
+<h3 id="riemann-stabilisation">Riemann stabilisation<a class="headerlink" href="#riemann-stabilisation" title="Link to this heading">&para;</a></h3>
+<p>The optional Riemann stabilisation (RS) term (<code>rsterm = 1</code>) introduces numerical dissipation into the structural momentum equation to suppress spurious stress oscillations.</p>
+<p>This option is disabled by default (<code>rsterm = 0</code>). Numerical stabilisation is not a physical material damping law.</p>
 <h2 id="constitutive-models-and-dimensional-assumptions">Constitutive models and dimensional assumptions<a class="headerlink" href="#constitutive-models-and-dimensional-assumptions" title="Link to this heading">&para;</a></h2>
 <table>
 <thead>
@@ -4422,21 +4549,33 @@
 </table>
 <p>The current reader rejects model 3 in a two-dimensional simulation and models 1/2 in a three-dimensional simulation. A small geometric thickness used to generate a two-dimensional particle section is not, by itself, a request for a three-dimensional structural calculation.</p>
 <h3 id="plane-strain">Plane strain<a class="headerlink" href="#plane-strain" title="Link to this heading">&para;</a></h3>
-<p>Plane strain represents a body whose out-of-plane deformation is constrained. It is the documented approximation for problems that are very thick in that direction. Its defining assumption is</p>
+<p>Plane strain represents a body whose out-of-plane strain is zero. It is commonly used for structures that extend a considerable distance in the out-of-plane direction, where geometry and loading are approximately uniform along that direction and out-of-plane strain can be neglected.</p>
+<div class="admonition danger">
+<p class="admonition-title">Editorial review: potential content for Theory</p>
+<p>This theoretical material is retained here for review and may subsequently be moved to the Theory section.</p>
+<hr />
+<p>The plane-strain condition is</p>
 <div class="arithmatex">\[
 \varepsilon_{\perp}=0.
 \]</div>
-<p>The out-of-plane stress need not vanish. In the source two-dimensional x–z configurations, the out-of-plane direction is y. The CSM3 and dam-break examples select model 1.</p>
+</div>
+<p>The out-of-plane stress need not vanish. In the source two-dimensional x–z configurations, the out-of-plane direction is y. The CSM3 and two-dimensional dam-break examples select model 1.</p>
 <figure>
 <p><img alt="A body extended in the out-of-plane direction and its plane-strain representation. The approximation suppresses out-of-plane strain." src="../../assets/images/xml_guide/flexstruc/plane-strain.png" style="max-width:100%;height:auto;" width="720" />
   </p>
 <figcaption><strong>Figure 2:</strong> A body extended in the out-of-plane direction and its plane-strain representation. The approximation suppresses out-of-plane strain.</figcaption>
 </figure>
 <h3 id="plane-stress">Plane stress<a class="headerlink" href="#plane-stress" title="Link to this heading">&para;</a></h3>
-<p>Plane stress represents a thin body with negligible out-of-plane stress:</p>
+<p>Plane stress represents a body that is thin in the out-of-plane direction, with predominantly in-plane loading and negligible out-of-plane stresses. Although out-of-plane stress is assumed to vanish, out-of-plane strain may be non-zero.</p>
+<div class="admonition danger">
+<p class="admonition-title">Editorial review: potential content for Theory</p>
+<p>This theoretical material is retained here for review and may subsequently be moved to the Theory section.</p>
+<hr />
+<p>The plane-stress condition is</p>
 <div class="arithmatex">\[
 \sigma_{\perp}=0.
 \]</div>
+</div>
 <p>Its reduced stiffness differs from the plane-strain stiffness. Choosing model 2 therefore changes the structural response rather than simply changing an output label. The rolling-tank and flexible wave-loaded strip examples use this model.</p>
 <figure>
 <p><img alt="A thin plate and its plane-stress representation. The out-of-plane stress is taken as zero while the in-plane structural response is retained." src="../../assets/images/xml_guide/flexstruc/plane-stress.png" style="max-width:100%;height:auto;" width="720" />
@@ -4444,8 +4583,8 @@
 <figcaption><strong>Figure 3:</strong> A thin plate and its plane-stress representation. The out-of-plane stress is taken as zero while the in-plane structural response is retained.</figcaption>
 </figure>
 <h3 id="three-dimensional-st-venantkirchhoff-model">Three-dimensional St. Venant–Kirchhoff model<a class="headerlink" href="#three-dimensional-st-venantkirchhoff-model" title="Link to this heading">&para;</a></h3>
-<p>Model 3 is the documented three-dimensional option. It extends an elastic stress–strain relation to geometrically nonlinear deformation through the material strain and stress measures introduced above. It does not add plasticity, fracture or a general viscoelastic material law. The three-dimensional dam-break case retains the following structural properties and attachment markers:</p>
-<p><strong>XML excerpt — three-dimensional-material.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak3D_FSI_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<p>Model 3 is the documented three-dimensional option. It extends the linear elastic constitutive relationship to geometrically nonlinear deformation through the material strain and stress measures introduced above. The model accommodates large displacements and rotations but is primarily suitable for relatively small material strains. It does not add plasticity, fracture or a general viscoelastic material law. The three-dimensional dam-break case retains the following structural properties and attachment markers:</p>
+<p><strong>XML excerpt 4 — three-dimensional-material.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak3D_FSI_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">&lt;flexstrucs&gt;</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="nt">&lt;flexstrucbody</span><span class="w"> </span><span class="na">mkbound=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">mkclamp=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="nt">&lt;density</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1161.54&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Mass density&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4462,15 +4601,19 @@
 <p>The structural internal forces use the reference-configuration neighbours, constitutive stresses, kernel correction and any selected hourglass term. Fluid boundary pressure is not the structural constitutive stress. In a structural-only case such as CSM3, the structural material and loading still determine deformation even without a surrounding fluid population; that example retains its source gravity of (0, 0, −2) m/s².</p>
 <h3 id="normals-for-mdbc">Normals for mDBC<a class="headerlink" href="#normals-for-mdbc" title="Link to this heading">&para;</a></h3>
 <p>Initial surface normals are required when mDBC is selected, as for other fixed or moving boundaries. The deforming surface must have a suitable geometric description and initial normal assignment; a <code>flexstrucs</code> section does not generate that information by itself. See <a href="../mdbc/">Modified Dynamic Boundary Conditions</a> for normal generation and boundary-layer geometry.</p>
-<p>The current structural implementation updates a non-zero initial boundary-normal vector using the inverse transpose of the deformation gradient and retains its original magnitude:</p>
-<div class="arithmatex">\[
-\mathbf n=\lVert\mathbf n_0\rVert\,
+<p>The current structural implementation updates a non-zero initial boundary-normal vector using the inverse transpose of the deformation gradient and retains its original magnitude.</p>
+<div class="admonition danger">
+<p class="admonition-title">Editorial review: potential content for Theory</p>
+<p>This theoretical material is retained here for review and may subsequently be moved to the Theory section.</p>
+<hr />
+<div class="arithmatex">\[\mathbf n=\lVert\mathbf n_0\rVert\,
 \frac{\mathbf F^{-\mathsf T}\mathbf n_0}
 {\lVert\mathbf F^{-\mathsf T}\mathbf n_0\rVert}.
 \]</div>
 <p>Here the stored normal is the geometric boundary-normal vector; it is not an arbitrary unit vector supplied in place of the original surface geometry. Correct initial normals remain necessary even though the direction evolves during deformation.</p>
+</div>
 <p>The two-dimensional mDBC dam-break variant uses the generated actual-surface file in its existing geometry-normal workflow:</p>
-<p><strong>XML excerpt — dam-break-initial-normals.</strong> XML location: <code>case/casedef</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_mDBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<p><strong>XML excerpt 5 — dam-break-initial-normals.</strong> XML location: <code>case/casedef</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_mDBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">&lt;normals</span><span class="w"> </span><span class="na">active=</span><span class="s">&quot;true&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="nt">&lt;norgeometry</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Define initial configuration of normals before applying other configurations&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">        </span><span class="nt">&lt;geometryfile</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;[CaseName]_hdp_Actual.vtk&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;File with boundary geometry (VTK format)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4485,79 +4628,28 @@
 <p>For flexible structures with mDBC, the documented and current-reader requirements are Symplectic integration and no-slip or free-slip. Use the named v6 values <code>StepAlgorithm=SYM</code> and <code>SlipMode=NS</code> or <code>FS</code>. Original mDBC (<code>M22</code>) and the zero-tangential-velocity option (<code>V0</code>) do not satisfy this flexible-structure check. The current reader also rejects mDBC with Verlet.</p>
 <p>These requirements concern the mDBC combination; they are not a universal rejection of every DBC structural case using Verlet. The distributed three-dimensional dam-break and rolling-tank DBC examples retain their own <code>VER</code> choice.</p>
 <p>For violent flows, fluid penetration through an mDBC boundary can disrupt the coupling. <code>NoPenetration=Y</code> selects the documented no-penetration treatment where required. This is a separate numerical choice and does not replace the normal definition, compatible slip mode or time integration. The current mDBC dam-break case uses the following values:</p>
-<p><strong>XML excerpt — dam-break-boundary-method.</strong> XML location: <code>case/execution/parameters</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_mDBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<p><strong>XML excerpt 6 — dam-break-boundary-method.</strong> XML location: <code>case/execution/parameters</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_mDBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <p><div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Boundary&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;mDBC&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Boundary method: DBC, mDBC, MIX:MixBC (default=DBC)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
-<strong>XML excerpt — dam-break-slip-mode.</strong> XML location: <code>case/execution/parameters</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_mDBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<strong>XML excerpt 7 — dam-break-slip-mode.</strong> XML location: <code>case/execution/parameters</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_mDBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <p><div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;SlipMode&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;NS&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Slip mode for mDBC: NS:No-slip, FS:Free slip, V0:TanVel=0, M22:mDBC 2022 (default=NS)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
-<strong>XML excerpt — dam-break-integration.</strong> XML location: <code>case/execution/parameters</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_mDBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<strong>XML excerpt 8 — dam-break-integration.</strong> XML location: <code>case/execution/parameters</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_mDBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <p><div class="highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;StepAlgorithm&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;SYM&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Step Algorithm: SYM:Symplectic, VER:Verlet (default=SYM)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
-<strong>XML excerpt — dam-break-no-penetration.</strong> XML location: <code>case/execution/parameters</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_mDBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<strong>XML excerpt 9 — dam-break-no-penetration.</strong> XML location: <code>case/execution/parameters</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_mDBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;NoPenetration&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;Y&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Activate No-Penetration option for mDBC: Y/N (default=N)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
 <p>The older presentation expresses these choices using numeric values. The names above are the current v6 syntax. Do not transfer old numeric enumerations to new XML without checking the corresponding option. <code>NoPenetration=Y</code> is retained in this example; it is not asserted as a universal requirement for every flexible FSI case.</p>
 <h2 id="dam-break-gate-and-flexible-barrier">Dam-break gate and flexible barrier<a class="headerlink" href="#dam-break-gate-and-flexible-barrier" title="Link to this heading">&para;</a></h2>
-<p>The dam-break setup separates the prescribed release-gate motion from the computed deformation of the downstream barrier. The source teaching diagram identifies the fluid, gate, flexible structure, base clamp and tank walls:</p>
+<p>The two-dimensional DBC case uses <code>mkfluid=0</code> for the initial water column, <code>mkbound=0</code> for the tank and base clamp, <code>mkbound=1</code> for the release gate and <code>mkbound=2</code> for the flexible barrier. The structural body links the barrier to the base through <code>mkclamp=0</code>. Figure 4 shows the initial particles generated from the current DBC case; the corresponding mDBC variant retains these marker assignments.</p>
 <figure>
-<p><img alt="Dam-break teaching geometry: mkfluid 0 is the initial water column, mkbound 0 the release gate, mkbound 1 the base clamp, mkbound 2 the flexible barrier and mkbound 3 the lateral walls." src="../../assets/images/xml_guide/flexstruc/dam-break-markers.png" style="max-width:100%;height:auto;" width="640" />
+<p><img alt="Initial particle configuration of the current two-dimensional dam-break case: water mkfluid 0, tank and base clamp mkbound 0, release gate mkbound 1 and flexible barrier mkbound 2." src="../../assets/images/xml_guide/flexstruc/dam-break-current-particles.png" style="max-width:100%;height:auto;" width="800" />
   </p>
-<figcaption><strong>Figure 4:</strong> Dam-break teaching geometry: mkfluid 0 is the initial water column, mkbound 0 the release gate, mkbound 1 the base clamp, mkbound 2 the flexible barrier and mkbound 3 the lateral walls.</figcaption>
+<figcaption><strong>Figure 4:</strong> Initial particle configuration of the two-dimensional dam-break case with a flexible barrier. The release gate is prescribed through its motion file, while the deformation of the flexible barrier is computed by the structural solver. Labels use the XML marker values: mkfluid 0 for water; mkbound 0 for the tank and base clamp; mkbound 1 for the gate; and mkbound 2 for the barrier, with mkclamp 0.</figcaption>
 </figure>
-<p>Marker numbers in this diagram describe that teaching geometry. The current package cases shown below use a revised grouping: <code>mkbound=0</code> is the tank/base clamp, <code>mkbound=1</code> the gate and <code>mkbound=2</code> the flexible barrier. Preserve the current case's matching geometry, motion and <code>mkclamp</code>; do not copy the diagram's numbers into one section of that case.</p>
-<p>The original teaching geometry uses the following box coordinates and sizes, in metres. These retain its original particle-generation dimensions and marker grouping, separately from the current case's variable-based geometry:</p>
-<table>
-<thead>
-<tr>
-<th>Teaching population</th>
-<th>Marker</th>
-<th>Initial point (x, y, z), m</th>
-<th>Box size (x, y, z), m</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Water column</td>
-<td>mkfluid 0</td>
-<td>(0.0, −0.01, 0.0)</td>
-<td>(0.2, 0.02, 0.4)</td>
-</tr>
-<tr>
-<td>Release gate</td>
-<td>mkbound 0</td>
-<td>(0.2, −0.01, 0.0)</td>
-<td>(0.008, 0.02, 0.5)</td>
-</tr>
-<tr>
-<td>Base clamp</td>
-<td>mkbound 1</td>
-<td>(−0.008, −0.01, −0.016)</td>
-<td>(0.816, 0.02, 0.016)</td>
-</tr>
-<tr>
-<td>Flexible barrier</td>
-<td>mkbound 2</td>
-<td>(0.596, −0.01, −0.008)</td>
-<td>(0.008, 0.02, 0.098)</td>
-</tr>
-<tr>
-<td>Left wall</td>
-<td>mkbound 3</td>
-<td>(−0.008, −0.01, −0.016)</td>
-<td>(0.008, 0.02, 0.616)</td>
-</tr>
-<tr>
-<td>Right wall</td>
-<td>mkbound 3</td>
-<td>(0.8, −0.01, −0.016)</td>
-<td>(0.008, 0.02, 0.616)</td>
-</tr>
-</tbody>
-</table>
-<p>These literal boxes are not the same generation commands as the current package case. In particular, the current flexible-barrier x extent is 0.010 m and its gate thickness is expressed as <code>8*Dp</code>; do not merge those definitions with the teaching boxes while assuming the discretisation is unchanged.</p>
 <p>The current case defines its physical extents through these original variables. The water column is 0.2 m long and 0.4 m high; the tank is 0.8 m long and 0.6 m high. The flexible barrier occupies x=0.596–0.606 m up to z=0.09 m. Particle-generation offsets and the embedded lower part are specified in the complete geometry:</p>
-<p><strong>XML excerpt — dam-break-dimensions.</strong> XML location: <code>case/casedef/geometry</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_DBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<p><strong>XML excerpt 10 — dam-break-dimensions.</strong> XML location: <code>case/casedef/geometry</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_DBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">&lt;predefinition&gt;</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">mdbc=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">dom_padding=</span><span class="s">&quot;0.1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4568,7 +4660,7 @@
 </span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="nt">&lt;/predefinition&gt;</span>
 </span></code></pre></div>
 <p>The gate reads its vertical trajectory from <code>DambreakGateTimeSeries.csv</code> during the first 0.12 s. The flexible barrier instead uses <code>mvnull</code>. Both objects are moving populations, but their motion is supplied by different mechanisms:</p>
-<p><strong>XML excerpt — gate-and-barrier-motion.</strong> XML location: <code>case/casedef</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_DBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<p><strong>XML excerpt 11 — gate-and-barrier-motion.</strong> XML location: <code>case/casedef</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_DBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <p><div class="highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">&lt;motion&gt;</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="nt">&lt;objreal</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">        </span><span class="nt">&lt;begin</span><span class="w"> </span><span class="na">mov=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">start=</span><span class="s">&quot;0.0&quot;</span><span class="w"> </span><span class="na">finish=</span><span class="s">&quot;0.12&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4582,7 +4674,7 @@
 </span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">    </span><span class="nt">&lt;/objreal&gt;</span>
 </span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="nt">&lt;/motion&gt;</span>
 </span></code></pre></div>
-<strong>XML excerpt — dam-break-structural-properties.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_DBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<strong>XML excerpt 12 — dam-break-structural-properties.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/flexstruc/01_DamBreak/CaseDambreak2D_FSI_DBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">&lt;flexstrucs&gt;</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="nt">&lt;flexstrucbody</span><span class="w"> </span><span class="na">mkbound=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">mkclamp=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">        </span><span class="nt">&lt;density</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1161.54&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Mass density&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4597,7 +4689,7 @@
 <h2 id="further-structural-and-fsi-configurations">Further structural and FSI configurations<a class="headerlink" href="#further-structural-and-fsi-configurations" title="Link to this heading">&para;</a></h2>
 <h3 id="turekhron-fsi2">Turek–Hron FSI2<a class="headerlink" href="#turekhron-fsi2" title="Link to this heading">&para;</a></h3>
 <p>FSI2 is a fluid-loaded flexible member with its own density and marker assignments. The mDBC case uses flexible marker 2, clamp marker 1, density 10000 kg/m³, modulus <span class="arithmatex">\(1.4\times10^6\)</span> Pa, Poisson's ratio 0.4, plane strain and hourglass factor 0.1:</p>
-<p><strong>XML excerpt — fsi2-material.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/flexstruc/02_TurekHron/CaseTurekHronFSI2_mDBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<p><strong>XML excerpt 13 — fsi2-material.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/flexstruc/02_TurekHron/CaseTurekHronFSI2_mDBC_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">&lt;flexstrucs&gt;</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="nt">&lt;flexstrucbody</span><span class="w"> </span><span class="na">mkbound=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">mkclamp=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">        </span><span class="nt">&lt;density</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;10000.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Mass density&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4611,7 +4703,7 @@
 <p>Its moving classification selects marker 2. The complete case also contains the inlet/outlet and fluid-initialisation configuration; retain those inputs when reviewing the FSI problem. See the <a href="../inletoutlet/">Inlet/Outlet guide</a> for that separate open-boundary functionality. CSM3 and FSI2 are different load cases; the density change from 1000 to 10000 kg/m³ and the hourglass change from 0 to 0.1 must not be hidden by treating the examples as identical.</p>
 <h3 id="prescribed-moving-clamp-in-a-rolling-tank">Prescribed moving clamp in a rolling tank<a class="headerlink" href="#prescribed-moving-clamp-in-a-rolling-tank" title="Link to this heading">&para;</a></h3>
 <p>The hanging-strip case uses a rotating tank/support marker 0 and a flexible marker 1. Its support follows the original rotation file and axis, while the flexible marker uses <code>mvnull</code>:</p>
-<p><strong>XML excerpt — rolling-support-motion.</strong> XML location: <code>case/casedef</code>. Source: <code>examples/flexstruc/03_RollingTank/CaseRollingTankHanging_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<p><strong>XML excerpt 14 — rolling-support-motion.</strong> XML location: <code>case/casedef</code>. Source: <code>examples/flexstruc/03_RollingTank/CaseRollingTankHanging_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <p><div class="highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">&lt;motion&gt;</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="nt">&lt;objreal</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">        </span><span class="nt">&lt;begin</span><span class="w"> </span><span class="na">mov=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">start=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4627,7 +4719,7 @@
 </span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="w">    </span><span class="nt">&lt;/objreal&gt;</span>
 </span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="nt">&lt;/motion&gt;</span>
 </span></code></pre></div>
-<strong>XML excerpt — rolling-strip-material.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/flexstruc/03_RollingTank/CaseRollingTankHanging_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<strong>XML excerpt 15 — rolling-strip-material.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/flexstruc/03_RollingTank/CaseRollingTankHanging_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">&lt;flexstrucs&gt;</span>
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="nt">&lt;flexstrucbody</span><span class="w"> </span><span class="na">mkbound=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">mkclamp=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">        </span><span class="nt">&lt;density</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1900.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Mass density&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4638,10 +4730,10 @@
 </span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">    </span><span class="nt">&lt;/flexstrucbody&gt;</span>
 </span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="nt">&lt;/flexstrucs&gt;</span>
 </span></code></pre></div>
-<p>The source material is plane stress, with density 1900 kg/m³, modulus <span class="arithmatex">\(4.0\times10^6\)</span> Pa, Poisson's ratio 0.49 and zero hourglass correction. The deep-strip variant instead uses density 1100 kg/m³ and modulus <span class="arithmatex">\(6.0\times10^6\)</span> Pa. Do not interchange these material settings or the two rotation time-series files. A prescribed moving clamp is not a free rotational joint computed from a hinge model.</p>
+<p>The structural model uses the plane-stress formulation, with density 1900 kg/m³, modulus <span class="arithmatex">\(4.0\times10^6\)</span> Pa, Poisson's ratio 0.49 and zero hourglass correction. The deep-strip variant instead uses density 1100 kg/m³ and modulus <span class="arithmatex">\(6.0\times10^6\)</span> Pa. Do not interchange these material settings or the two rotation time-series files. A prescribed moving clamp is not a free rotational joint computed from a hinge model.</p>
 <h3 id="flexible-strip-under-waves">Flexible strip under waves<a class="headerlink" href="#flexible-strip-under-waves" title="Link to this heading">&para;</a></h3>
 <p>The flexible wave-loaded strip case retains its original material and attachment definition:</p>
-<p><strong>XML excerpt — wave-loaded-strip-material.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/flexstruc/04_FloatingStructure/CaseFlexFloating_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
+<p><strong>XML excerpt 16 — wave-loaded-strip-material.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/flexstruc/04_FloatingStructure/CaseFlexFloating_Def.xml</code>. This is a selection from that case, not a complete executable configuration. Retain its surrounding geometry, variables and inputs.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">&lt;flexstrucs&gt;</span>
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="nt">&lt;flexstrucbody</span><span class="w"> </span><span class="na">mkbound=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">mkclamp=</span><span class="s">&quot;3&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">        </span><span class="nt">&lt;density</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;412&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Mass density&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4653,31 +4745,9 @@
 </span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">    </span><span class="nt">&lt;/flexstrucbody&gt;</span>
 </span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="nt">&lt;/flexstrucs&gt;</span>
 </span></code></pre></div>
-<p>The case name contains “Floating”, but the XML here is still a <code>flexstrucbody</code> with marker 2 and clamp marker 3. It does not declare a free six-degree-of-freedom rigid body by replacing the structural material with <code>floatings</code>. Its wave paddle, attachment geometry and moving classification belong to the complete case. This distinction prevents the physical appearance or filename of a buoyant strip from being mistaken for another solver interface.</p>
-<h2 id="additional-current-controls-and-limits">Additional current controls and limits<a class="headerlink" href="#additional-current-controls-and-limits" title="Link to this heading">&para;</a></h2>
-<p>The current structural reader recognises two options beyond the older dedicated format illustration:</p>
-<table>
-<thead>
-<tr>
-<th>Element under <code>flexstrucbody</code></th>
-<th>Current reader meaning</th>
-<th>Source default and use here</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>dtstaggered value</code></td>
-<td>Enable staggered fluid/structural timesteps</td>
-<td>False; the wave-loaded strip explicitly retains 0</td>
-</tr>
-<tr>
-<td><code>rsterm value</code></td>
-<td>Enable a Riemann stabilisation term for the structure</td>
-<td>False; no tuning recommendation is inferred from the older presentation</td>
-</tr>
-</tbody>
-</table>
-<p>The staggered path computes structural substeps within the fluid timestep. Its availability depends on compilation; a GPU build with that path disabled rejects its activation. Merely seeing the element in a reader does not establish availability in every binary. Neither option changes the material law into a viscous damping model. The examples above preserve their original choice and do not activate an undocumented combination.</p>
+<p>This case reproduces the interaction of regular waves with a flexible floating structure fixed at its upstream edge.</p>
+<h2 id="implementation-limits">Implementation limits<a class="headerlink" href="#implementation-limits" title="Link to this heading">&para;</a></h2>
+<p>The source-case excerpts retain their original numerical choices.</p>
 <p>The current implementation rejects simulation restart from a saved PART when flexible structures are active, and rejects their combination with periodic conditions. The build must include Flexible Structures support. These are current configuration checks; they are separate from a particular historical test result. No general claim is made here about all multibody collisions, floating-body combinations, mixed-boundary configurations, alternative kernels or multi-GPU execution.</p>
 <p>For mDBC, review the structure's initial surface geometry, normals, <code>NS</code>/<code>FS</code> slip choice, Symplectic integration and any penetration control together. For the solid, review attachment geometry, particle spacing, dimensional model, density, modulus, Poisson's ratio and hourglass choice. Stiff elastic properties also affect the structural timestep estimate; copying a fluid timestep without reviewing the structural response is not a substitute for the complete case's time-integration settings.</p>
 <h3 id="representative-public-cases">Representative public cases<a class="headerlink" href="#representative-public-cases" title="Link to this heading">&para;</a></h3>
@@ -4731,6 +4801,7 @@
 <h2 id="full-flexible-structures-xml-format-reference">Full Flexible Structures XML format reference<a class="headerlink" href="#full-flexible-structures-xml-format-reference" title="Link to this heading">&para;</a></h2>
 <p>Source: <code>doc/xml_format/_FmtXML__FlexibleStructure.xml</code>. The complete supplied format below retains its original 12 March 2024 header, comments, values, order and indentation. It illustrates the structural body declaration; it is not a complete executable simulation. Its <code>...</code> denotes additional definitions, while the decorative separators are part of the original reference collection.</p>
 <p>The example modulus and constitutive model are reference values, not defaults for every material. The current-reader additions <code>dtstaggered</code> and <code>rsterm</code> described above are absent from this older file; the verbatim reference is not rewritten to insert them.</p>
+<p><strong>XML excerpt 17 — full-format-reference.</strong> Source: <code>doc/xml_format/_FmtXML__FlexibleStructure.xml</code>. This is the supplied illustrative format, not a complete executable case.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;</span>
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="cm">&lt;!-- *** DualSPHysics (12-03-2024) *** --&gt;</span>
 </span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="cm">&lt;!-- *** class: JSphFlexibleStructure (JSphFlexibleStructure)  *** --&gt;</span>
@@ -4754,6 +4825,9 @@
 </span><span id="__span-16-21"><a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a><span class="w">    </span><span class="nt">&lt;/special&gt;</span>
 </span><span id="__span-16-22"><a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a><span class="nt">&lt;/execution&gt;</span>
 </span></code></pre></div>
+<h2 id="references">References<a class="headerlink" href="#references" title="Link to this heading">&para;</a></h2>
+<p>O’Connor, J. and Rogers, B. D. (2021). <em>A fluid–structure interaction model for free-surface flows and flexible structures using smoothed particle hydrodynamics on a GPU</em>. Journal of Fluids and Structures, 104, 103312. DOI: <a href="https://doi.org/10.1016/j.jfluidstructs.2021.103312">10.1016/j.jfluidstructs.2021.103312</a>.</p>
+<p>Sun, P.-N., Le Touzé, D., Oger, G. and Zhang, A.-M. (2021). <em>An accurate FSI-SPH modeling of challenging fluid-structure interaction problems in two and three dimensions</em>. Ocean Engineering, 221, 108552. DOI: <a href="https://doi.org/10.1016/j.oceaneng.2020.108552">10.1016/j.oceaneng.2020.108552</a>.</p>
 
 
 
@@ -4761,6 +4835,27 @@
 
 
 
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 14:10:05 UTC">December 1, 2026</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
 
 
 
