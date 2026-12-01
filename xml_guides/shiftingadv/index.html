@@ -91,7 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 01 December 2026, 14:17 UTC.
+  Last updated: 01 December 2026, 20:38 UTC.
 
           </div>
           
@@ -2880,10 +2880,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
+  <a href="#further-reading" class="md-nav__link">
     <span class="md-ellipsis">
       
-        References
+        Further Reading
       
     </span>
   </a>
@@ -4160,10 +4160,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
+  <a href="#further-reading" class="md-nav__link">
     <span class="md-ellipsis">
       
-        References
+        Further Reading
       
     </span>
   </a>
@@ -4300,19 +4300,14 @@
 <h2 id="concentration-gradient-displacement">Concentration-gradient displacement<a class="headerlink" href="#concentration-gradient-displacement" title="Link to this heading">&para;</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarised here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
+<p><em>This theoretical material will be moved to the Theory section once it is available.</em></p>
 <hr />
-<p>The formulation presented by Lind et al. expresses the basic shift as</p>
+<p>The formulation presented by Lind et al. (2012) expresses the basic shift as</p>
 <div class="arithmatex">\[
 \nabla C_a=\sum_b \nabla W_{ab}V_b,\qquad\delta\mathbf{x}_a=-D\nabla C_a,\qquad D=A h^2.
 \]</div>
 <p>Here <span class="arithmatex">\(C_a\)</span> is particle concentration, <span class="arithmatex">\(W_{ab}\)</span> is the smoothing kernel, <span class="arithmatex">\(V_b\)</span> is neighbour volume and <span class="arithmatex">\(h\)</span> is smoothing length. The displacement follows the negative concentration gradient. <span class="arithmatex">\(A\)</span> is a positive dimensionless magnitude in this theoretical expression. <span class="arithmatex">\(D\)</span> has units of length squared in this per-update displacement formula; it is not the physical viscosity.</p>
-<p>The standard Skillen scaling shown for comparison is</p>
+<p>The standard scaling of Skillen et al. (2013) shown for comparison is</p>
 <div class="arithmatex">\[
 D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 \]</div>
@@ -4326,12 +4321,7 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 <h3 id="candidate-screening-and-the-umbrella-region">Candidate screening and the umbrella region<a class="headerlink" href="#candidate-screening-and-the-umbrella-region" title="Link to this heading">&para;</a></h3>
 <div class="admonition danger">
 <p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarised here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
+<p><em>This theoretical material will be moved to the Theory section once it is available.</em></p>
 <hr />
 <p>A truncated neighbourhood near a free surface can produce a concentration gradient even when the particle distribution is physically appropriate. Unrestricted shifting in the surface-normal direction would then move the interface artificially. Advanced Shifting first identifies surface candidates and scans an <em>umbrella region</em> oriented along an estimated outward normal. The presence of neighbours in that region distinguishes an interior particle from one adjacent to an empty region. The search includes the surrounding particle neighbourhood and its boundary context.</p>
 <p>The current advanced screening uses position-divergence thresholds of 1.7 in 2D and 2.75 in 3D, with further screening and the umbrella test. These are internal criteria, not a new XML parameter range. <code>ShiftTFS</code> belongs to the <strong>standard</strong> configuration and does not control these Advanced Shifting thresholds, even when retained in a complete case's parameter list.</p>
@@ -4344,7 +4334,7 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 <div class="arithmatex">\[
 \mathbf{n}_a=-\frac{\mathbf{L}_a\cdot\nabla C_a}{\lVert\mathbf{L}_a\cdot\nabla C_a\rVert}.
 \]</div>
-<p><span class="arithmatex">\(\mathbf{L}_a\)</span> is the Bonet–Lok correction matrix. For particles interacting with the free surface, the formulation averages surface-particle normals using kernel and volume weights:</p>
+<p><span class="arithmatex">\(\mathbf{L}_a\)</span> is the Bonet–Lok correction matrix (Bonet and Lok, 1999). For particles interacting with the free surface, the formulation averages surface-particle normals using kernel and volume weights:</p>
 <div class="arithmatex">\[
 \overline{\mathbf{n}}_a=\frac{\displaystyle\sum_{b\in\Omega_F}\mathbf{n}_b W_{ab}V_b}{\displaystyle\sum_{b\in\Omega_F}W_{ab}V_b}.
 \]</div>
@@ -4365,14 +4355,9 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 <h3 id="material-and-transport-velocities">Material and transport velocities<a class="headerlink" href="#material-and-transport-velocities" title="Link to this heading">&para;</a></h3>
 <div class="admonition danger">
 <p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarised here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
+<p><em>This theoretical material will be moved to the Theory section once it is available.</em></p>
 <hr />
-<p>Let <span class="arithmatex">\(\mathbf{u}\)</span> denote physical fluid velocity and <span class="arithmatex">\(\widehat{\mathbf{u}}\)</span> the numerical shifting velocity. The workshop defines</p>
+<p>The theoretical equations in this box present the workshop formulation. Let <span class="arithmatex">\(\mathbf{u}\)</span> denote physical fluid velocity and <span class="arithmatex">\(\widehat{\mathbf{u}}\)</span> the numerical shifting velocity. The workshop defines</p>
 <div class="arithmatex">\[
 \begin{gathered}\mathbf{u}_0=\mathbf{u}+\frac{\delta\mathbf{x}}{\Delta t},\\\widehat{\mathbf{u}}=\frac{\delta\mathbf{x}}{\Delta t}=\mathbf{u}_0-\mathbf{u},\qquad\frac{d\mathbf{x}}{dt}=\mathbf{u}_0.\end{gathered}
 \]</div>
@@ -4390,7 +4375,7 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 <div class="arithmatex">\[
 \left.\frac{\partial\rho}{\partial t}\right|_{\mathrm{ALE}}=-\rho\nabla\cdot\left(\mathbf{u}+\widehat{\mathbf{u}}\right)+\nabla\cdot\left(\rho\widehat{\mathbf{u}}\right).
 \]</div>
-<p>The documented SPH operators for these terms are</p>
+<p>The workshop SPH operators for these terms are</p>
 <div class="arithmatex">\[
 \begin{aligned}\rho_a\nabla\cdot\left(\mathbf{u}+\widehat{\mathbf{u}}\right)_a&amp;=\rho_a\sum_b(\mathbf{u}_b-\mathbf{u}_a)\cdot\nabla W_{ab}V_b\\&amp;\quad+\rho_a\sum_b(\widehat{\mathbf{u}}_b-\widehat{\mathbf{u}}_a)\cdot\nabla W_{ab}V_b,\\\nabla\cdot\left(\rho\widehat{\mathbf{u}}\right)_a&amp;=\sum_b(\rho_b\widehat{\mathbf{u}}_b+\rho_a\widehat{\mathbf{u}}_a)\cdot\nabla W_{ab}V_b.\end{aligned}
 \]</div>
@@ -4399,17 +4384,11 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 \begin{aligned}\left.\frac{\partial\mathbf{u}}{\partial t}\right|_{\mathrm{ALE}}&amp;=\nabla\cdot(\mathbf{u}\otimes\widehat{\mathbf{u}})-\mathbf{u}\nabla\cdot\widehat{\mathbf{u}}+\cdots,\\\nabla\cdot(\mathbf{u}\otimes\widehat{\mathbf{u}})_a&amp;=\sum_b(\mathbf{u}_a\otimes\widehat{\mathbf{u}}_a+\mathbf{u}_b\otimes\widehat{\mathbf{u}}_b)\cdot\nabla W_{ab}V_b,\\\nabla\cdot\widehat{\mathbf{u}}_a&amp;=\sum_b(\widehat{\mathbf{u}}_b-\widehat{\mathbf{u}}_a)\cdot\nabla W_{ab}V_b.\end{aligned}
 \]</div>
 <p>The dots retain the pressure, viscous and body-force contributions outside the displayed ALE correction. The tensor product is denoted by <span class="arithmatex">\(\otimes\)</span>. The workshop associates the symmetric density-flux term with mass conservation and the symmetric momentum-flux term with linear-momentum conservation, while explicitly distinguishing angular momentum. These properties concern the stated operators; they do not establish exact volume conservation or conservation of every quantity for arbitrary boundaries, finite resolution or a separately selected non-conservative pressure operator.</p>
-<p>The wave study below reports improved volume conservation with Advanced Shifting plus ALE relative to standard shifting under its test conditions. It does not provide a universal stability or accuracy guarantee.</p>
 </div>
 <h2 id="non-conservative-pressure-formulation">Non-conservative pressure formulation<a class="headerlink" href="#non-conservative-pressure-formulation" title="Link to this heading">&para;</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarised here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
+<p><em>This theoretical material will be moved to the Theory section once it is available.</em></p>
 <hr />
 <p>The optional pressure treatment uses a corrected pressure-difference gradient for interior fluid particles and retains a symmetric pressure sum near the free surface. In the XML Guide's notation,</p>
 <div class="arithmatex">\[
@@ -4625,7 +4604,7 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 </tbody>
 </table>
 <p>These are the source inputs' choices. They do not establish equivalence between configurations or that changing only a shifting selector would reproduce a published result.</p>
-<p>The third absolute particle spacing printed in the workshop setup, 0.075 m, is inconsistent with its ordered resolution series and the stated 20 particles per wave height. That spacing should not be adopted as a verified recipe or silently replaced by a guessed value.</p>
+<p>For a wave height of 0.15 m, the resolution sequence is 5, 10 and 20 particles per wave height, with particle spacings of 0.030 m, 0.015 m and 0.0075 m, respectively.</p>
 <p>A smaller h/dp changes neighbour support and must be assessed with the selected kernel, resolution and pressure treatment.</p>
 <h2 id="interactions-and-scope-limits">Interactions and scope limits<a class="headerlink" href="#interactions-and-scope-limits" title="Link to this heading">&para;</a></h2>
 <h3 id="solid-boundaries-and-mdbc">Solid boundaries and mDBC<a class="headerlink" href="#solid-boundaries-and-mdbc" title="Link to this heading">&para;</a></h3>
@@ -4636,17 +4615,15 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
 <p>The variable-resolution workshop specifically recommends Advanced Shifting for its wave examples. The non-conservative pressure discussion emphasises corrected interior consistency when resolution varies. Advanced Shifting, ALE, pressure discretisation and refinement geometry remain separate modelling choices; none replaces a valid refinement/buffer arrangement. See <a href="../vresolution/">Variable resolution</a> for its domain hierarchy and case-specific settings. A successful XML read alone cannot establish numerical suitability across an interface.</p>
 <h3 id="review-of-a-selected-configuration">Review of a selected configuration<a class="headerlink" href="#review-of-a-selected-configuration" title="Link to this heading">&para;</a></h3>
 <p>Assess particle distribution, free-surface position, conservation behaviour and resolution under the intended loading. Keep shifting strength, integration, kernel support and boundary treatment consistent with the selected case. The source comparisons do not establish physical validation, long-time stability or a universal error reduction for all simulations. Structural dynamics and other regularisation methods retain their independent numerical settings.</p>
-<h2 id="references">References<a class="headerlink" href="#references" title="Link to this heading">&para;</a></h2>
+<h2 id="further-reading">Further Reading<a class="headerlink" href="#further-reading" title="Link to this heading">&para;</a></h2>
 <p>The formulation and implementation discussion draws on the DualSPHysics Advanced Shifting XML Guide (March 2025) and the 8th DualSPHysics Workshop presentation on ALE-SPH and non-conservative pressure (2026).</p>
-<ul>
-<li>Lind et al. (2012), <em>Incompressible smoothed particle hydrodynamics for free-surface flows: A generalised diffusion-based algorithm for stability and validations for impulsive flows and propagating waves</em>, Journal of Computational Physics 231, 1499–1523.</li>
-<li>Skillen et al. (2013), the standard-shifting formulation cited in the DualSPHysics implementation, Computer Methods in Applied Mechanics and Engineering. <a href="https://doi.org/10.1016/j.cma.2013.05.017" rel="noopener noreferrer" target="_blank">DOI</a>.</li>
-<li>Marrone et al. (2010), <em>Fast free-surface detection and level-set function definition in SPH solvers</em>, Journal of Computational Physics 229, 3652–3663.</li>
-<li>Oger et al. (2016), <em>SPH accuracy improvement through the combination of a quasi-Lagrangian shifting transport velocity and consistent ALE formalisms</em>, Journal of Computational Physics 313, 76–98.</li>
-<li>Oger et al. (2007), <em>An improved SPH method: Towards higher order convergence</em>, Journal of Computational Physics 225, 1472–1492.</li>
-<li>Michel et al. (2023), <em>A regularized high-order diffusive smoothed particle hydrodynamics scheme without tensile instability</em>, Physics of Fluids 35.</li>
-<li>Bonet and Lok (1999), <em>Variational and momentum preservation aspects of smooth particle hydrodynamic formulations</em>, Computer Methods in Applied Mechanics and Engineering 180, 97–115.</li>
-</ul>
+<p>Lind, S. J., Xu, R., Stansby, P. K. and Rogers, B. D. (2012). <em>Incompressible smoothed particle hydrodynamics for free-surface flows: A generalised diffusion-based algorithm for stability and validations for impulsive flows and propagating waves</em>. Journal of Computational Physics, 231(4), 1499–1523. DOI: <a href="https://doi.org/10.1016/j.jcp.2011.10.027">10.1016/j.jcp.2011.10.027</a>.</p>
+<p>Skillen, A., Lind, S., Stansby, P. K. and Rogers, B. D. (2013). <em>Incompressible smoothed particle hydrodynamics (SPH) with reduced temporal noise and generalised Fickian smoothing applied to body–water slam and efficient wave–body interaction</em>. Computer Methods in Applied Mechanics and Engineering, 265, 163–173. DOI: <a href="https://doi.org/10.1016/j.cma.2013.05.017">10.1016/j.cma.2013.05.017</a>.</p>
+<p>Marrone, S., Colagrossi, A., Le Touzé, D. and Graziani, G. (2010). <em>Fast free-surface detection and level-set function definition in SPH solvers</em>. Journal of Computational Physics, 229, 3652–3663. DOI: <a href="https://doi.org/10.1016/j.jcp.2010.01.019">10.1016/j.jcp.2010.01.019</a>.</p>
+<p>Oger, G., Marrone, S., Le Touzé, D. and de Leffe, M. (2016). <em>SPH accuracy improvement through the combination of a quasi-Lagrangian shifting transport velocity and consistent ALE formalisms</em>. Journal of Computational Physics, 313, 76–98. DOI: <a href="https://doi.org/10.1016/j.jcp.2016.02.039">10.1016/j.jcp.2016.02.039</a>.</p>
+<p>Oger, G., Doring, M., Alessandrini, B. and Ferrant, P. (2007). <em>An improved SPH method: Towards higher order convergence</em>. Journal of Computational Physics, 225, 1472–1492. DOI: <a href="https://doi.org/10.1016/j.jcp.2007.01.039">10.1016/j.jcp.2007.01.039</a>.</p>
+<p>Michel, J., Colagrossi, A., Antuono, M. and Marrone, S. (2023). <em>A regularized high-order diffusive smoothed particle hydrodynamics scheme without tensile instability</em>. Physics of Fluids, 35, 103604. DOI: <a href="https://doi.org/10.1063/5.0165036">10.1063/5.0165036</a>.</p>
+<p>Bonet, J. and Lok, T.-S. L. (1999). <em>Variational and momentum preservation aspects of Smooth Particle Hydrodynamic formulations</em>. Computer Methods in Applied Mechanics and Engineering, 180(1–2), 97–115. DOI: <a href="https://doi.org/10.1016/S0045-7825(99)00051-1">10.1016/S0045-7825(99)00051-1</a>.</p>
 <p>For the practical families and original videos, see the <a href="../../examples_catalogue/catalogue/shiftingadv/">Advanced Shifting Examples Catalogue</a>.</p>
 <h2 id="full-advanced-shifting-xml-format-reference">Full Advanced Shifting XML format reference<a class="headerlink" href="#full-advanced-shifting-xml-format-reference" title="Link to this heading">&para;</a></h2>
 <p>Advanced Shifting is configured through the general execution parameters in <code>doc/xml_format/_FmtXML__Parameters.xml</code>. The package does not provide a separate complete Advanced Shifting format file. The full generic parameter file includes unrelated solver settings and is therefore not reproduced as a dedicated advanced reference.</p>
@@ -4678,7 +4655,7 @@ D_{\mathrm{standard}}=A\lVert\mathbf{u}_a\rVert h\,\Delta t.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 26, 2026 14:43:48 UTC">November 26, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 20:13:47 UTC">December 1, 2026</span>
   </span>
 
     

@@ -91,7 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 01 December 2026, 14:17 UTC.
+  Last updated: 01 December 2026, 20:38 UTC.
 
           </div>
           
@@ -2689,6 +2689,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further Reading
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4037,6 +4048,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further Reading
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4115,17 +4137,12 @@
 <h2 id="domain-decomposition-and-particle-exchange">Domain decomposition and particle exchange<a class="headerlink" href="#domain-decomposition-and-particle-exchange" title="Link to this heading">&para;</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarised here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
+<p><em>This theoretical material will be moved to the Theory section once it is available.</em></p>
 <hr />
 <p>Variable resolution assigns different particle spacings to different parts of a simulation. In the domain-decomposition method used here, each subdomain has its own particles and resolution. Additional buffer regions impose Dirichlet boundary conditions using information interpolated from adjacent subdomains. This allows a region around a body or another feature of interest to use a different spacing from the surrounding fluid.</p>
 <p>Particles belonging to different resolution domains do not take part in the usual direct fluid–fluid SPH interaction with one another. Instead, each domain interacts with its own buffer particles, whose physical properties are reconstructed from the coupled domain. The transfer of mass is evaluated through the Eulerian flux at points on the domain boundaries. Particles are created and removed in the buffers as required by that exchange.</p>
 <p>This description is important when interpreting refinement. The documented method uses separate coupled particle populations. It does not prescribe splitting every coarse particle into a fixed set of children or merging fine particles into a single coarse particle. A particle moving towards an interface belongs to its own subdomain; the exchange procedure supplies the neighbouring domain's buffer population. The XML described below does not define a general error-based adaptive splitting/merging criterion, a mass-redistribution rule or a user-selected conservation correction.</p>
-<p>The formulation is described by F. Ricci, R. Vacondio and A. Tafuni, <em>Multiscale smoothed particle hydrodynamics based on a domain-decomposition strategy</em>, Computer Methods in Applied Mechanics and Engineering, 418, 116500 (2024). The subsequent three-dimensional development is described by the same authors in <em>Three-dimensional variable resolution for multi-scale modeling in Smoothed Particle Hydrodynamics</em>, Computer Physics Communications (2025). These publications provide the theoretical context; the XML and execution controls below follow the supplied current configuration references.</p>
+<p>The formulation is described by Ricci et al. (2024). The three-dimensional extension is described by Ricci et al. (2025). These publications provide the theoretical context; the XML and execution controls below follow the supplied current configuration references.</p>
 <p><figure markdown>
   <img alt="Partitioned domains and their added buffer regions. Each fluid region retains its own resolution, while the buffers provide the coupling across the interface." src="../../assets/images/xml_guide/vresolution/partitioned-buffers.png" style="max-width:100%;height:auto;" width="720" />
   <figcaption><strong>Figure 1:</strong> Partitioned domains and their added buffer regions. Each fluid region retains its own resolution, while the buffers provide the coupling across the interface.</figcaption>
@@ -4491,12 +4508,7 @@ L_{\mathrm{overlap}}=o\,h,
 <p>The maximum interpolation order, reconstruction method and arithmetic precision control different parts of the exchange. Zeroth order uses normalised Shepard interpolation. First and second order use higher-order reconstruction, subject to the conditioning check. Liu–Liu correction and Moving Least Squares (MLS) are alternative algorithms; neither option changes the XML parent–child spacing ratio.</p>
 <div class="admonition danger">
 <p class="admonition-title">Editorial review: potential content for Theory</p>
-<p>This material has been provisionally identified as theoretical content. The reviewer is asked to assess whether it should:</p>
-<ul>
-<li>Remain in this XML Guide.</li>
-<li>Be summarised here and developed further in Theory.</li>
-<li>Be moved entirely to Theory once that section is completed.</li>
-</ul>
+<p><em>This theoretical material will be moved to the Theory section once it is available.</em></p>
 <hr />
 <p>For a scalar field <span class="arithmatex">\(f\)</span>, the normalised zeroth-order value has the form</p>
 <div class="arithmatex">\[
@@ -4607,7 +4619,7 @@ f_b=\frac{\sum_j f_j W_{bj}V_j}{\sum_j W_{bj}V_j},
 </span></code></pre></div>
 <p><code>XPeriodicIncZ</code> identifies the periodic axis and its cross-axis increment; a zero increment does not mean the parameter is inactive. Retain <code>active="#VResId==0"</code> and do not enable the same periodic condition in child domains. Other periodic layouts require their own supported configuration; this example is not a general compatibility statement for all moving-region arrangements.</p>
 <h3 id="waves-shifting-and-free-surfaces">Waves, shifting and free surfaces<a class="headerlink" href="#waves-shifting-and-free-surfaces" title="Link to this heading">&para;</a></h3>
-<p>The wave demonstrations emphasise advanced shifting. The current floating-duck configuration uses the following related settings. They retain the actual source choices, including <code>ShiftAdvALE=N</code> and <code>ShiftAdvNCPress=N</code>:</p>
+<p>The wave demonstrations emphasise advanced shifting. The FloatingDuck example uses Advanced Shifting (<code>Shifting=4</code>) with <code>ShiftAdvCoef=-0.01</code>, <code>ShiftAdvALE=N</code> and <code>ShiftAdvNCPress=Y</code>.</p>
 <p><strong>XML excerpt — duck-advanced-shifting.</strong> XML location: <code>case/execution/parameters</code>. Source: <code>examples/vresolution/05_FloatingDuck/CaseFloatingDuckVRes_Def.xml</code>. Retain the surrounding source case and its inputs; this fragment is not a complete simulation.</p>
 <p><div class="highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Shifting&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;4&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Shifting mode 0:None, 1:Ignore bound, 2:Ignore fixed, 3:Full, 4:Full advanced (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
@@ -4796,6 +4808,9 @@ f_b=\frac{\sum_j f_j W_{bj}V_j}{\sum_j W_{bj}V_j},
 </span><span id="__span-21-80"><a id="__codelineno-21-80" name="__codelineno-21-80" href="#__codelineno-21-80"></a><span class="w">    </span><span class="nt">&lt;/vres&gt;</span>
 </span><span id="__span-21-81"><a id="__codelineno-21-81" name="__codelineno-21-81" href="#__codelineno-21-81"></a><span class="nt">&lt;/casedef&gt;</span>
 </span></code></pre></div>
+<h2 id="further-reading">Further Reading<a class="headerlink" href="#further-reading" title="Link to this heading">&para;</a></h2>
+<p>Ricci, F., Vacondio, R. and Tafuni, A. (2024). <em>Multiscale Smoothed Particle Hydrodynamics based on a domain-decomposition strategy</em>. Computer Methods in Applied Mechanics and Engineering, 418, Part A, 116500. DOI: <a href="https://doi.org/10.1016/j.cma.2023.116500">10.1016/j.cma.2023.116500</a>.</p>
+<p>Ricci, F., Vacondio, R., Domínguez, J. M. and Tafuni, A. (2025). <em>Three-dimensional variable resolution for multi-scale modeling in Smoothed Particle Hydrodynamics</em>. Computer Physics Communications, 313, 109609. DOI: <a href="https://doi.org/10.1016/j.cpc.2025.109609">10.1016/j.cpc.2025.109609</a>.</p>
 
 
 
@@ -4816,7 +4831,7 @@ f_b=\frac{\sum_j f_j W_{bj}V_j}{\sum_j W_{bj}V_j},
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 26, 2026 14:43:48 UTC">November 26, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 20:13:47 UTC">December 1, 2026</span>
   </span>
 
     
