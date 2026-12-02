@@ -87,7 +87,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 02 December 2026, 13:02 UTC.
+  Last updated: 02 December 2026, 19:56 UTC.
 
           </div>
           
@@ -3589,7 +3589,7 @@
 <p>Devices composed of rigid bodies interacting through frictional contacts and several nonlinear constraints are extensively used in many engineering fields, either featuring a small number of unilateral contacts or including thousands of contacts between a large number of parts. Mechanisms involving contacts and impacts between parts can be modeled in terms of multi-body systems with unilateral constraints. The simulation of rigid contacts entails the solution of non-smooth equations of motion: the dynamics are non-smooth since the non-interpenetration, collision, and adhesion constraints are discontinuous. Considering the success of SPH for fluid descriptions and non-smooth multibody solvers for mechanical systems, attempting to couple both under a generalized framework should provide new simulation possibilities, by leveraging the strengths in both methods.</p>
 <p>The multi-body solver used is <a href="http://projectchrono.org/">Project Chrono</a>, an open-source high-performance library and set of applications enabling many applications such as wheeled and tracked vehicles operating on deformable terrains, robots, mechatronic systems, compliant mechanisms, and fluid solid interaction phenomena (Tasora et al. 2016). Systems can be made of rigid and flexible/compliant parts with constraints, motors and contacts; parts can have three-dimensional shapes for collision detection.</p>
 <p>DualSPHysics at the moment uses the rigid body, constraints and collision detection parts of the library. This allows a user to use a set of bodies described in meshes, specify restrictions applied to the bodies (from the implemented list of joints, hinges and springs) and compute interactions between bodies, in a similar fashion to the DEM implementation, but in a more stable manner. Realistic frictional behavior is also now possible, since a full Coulomb sliding/sticking/rolling model is used.</p>
-<p>The implementation strategy is to couple both models with a message passing interface, as structured in Figure <a href="#fig:scheme">?</a>. Once quantities from the rigid bodies are computed by DualSPHysics, the time step, along with the linear and angular accelerations from each body, computed solely from fluid- body interaction, are sent to our Project Chrono module. For that time step, Chrono returns the linear and angular velocities, as well as CC position, computed by integrating the fluid contributions with the dynamic or kinematic restrictions of the system, including collisions.</p>
+<p>The implementation couples both models through DSPHChronoLib, as structured in Figure <a href="#fig:scheme">?</a>. DualSPHysics supplies the time-step arguments and linear and angular acceleration inputs for each rigid body. These inputs include hydrodynamic interaction and applicable external-file, mooring and rigid-body weight contributions; they do not arise solely from fluid–body interaction. Chrono evaluates the configured mechanical restrictions and contacts, and the interface returns the centre-of-mass position and linear and angular velocities used to update body motion. The host already includes rigid-body weight, so the inspected implementation sets the global Chrono system gravity to zero. See the <a href="../../xml_guides/chrono/#output-files-and-additional-v6-controls">Chrono XML Guide</a> for the exchange quantities and output conventions.</p>
 <figure id="fig:scheme" data-latex-placement="h">
 <img src="../../assets/images/couplings/chrono_coupling.png" style="width:70.0%; background-color: #ffffff;" />
 <figcaption>Flow chart of the coupling between DualSPHysics and Project Chrono.</figcaption>
@@ -3786,7 +3786,7 @@ M \frac{d\boldsymbol{v}}{dt} &amp;= \sum_{i=1}^p
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 9, 2026 21:35:04 UTC">November 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 18:48:18 UTC">December 2, 2026</span>
   </span>
 
     

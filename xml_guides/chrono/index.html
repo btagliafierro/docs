@@ -91,7 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 02 December 2026, 13:02 UTC.
+  Last updated: 02 December 2026, 19:56 UTC.
 
           </div>
           
@@ -4106,11 +4106,11 @@
 <p>The XML excerpts below require the surrounding case definitions, geometry, bodies and parameters indicated by their XML locations. Reference-format options are identified separately.</p>
 <h2 id="coupling-architecture-and-model-selection">Coupling architecture and model selection<a class="headerlink" href="#coupling-architecture-and-model-selection" title="Link to this heading">&para;</a></h2>
 <p>DualSPHysics discretises the fluid and boundary geometry into particles, evaluates the fluid dynamics and computes fluid–solid interaction. DSPHChronoLib provides the communication layer between DualSPHysics and Project Chrono. Chrono solves the configured mechanical constraints and solid–solid contacts; its FEA module supplies the structural response when ChronoFEA bodies are present.</p>
-<p>For a rigid floating body, DualSPHysics transfers the interaction-derived linear and angular input to the library and obtains the updated centre, linear velocity and angular velocity. The coupling then updates the particle boundary. A mechanical constraint restricts or loads the connected bodies; a contact model resolves collisions. These responsibilities remain distinct even when both act on the same body.</p>
+<p>For a rigid floating body, the host supplies linear and angular acceleration inputs to DSPHChronoLib and receives the updated centre, linear velocity and angular velocity. The transferred loading includes hydrodynamic interaction and applicable external, mooring and rigid-body weight contributions. The coupling then updates the particle boundary. A mechanical constraint restricts or loads the connected bodies; a contact model resolves collisions. These responsibilities remain distinct even when both act on the same body.</p>
 <figure>
 <p><img alt="DualSPHysics, DSPHChronoLib and Project Chrono exchange information through the coupling interface." src="../../assets/images/xml_guide/chrono/coupling-components.png" style="max-width:100%;height:auto;" width="720" />
   </p>
-<figcaption><strong>Figure 10:</strong> DualSPHysics, DSPHChronoLib and Project Chrono exchange information through the coupling interface.</figcaption>
+<figcaption><strong>Figure 1:</strong> DualSPHysics, DSPHChronoLib and Project Chrono exchange information through the coupling interface.</figcaption>
 </figure>
 <p>A rigid body retains its shape. A <a href="../chronofea/">ChronoFEA beam</a> instead has structural nodes and section properties, with a particle representation reconstructed from its deforming beam mesh. The separate <a href="../flexstruc/">TL-SPH Flexible Structures model</a> computes solid dynamics within DualSPHysics using structural particles. Their material definitions and mechanical constraints are not interchangeable.</p>
 <p>The selected installation must supply compatible libraries, including FEA support where needed. Upstream Project Chrono capabilities and workshop compilation recipes do not, by themselves, establish that a particular element or actuator is exposed by the current DualSPHysics XML interface.</p>
@@ -4174,10 +4174,76 @@
 <p>An underscore-prefixed entry such as <code>_savedata</code> is inactive. Several current cases retain such entries, so their displayed values must not be described as enabled output settings.</p>
 <h3 id="output-files-and-additional-v6-controls">Output files and additional v6 controls<a class="headerlink" href="#output-files-and-additional-v6-controls" title="Link to this heading">&para;</a></h3>
 <p>The implementation still writes <code>CfgChrono_Scheme.vtk</code>, <code>ChronoBody_forces.csv</code> and <code>ChronoExchange_mkbound_&lt;number&gt;.csv</code>. Names containing a boundary number depend on the configured bodies. Spring representations use <code>SpringVtk/Chrono_Springs_&lt;sequence&gt;.vtk</code>; collision geometry is generated under <code>chrono_objs/</code>. These paths are relative to the configured simulation output directory, whose name need not be <code>Case_out</code>.</p>
-<p><code>ChronoExchange_mkbound_&lt;number&gt;.csv</code> records linear acceleration inputs in m/s², angular acceleration inputs in rad/s² and returned body kinematics. These acceleration columns are not forces in newtons. Body and link force outputs are separate products; confirm their load contributions, coordinate frames and moment references before interpreting a resultant as an impact-force measure.</p>
-<p>The current format also documents <code>gravity</code> (default <code>true</code>), <code>ompthreads</code> (default <code>1</code>) and optional <code>timestepper/substepping</code>. Substepping has <code>off</code>, <code>fixed</code> and <code>auto</code> modes, with <code>maxdt</code>, <code>maxsteps</code>, <code>maxdispdp</code> and <code>maxrot</code> controls. These are additional v6 reference options, not changes to apply automatically to the source cases. Choose their values consistently with the case discretisation and time stepping.</p>
+<p>The inspected writers distinguish the following products:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Recorded quantities and interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ChronoExchange_mkbound_&lt;number&gt;.csv</code></td>
+<td>Step/time arguments, <code>dt</code>, requested <code>chrono_dt</code> and <code>chrono_substeps</code>, predictor flag, input linear acceleration (m/s²), input angular acceleration (rad/s²), returned centre (m), linear velocity (m/s) and angular velocity (rad/s)</td>
+</tr>
+<tr>
+<td><code>ChronoBody_forces.csv</code></td>
+<td>Applied accumulator-0 linear force in global axes (N) and body-local torque about the centre of mass (N·m), with Chrono time and subdivision diagnostics</td>
+</tr>
+<tr>
+<td><code>ChronoLink_forces.csv</code></td>
+<td>Raw link-type-dependent reaction force and moment from <code>GetReaction2</code>; its frame and included contributions require interpretation for the specific link</td>
+</tr>
+</tbody>
+</table>
+<p>The acceleration columns are not forces in newtons. The rigid-body accumulator contains transferred applied loads, rather than the complete contact and joint reaction balance. It must not be interpreted as a complete impact-force or PTO measurement. Link reactions do not have one established universal output convention; in particular, the reference frame of TSDA output and inclusion of internal PTO forces remain to be confirmed.</p>
+<p>The supplied source declares Project Chrono core 9.0.1, the DualSPHysics-modified version 9.0.1.15 and DSPHChronoLib wrapper 9.1.4. These are distinct version identifiers; matching release-build provenance cannot be inferred from empty marker filenames alone. The inspected CPU path selects <strong>linearised implicit Euler</strong>, with automatic <strong>BB (Barzilai–Borwein)</strong> for rigid-only systems and <strong>MINRES</strong> when FEA is present. <code>ompthreads</code> requests CPU OpenMP threading (default <code>1</code>); it does not establish a separate supported multicore or GPU Chrono backend. Legacy HHT attributes in examples do not select HHT through the current XML reader.</p>
+<p>The optional <code>timestepper/substepping</code> controls request internal subdivisions:</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Verified default / units</th>
+<th>Selection rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Substepping absent</td>
+<td>Off</td>
+<td>No subdivision is requested</td>
+</tr>
+<tr>
+<td><code>mode</code> when substepping is present</td>
+<td><code>auto</code></td>
+<td><code>off</code> disables subdivision; <code>fixed</code> uses the requested subdivision cap; <code>auto</code> also considers current velocities</td>
+</tr>
+<tr>
+<td><code>maxdt</code></td>
+<td><code>0</code> s</td>
+<td>Positive values request at least <code>ceil(dt/maxdt)</code> subdivisions; zero disables this criterion</td>
+</tr>
+<tr>
+<td><code>maxsteps</code></td>
+<td><code>1</code>, integer at least 1</td>
+<td>Caps the requested count and can override the other limits; fixed mode requests this count</td>
+</tr>
+<tr>
+<td><code>maxdispdp</code></td>
+<td><code>0</code>, dimensionless</td>
+<td>Positive values limit estimated displacement relative to <code>dp</code> using current linear speed</td>
+</tr>
+<tr>
+<td><code>maxrot</code></td>
+<td><code>0</code> rad</td>
+<td>Positive values limit estimated rotation using current angular speed</td>
+</tr>
+</tbody>
+</table>
+<p>The adaptive count takes the largest enabled request based on the time-step and start-of-call rigid-body/FEA-node velocities, then caps it at <code>maxsteps</code>. Thus <code>maxdt</code> is not an unconditional bound when that cap is reached. This is a velocity-based heuristic, not error-controlled integration or a guarantee of coupled stability. The reported subdivision count and nominal <code>chrono_dt</code> need not equal the actual number or exact duration of internal integration steps. Choose controls consistently with the complete case; no example settings are changed here. The <code>gravity</code> switch (default <code>true</code>) enables the separate FEA mesh-gravity mechanism where applicable; rigid weight already arrives through the host input.</p>
 <h3 id="scaling-transferred-fluid-forces">Scaling transferred fluid forces<a class="headerlink" href="#scaling-transferred-fluid-forces" title="Link to this heading">&para;</a></h3>
-<p><code>scaleforce</code> is a child of <code>case/execution/special/chrono</code>, containing <code>body</code> entries selected by <code>mkbound</code>. It is not an attribute to add to <code>bodyfloating</code>. The current format describes its coefficients as scaling the transferred fluid force. For constant coefficients, the component-wise interpretation is</p>
+<p><code>scaleforce</code> is a child of <code>case/execution/special/chrono</code>, containing <code>body</code> entries selected by <code>mkbound</code>. It is not an attribute to add to <code>bodyfloating</code>. For rigid bodies, its coefficients scale the <strong>total transferred linear force</strong>, including applicable hydrodynamic, external, mooring and weight contributions. They do not directly multiply rigid-body torque or independently calculated contact and joint reactions. For constant coefficients, the component-wise interpretation is</p>
 <div class="arithmatex">\[F'_x=s_x F_x,\qquad F'_y=s_y F_y,\qquad F'_z=s_z F_z.\]</div>
 <p>The following is a single constant-coefficient alternative from the complete Chrono format. Its boundary identifier must correspond to a body declared in the surrounding case. The values are illustrative, not a general prescription for two-dimensional scaling.</p>
 <p><strong>XML excerpt — constant-force-scale.</strong> XML location: <code>case/execution/special/chrono/scaleforce</code>. Source: <code>doc/xml_format/_FmtXML_Chrono.xml</code>.</p>
@@ -4214,8 +4280,8 @@
 </tr>
 </tbody>
 </table>
-<p>The factors are dimensionless. The reader warns when <code>scaleforce</code> is used outside a 2D simulation. Scaling changes the applied loading and therefore the body response; it is not a visualisation setting or a replacement for mass, inertia, material properties, gravity or contact calibration. The reference identifies fluid-force scaling and does not establish a universal rescaling of every contact, constraint, gravitational force or torque.</p>
-<p>The complete format also illustrates time-dependent <code>scale</code> entries and an external <code>file</code>. Those are alternatives requiring their own time series and compatible body selection. The current reader's selection of variable series needs confirmation when several <code>body</code> entries coexist; the constant excerpt above does not establish that such combinations are interchangeable or runtime-validated.</p>
+<p>The factors are dimensionless. The reader warns when <code>scaleforce</code> is used outside a 2D simulation. Scaling changes the applied loading and therefore the body response; it is not a visualisation setting or a replacement for mass, inertia, material properties, gravity or contact calibration. For FEA, the corresponding component factors multiply nodal forces or distributed force per unit length and applicable nodal torques on the inspected 3D path. Separately assembled mesh gravity is not scaled by these factors.</p>
+<p>The complete format also illustrates time-dependent <code>scale</code> entries and an external <code>file</code>. Coefficient histories are sampled at the host <code>TimeStep</code> before the coupling call and held through its internal substeps. This is not continuous re-evaluation during structural integration. These alternatives require their own time series and compatible body selection; multi-body variable-history selection remains a developer question.</p>
 <h2 id="collision-models-and-configuration">Collision models and configuration<a class="headerlink" href="#collision-models-and-configuration" title="Link to this heading">&para;</a></h2>
 <p>For Chrono contact modelling, check three related parts of the complete case: the <code>CHR</code> collision algorithm, contact/material configuration, and the collision geometry attached to each participating body. Defining a mechanical link alone does not enable body contact.</p>
 <h3 id="nsc-and-smc">NSC and SMC<a class="headerlink" href="#nsc-and-smc" title="Link to this heading">&para;</a></h3>
@@ -4303,7 +4369,7 @@
 <figure>
 <p><img alt="PVC cube 51 inside fixed steel tank 0" src="../../assets/images/xml_guide/chrono/collision-bodies.png" style="max-width:100%;height:auto;" width="720" />
   </p>
-<figcaption><strong>Figure 1:</strong> Fixed steel tank (<code>mkbound=0</code>) and PVC floating body (<code>mkbound=51</code>) used to illustrate the Chrono collision configuration.</figcaption>
+<figcaption><strong>Figure 2:</strong> Fixed steel tank (<code>mkbound=0</code>) and PVC floating body (<code>mkbound=51</code>) used to illustrate the Chrono collision configuration.</figcaption>
 </figure>
 <p><strong>XML excerpt — floating-material.</strong> XML location: <code>case/casedef</code>. Source: <code>examples/chrono/07_DamBreakCubes/DamBreak1Cube_Def.xml</code>.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">&lt;floatings&gt;</span>
@@ -4369,20 +4435,26 @@
 <figure>
 <p><img alt="Normal arrows on the cube and inner tank surfaces" src="../../assets/images/xml_guide/chrono/collision-normals.png" style="max-width:100%;height:auto;" width="720" />
   </p>
-<figcaption><strong>Figure 2:</strong> Contact-surface normals on the floating body and the inner walls of the fixed tank.</figcaption>
+<figcaption><strong>Figure 3:</strong> Contact-surface normals on the floating body and the inner walls of the fixed tank.</figcaption>
 </figure>
 <p>For the current IDs, generated filenames follow <code>cube1_mkb0051.obj</code> and <code>tank_mkb0000.obj</code> under <code>chrono_objs/</code>; the older slide uses <code>cube_mkb0051.obj</code> because its body ID differs.</p>
+<p><code>modelnormal="original"</code>, <code>"invert"</code> and <code>"twoface"</code> control collision-mesh face winding: retain it, reverse it or represent both directions. These are separate from the <a href="../mdbc/">mDBC boundary-to-ghost-point vectors</a>. A collision-mesh winding change does not automatically alter mDBC vectors, and mDBC definitions do not set collision-mesh winding. This distinction does not establish numerical validation of every mDBC/contact combination.</p>
 <p>The current reference also includes optional NSC rolling/spinning friction, damping and compliance settings, and SMC <code>kn</code>, <code>gn</code> and <code>adhesion</code>. These are alternatives to extend the appropriate model, not instructions to paste all reference blocks together. The reader rejects inconsistent or duplicate NSC/SMC alternatives. Refer to <code>doc/xml_format/_FmtXML_Chrono.xml</code> for their exact syntax; no numerical tuning or undocumented units are introduced here.</p>
 <h2 id="linear-spring">Linear spring<a class="headerlink" href="#linear-spring" title="Link to this heading">&para;</a></h2>
 <p><code>link_linearspring</code> connects two body attachment points with stiffness and viscous damping. It is useful for a spring-supported float or a restrained body. The point-absorber source connects fixed <code>Bottom</code> (0) and floating <code>Floater</code> (50), initially separated by 0.325 m. Its floating-body definition permits vertical translation and restricts rotations; the link excerpt alone does not impose those degrees of freedom.</p>
 <figure>
 <p><img alt="Vertical spring between Bottom 0 and Floater 50, with attachment coordinates" src="../../assets/images/xml_guide/chrono/linear-spring.png" style="max-width:100%;height:auto;" width="720" />
   </p>
-<figcaption><strong>Figure 3:</strong> Linear spring connecting the fixed structure and floating body, with an initial attachment-point separation of 0.325 m.</figcaption>
+<figcaption><strong>Figure 4:</strong> Linear spring connecting the fixed structure and floating body, with an initial attachment-point separation of 0.325 m.</figcaption>
 </figure>
-<p>The presentation writes the PTO response as</p>
-<div class="arithmatex">\[F_{\mathrm{PTO}} = k\,z + c\,\mathrm{vel}.z.\]</div>
-<p>Here <code>k</code> and <code>c</code> denote stiffness and viscous damping, and <code>vel.z</code> denotes vertical velocity in the illustrated motion. The slide does not fully specify the zero of <code>z</code> or whether this is a reaction or applied force. The XML specifies a non-zero equilibrium length. Do not substitute the absolute attachment coordinate into this equation or infer a universal force direction from its plus signs.</p>
+<p>Let <span class="arithmatex">\(\mathbf p_1,\mathbf p_2\)</span> be the current attachment positions on bodies 1 and 2, and <span class="arithmatex">\(\mathbf v_1,\mathbf v_2\)</span> their attachment-point velocities, including rotational motion. For non-zero attachment separation, define</p>
+<div class="arithmatex">\[L=\lVert\mathbf p_1-\mathbf p_2\rVert,\qquad
+\mathbf e=\frac{\mathbf p_1-\mathbf p_2}{L},\qquad
+\dot L=\mathbf e\cdot(\mathbf v_1-\mathbf v_2).\]</div>
+<p>With rest length <span class="arithmatex">\(L_0\)</span>, the applied restoring force on <strong>body 1</strong> is</p>
+<div class="arithmatex">\[\mathbf F_1=[-k(L-L_0)-c\dot L]\,\mathbf e,\qquad
+\mathbf F_2=-\mathbf F_1.\]</div>
+<p>Here <span class="arithmatex">\(k\)</span> is in N/m and <span class="arithmatex">\(c\)</span> in N·s/m. Each force acts at its attachment, generating the moment <span class="arithmatex">\((\mathbf p_i-\mathbf r_{G,i})\times\mathbf F_i\)</span> about that body's centre of mass. Extension is <span class="arithmatex">\(L-L_0\)</span>, not an absolute attachment coordinate. The presentation's scalar <span class="arithmatex">\(F_{\mathrm{PTO}}=kz+c\,\mathrm{vel}.z\)</span> can describe an oppositely signed measured reaction only once the receiver, axis and displacement reference are defined; it must not be substituted as a universal applied-force law.</p>
 <p>This is the source's entire <code>chrono</code> element. It still requires its surrounding case and <code>execution/parameters</code>, including the source's collision choice. It is not a standalone executable case.</p>
 <p><strong>XML excerpt — linear-spring.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/chrono/10_PointAbsorber/CasePointAbsorberSpring_Def.xml</code>.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">&lt;chrono&gt;</span>
@@ -4471,7 +4543,7 @@
 <figure>
 <p><img alt="Coulomb connection between Bottom and Floater with vertical axes" src="../../assets/images/xml_guide/chrono/coulomb-damping.png" style="max-width:100%;height:auto;" width="720" />
   </p>
-<figcaption><strong>Figure 4:</strong> Coulomb damping connection between the fixed structure and floating body, with force opposing vertical motion.</figcaption>
+<figcaption><strong>Figure 5:</strong> Coulomb damping connection between the fixed structure and floating body, with force opposing vertical motion.</figcaption>
 </figure>
 <p><strong>XML excerpt — coulomb-damping.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/chrono/10_PointAbsorber/CasePointAbsorberCoulomb_Def.xml</code>.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">&lt;chrono&gt;</span>
@@ -4529,7 +4601,7 @@
 <figure>
 <p><img alt="Floater constrained along global vertical direction at point 2,0,0.4" src="../../assets/images/xml_guide/chrono/sliding-joint.png" style="max-width:100%;height:auto;" width="720" />
   </p>
-<figcaption><strong>Figure 5:</strong> Sliding constraint defining the global vertical direction of motion and the joint reference point.</figcaption>
+<figcaption><strong>Figure 6:</strong> Sliding constraint defining the global vertical direction of motion and the joint reference point.</figcaption>
 </figure>
 <p><strong>XML excerpt — sliding-joint.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/chrono/10_PointAbsorber/CasePointAbsorberPointLine_Def.xml</code>.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">&lt;chrono&gt;</span>
@@ -4589,7 +4661,7 @@
 <figure>
 <p><img alt="Historical two-arm and ball articulated system with labelled joint positions" src="../../assets/images/xml_guide/chrono/spherical-joint.png" style="max-width:100%;height:auto;" width="650" />
   </p>
-<figcaption><strong>Figure 6:</strong> Spherical joints connecting two articulated arms and a terminal body to the fixed reference frame.</figcaption>
+<figcaption><strong>Figure 7:</strong> Spherical joints connecting two articulated arms and a terminal body to the fixed reference frame.</figcaption>
 </figure>
 <p>The historical diagram shows links at <code>(5,5,5.2)</code>, <code>(7,5,5.2)</code> and <code>(9,5,5.2)</code> between <code>arm0</code> and the world, <code>arm0</code> and <code>arm1</code>, and <code>arm1</code> and <code>ball</code>. The <strong>current</strong> <code>CasePendulum_Def.xml</code> instead defines four arm segments and points along the y direction. Its excerpt below preserves those current coordinates; it does not recreate the diagram's older geometry. Its collision algorithm is <code>FREE</code>, and <code>_savedata</code> is inactive.</p>
 <p><strong>XML excerpt — spherical-joint.</strong> XML location: <code>case/execution/special</code>. Source: <code>examples/chrono/01_Pendulum/CasePendulum_Def.xml</code>.</p>
@@ -4658,9 +4730,9 @@
   </p>
 <figcaption><strong>Figure 8:</strong> Hinge joint defining wheel rotation about the specified axis through (1.0, 0.0, 0.6) m.</figcaption>
 </figure>
-<p>The presentation gives the torsional response as</p>
-<div class="arithmatex">\[M_{\mathrm{PTO}} = k\,\theta + c\,\mathrm{vel}.\theta.\]</div>
-<p><code>θ</code> denotes angular displacement and <code>vel.θ</code> angular velocity in the slide's notation. The positive rotation, reference angle and action/reaction interpretation are not fully defined by the slide. The equation is retained without assigning an unsupported universal torque sign.</p>
+<p>For a <strong>single hinge</strong>, define positive <span class="arithmatex">\(\theta\)</span> as the angle of body 1 relative to body 2 around the selected hinge axis, measured from the initially aligned link-marker frames, and <span class="arithmatex">\(\dot\theta\)</span> as the corresponding relative angular velocity. The applied restoring torque on body 1 is</p>
+<div class="arithmatex">\[M_1=-k\theta-c\dot\theta,\qquad M_2=-M_1.\]</div>
+<p>The coefficients have units N·m/rad and N·m·s/rad. The initial aligned-marker configuration supplies the reference; <span class="arithmatex">\(\theta\)</span> is not an arbitrary global Euler angle. A measured PTO reaction can use the opposite sign, explaining the presentation's positive-sign convention. This scalar hinge description must not be generalised to every three-dimensional rotational link or treated as an unwrapped rotation history.</p>
 <p>These are sibling declarations and the hinge from the current wheel-and-pulley case; its pulley link is shown separately below.</p>
 <p><strong>XML excerpt — hinge.</strong> XML location: <code>case/execution/special/chrono</code>. Source: <code>examples/chrono/11_CurrentWheelPulley/CaseCurrentWheelPulley_Def.xml</code>.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">&lt;bodyfixed</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;domain&quot;</span><span class="w"> </span><span class="na">mkbound=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">modelfile=</span><span class="s">&quot;AutoActual&quot;</span><span class="nt">/&gt;</span>
@@ -4759,6 +4831,7 @@
 </table>
 <p>The source body declarations retain <code>modelfile="AutoActual"</code>, but this case has no active <code>collision</code> section. Those attributes alone do not demonstrate enabled contacts.</p>
 <h2 id="related-documentation-and-examples">Related documentation and examples<a class="headerlink" href="#related-documentation-and-examples" title="Link to this heading">&para;</a></h2>
+<p>In the inspected host sequence, Chrono is skipped during the Symplectic predictor and invoked during the corrector. FEA loads are prepared before that call and FEA particle geometry is reconstructed afterwards. Mooring forces are updated subsequently for the next body-force evaluation. Variable link and force-scaling histories are sampled at <code>TimeStep</code>, whereas prescribed FEA load histories are sampled at <code>TimeStep+dt</code>. Internal Chrono subdivisions do not refresh SPH interactions. A supplied <code>dt</code> argument alone does not establish that Chrono has advanced over that entire interval.</p>
 <ul>
 <li><a href="../../couplings/chrono/">Coupling DualSPHysics with Project Chrono</a> — coupling theory and background.</li>
 <li><a href="../../examples_catalogue/catalogue/chrono/">Chrono Examples Catalogue</a> — all numbered Chrono families, descriptions and videos.</li>
@@ -4811,11 +4884,11 @@
 </span><span id="__span-13-40"><a id="__codelineno-13-40" name="__codelineno-13-40" href="#__codelineno-13-40"></a><span class="w">            </span><span class="nt">&lt;ompthreads</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Number of Chrono OpenMP threads (default=1)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-13-41"><a id="__codelineno-13-41" name="__codelineno-13-41" href="#__codelineno-13-41"></a><span class="w">            </span><span class="cm">&lt;!-- Optional Chrono internal substepping. --&gt;</span>
 </span><span id="__span-13-42"><a id="__codelineno-13-42" name="__codelineno-13-42" href="#__codelineno-13-42"></a><span class="w">            </span><span class="nt">&lt;timestepper&gt;</span>
-</span><span id="__span-13-43"><a id="__codelineno-13-43" name="__codelineno-13-43" href="#__codelineno-13-43"></a><span class="w">                </span><span class="nt">&lt;substepping</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;off&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;off|fixed|auto. When off, one Chrono step is used per DualSPHysics step.&quot;</span><span class="nt">&gt;</span>
-</span><span id="__span-13-44"><a id="__codelineno-13-44" name="__codelineno-13-44" href="#__codelineno-13-44"></a><span class="w">                    </span><span class="nt">&lt;maxdt</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Maximum internal Chrono dt. 0 uses DualSPHysics dt.&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-13-45"><a id="__codelineno-13-45" name="__codelineno-13-45" href="#__codelineno-13-45"></a><span class="w">                    </span><span class="nt">&lt;maxsteps</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Maximum Chrono substeps per DualSPHysics step.&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-13-46"><a id="__codelineno-13-46" name="__codelineno-13-46" href="#__codelineno-13-46"></a><span class="w">                    </span><span class="nt">&lt;maxdispdp</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Adaptive limit based on body displacement / dp. 0 disables it.&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-13-47"><a id="__codelineno-13-47" name="__codelineno-13-47" href="#__codelineno-13-47"></a><span class="w">                    </span><span class="nt">&lt;maxrot</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Adaptive limit based on body rotation [rad]. 0 disables it.&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-13-43"><a id="__codelineno-13-43" name="__codelineno-13-43" href="#__codelineno-13-43"></a><span class="w">                </span><span class="nt">&lt;substepping</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;off&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;off|fixed|auto. When off, no internal subdivision is requested.&quot;</span><span class="nt">&gt;</span>
+</span><span id="__span-13-44"><a id="__codelineno-13-44" name="__codelineno-13-44" href="#__codelineno-13-44"></a><span class="w">                    </span><span class="nt">&lt;maxdt</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Requested internal Chrono dt limit in seconds. Zero disables this criterion; maxsteps can override it.&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-13-45"><a id="__codelineno-13-45" name="__codelineno-13-45" href="#__codelineno-13-45"></a><span class="w">                    </span><span class="nt">&lt;maxsteps</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Cap on requested Chrono subdivisions (default=1).&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-13-46"><a id="__codelineno-13-46" name="__codelineno-13-46" href="#__codelineno-13-46"></a><span class="w">                    </span><span class="nt">&lt;maxdispdp</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Dimensionless displacement limit relative to dp, estimated from current speed. Zero disables it.&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-13-47"><a id="__codelineno-13-47" name="__codelineno-13-47" href="#__codelineno-13-47"></a><span class="w">                    </span><span class="nt">&lt;maxrot</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Rotation limit in radians, estimated from current angular speed. Zero disables it.&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-13-48"><a id="__codelineno-13-48" name="__codelineno-13-48" href="#__codelineno-13-48"></a><span class="w">                </span><span class="nt">&lt;/substepping&gt;</span>
 </span><span id="__span-13-49"><a id="__codelineno-13-49" name="__codelineno-13-49" href="#__codelineno-13-49"></a><span class="w">            </span><span class="nt">&lt;/timestepper&gt;</span>
 </span><span id="__span-13-50"><a id="__codelineno-13-50" name="__codelineno-13-50" href="#__codelineno-13-50"></a><span class="w">            </span><span class="cm">&lt;!-- Enable collisions for chrono --&gt;</span>
@@ -4984,9 +5057,9 @@
 </span><span id="__span-13-213"><a id="__codelineno-13-213" name="__codelineno-13-213" href="#__codelineno-13-213"></a>
 </span><span id="__span-13-214"><a id="__codelineno-13-214" name="__codelineno-13-214" href="#__codelineno-13-214"></a><span class="cm">&lt;!-- ***=============================================================*** --&gt;</span>
 </span><span id="__span-13-215"><a id="__codelineno-13-215" name="__codelineno-13-215" href="#__codelineno-13-215"></a><span class="cm">&lt;!-- ***=============================================================*** --&gt;</span>
-</span><span id="__span-13-216"><a id="__codelineno-13-216" name="__codelineno-13-216" href="#__codelineno-13-216"></a><span class="cm">&lt;!-- *** Attribute &quot;scaleforce&quot; in bodyfloating elements to enable   *** --&gt;</span>
-</span><span id="__span-13-217"><a id="__codelineno-13-217" name="__codelineno-13-217" href="#__codelineno-13-217"></a><span class="cm">&lt;!-- *** the use of a coefficient to scale the forces of each object.*** --&gt;</span>
-</span><span id="__span-13-218"><a id="__codelineno-13-218" name="__codelineno-13-218" href="#__codelineno-13-218"></a><span class="cm">&lt;!-- *** The scale factor will be multipled by the fluid force       *** --&gt;</span>
+</span><span id="__span-13-216"><a id="__codelineno-13-216" name="__codelineno-13-216" href="#__codelineno-13-216"></a><span class="cm">&lt;!-- *** Use chrono/scaleforce/body to scale transferred linear forces. *** --&gt;</span>
+</span><span id="__span-13-217"><a id="__codelineno-13-217" name="__codelineno-13-217" href="#__codelineno-13-217"></a><span class="cm">&lt;!-- *** Rigid input includes hydrodynamic, external, mooring and weight loads. *** --&gt;</span>
+</span><span id="__span-13-218"><a id="__codelineno-13-218" name="__codelineno-13-218" href="#__codelineno-13-218"></a><span class="cm">&lt;!-- *** Rigid torque is not directly scaled by these coefficients. *** --&gt;</span>
 </span><span id="__span-13-219"><a id="__codelineno-13-219" name="__codelineno-13-219" href="#__codelineno-13-219"></a><span class="nt">&lt;chrono</span><span class="w"> </span><span class="na">active=</span><span class="s">&quot;true&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-13-220"><a id="__codelineno-13-220" name="__codelineno-13-220" href="#__codelineno-13-220"></a><span class="w">    </span><span class="nt">&lt;scaleforce&gt;</span>
 </span><span id="__span-13-221"><a id="__codelineno-13-221" name="__codelineno-13-221" href="#__codelineno-13-221"></a><span class="w">        </span><span class="nt">&lt;body</span><span class="w"> </span><span class="na">mkbound=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Scale forces in all directions.&quot;</span><span class="nt">/&gt;</span>
@@ -5048,7 +5121,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 26, 2026 14:43:48 UTC">November 26, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 18:48:18 UTC">December 2, 2026</span>
   </span>
 
     
