@@ -91,7 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 02 December 2026, 21:57 UTC.
+  Last updated: 02 December 2026, 22:13 UTC.
 
           </div>
           
@@ -4336,6 +4336,7 @@
 <p>These are the roles of the formulation's components, not guarantees of stability or accuracy for every geometry and material. The structural model must still be resolved adequately and checked for the intended deformation and loading.</p>
 <h3 id="particle-representation-and-deformation">Particle representation and deformation<a class="headerlink" href="#particle-representation-and-deformation" title="Link to this heading">&para;</a></h3>
 <p>The structure is generated as boundary particles with its own <code>mkbound</code>. A motion declaration classifies that marker as moving, while <code>flexstrucbody</code> assigns the structural material and links it to its clamp. Structural connectivity comes from particle neighbours in the material reference configuration; no user-specified finite-element connectivity or nodal rotational degrees of freedom are defined by this XML.</p>
+<p>Structural connectivity is determined by particle proximity in the reference configuration, rather than by marker identity. This allows a single flexible structure to consist of multiple regions with different material properties. To prevent structural connections between independent flexible bodies, their initial separation should be greater than twice the smoothing length (2h).</p>
 <div class="admonition danger">
 <p class="admonition-title">Editorial review: potential content for Theory</p>
 <p>This theoretical material is retained here for review and may subsequently be moved to the Theory section.</p>
@@ -4601,7 +4602,7 @@ k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
 <p>The structural internal forces use the reference-configuration neighbours, constitutive stresses, kernel correction and any selected hourglass term. Fluid boundary pressure is not the structural constitutive stress. In a structural-only case such as CSM3, the structural material and loading still determine deformation even without a surrounding fluid population; that example retains its source gravity of (0, 0, −2) m/s².</p>
 <h3 id="normals-for-mdbc">Normals for mDBC<a class="headerlink" href="#normals-for-mdbc" title="Link to this heading">&para;</a></h3>
 <p>Initial surface normals are required when mDBC is selected, as for other fixed or moving boundaries. The deforming surface must have a suitable geometric description and initial normal assignment; a <code>flexstrucs</code> section does not generate that information by itself. See <a href="../mdbc/">Modified Dynamic Boundary Conditions</a> for normal generation and boundary-layer geometry.</p>
-<p>The current structural implementation updates a non-zero initial boundary-normal vector using the inverse transpose of the deformation gradient and retains its original magnitude.</p>
+<p>As the structure deforms, the boundary normal is updated using the inverse transpose of the deformation gradient. The resulting vector is rescaled to preserve its initial magnitude, maintaining the original normal offset used by the mDBC boundary treatment.</p>
 <div class="admonition danger">
 <p class="admonition-title">Editorial review: potential content for Theory</p>
 <p>This theoretical material is retained here for review and may subsequently be moved to the Theory section.</p>
@@ -4848,7 +4849,7 @@ k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 14:10:05 UTC">December 1, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 22:07:59 UTC">December 2, 2026</span>
   </span>
 
     
