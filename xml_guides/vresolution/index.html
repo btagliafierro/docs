@@ -91,7 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 02 December 2026, 03:20 UTC.
+  Last updated: 02 December 2026, 13:02 UTC.
 
           </div>
           
@@ -2676,6 +2676,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Representative configurations and review checks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compatibility-and-shifting-choices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility and shifting choices
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4035,6 +4052,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Representative configurations and review checks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compatibility-and-shifting-choices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility and shifting choices
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4194,6 +4228,7 @@
 </table>
 <p><code>active="true"</code> or <code>active="false"</code> can activate or deactivate the <code>vres</code> definition and individual boxes. Retain the resulting hierarchy when changing activation: a child is part of its parent's definition. The outermost domain is identified by <code>#VResId==0</code>; active child domains receive subsequent identifiers as the hierarchy is processed. Reordering or disabling boxes can therefore change the identifiers used by conditional special configurations. Do not use a figure's descriptive “Zone 2” label as an assumed value of <code>VResId</code>.</p>
 <p>The excerpts on this page are independent selections from their stated source cases or references. They require the enclosing geometry, constants, body definitions, data files and solver settings. They must not be assembled into a new simulation by copying unrelated sections together.</p>
+<p>Each parent region can contain up to 15 direct child regions. There is no explicit limit on the total number of Variable Resolution regions.</p>
 <h2 id="base-spacing-refinement-ratio-and-nested-regions">Base spacing, refinement ratio and nested regions<a class="headerlink" href="#base-spacing-refinement-ratio-and-nested-regions" title="Link to this heading">&para;</a></h2>
 <p>The base spacing is the <code>dp</code> attribute of <code>geometry/definition</code>. A child region's <code>dpratio</code> compares its parent spacing with its own spacing. In mathematical notation, the current definition reader applies</p>
 <div class="arithmatex">\[
@@ -4358,7 +4393,7 @@ L_{\mathrm{overlap}}=o\,h,
   </p>
 <figcaption><strong>Figure 6:</strong> Dam-break tank with Δx=0.01 m in the main domain and Δx=0.005 m in the refined region near the right-hand wall.</figcaption>
 </figure>
-<p>The same source case uses mDBC with <code>SlipMode=M22</code> and no advanced shifting. The cylinder example uses mDBC with no-slip and advanced shifting, whereas the floating-duck example uses DBC. These are particular configurations; they do not establish that every slip mode, boundary formulation and refinement geometry can be interchanged without review.</p>
+<p>The same source case uses mDBC with <code>SlipMode=M22</code> and no advanced shifting. The cylinder example uses mDBC with no-slip and advanced shifting. The FloatingDuck example declares <code>Boundary=mDBC</code>, <code>SlipMode=NS</code> and <code>NoPenetration=Y</code> in its XML; the corresponding redundant BAT override has been removed. These are particular configurations; they do not establish that every slip mode, boundary formulation and refinement geometry can be interchanged without review.</p>
 <p>For the geometry, normal vectors and slip options themselves, see <a href="../mdbc/">Modified Dynamic Boundary Conditions</a>. Retain the normal-generation and boundary-layer configuration of the complete selected case. Variable-resolution geometry does not replace the mDBC normal definition or select a slip mode automatically.</p>
 <p><strong>XML excerpt — dam-break-boundary.</strong> XML location: <code>case/execution/parameters</code>. Source: <code>examples/vresolution/01_DamBreak2D/CaseDambreak2DVRes_Def.xml</code>. Retain the surrounding source case and its inputs; this fragment is not a complete simulation.</p>
 <p><div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Boundary&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;mDBC&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Boundary method: DBC, mDBC, MIX:MixBC (default=DBC)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4620,6 +4655,7 @@ f_b=\frac{\sum_j f_j W_{bj}V_j}{\sum_j W_{bj}V_j},
 <p><code>XPeriodicIncZ</code> identifies the periodic axis and its cross-axis increment; a zero increment does not mean the parameter is inactive. Retain <code>active="#VResId==0"</code> and do not enable the same periodic condition in child domains. Other periodic layouts require their own supported configuration; this example is not a general compatibility statement for all moving-region arrangements.</p>
 <h3 id="waves-shifting-and-free-surfaces">Waves, shifting and free surfaces<a class="headerlink" href="#waves-shifting-and-free-surfaces" title="Link to this heading">&para;</a></h3>
 <p>The wave demonstrations emphasise advanced shifting. The FloatingDuck example uses Advanced Shifting (<code>Shifting=4</code>) with <code>ShiftAdvCoef=-0.01</code>, <code>ShiftAdvALE=N</code> and <code>ShiftAdvNCPress=Y</code>.</p>
+<p>ALE is recommended for long simulations to limit volume drift. In the FloatingDuck example, ALE is intentionally disabled because volume drift is not considered significant for this simulation. The non-conservative pressure formulation remains enabled independently.</p>
 <p><strong>XML excerpt — duck-advanced-shifting.</strong> XML location: <code>case/execution/parameters</code>. Source: <code>examples/vresolution/05_FloatingDuck/CaseFloatingDuckVRes_Def.xml</code>. Retain the surrounding source case and its inputs; this fragment is not a complete simulation.</p>
 <p><div class="highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Shifting&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;4&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Shifting mode 0:None, 1:Ignore bound, 2:Ignore fixed, 3:Full, 4:Full advanced (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
@@ -4669,6 +4705,55 @@ f_b=\frac{\sum_j f_j W_{bj}V_j}{\sum_j W_{bj}V_j},
 <figcaption><strong>Figure 10:</strong> A cylinder and attached flexible member inside a refined fluid region, surrounded by a coarser particle population in the Turek–Hron configuration.</figcaption>
 </figure>
 <h2 id="representative-configurations-and-review-checks">Representative configurations and review checks<a class="headerlink" href="#representative-configurations-and-review-checks" title="Link to this heading">&para;</a></h2>
+<h3 id="compatibility-and-shifting-choices">Compatibility and shifting choices<a class="headerlink" href="#compatibility-and-shifting-choices" title="Link to this heading">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Functionality</th>
+<th>Variable Resolution status or recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verlet</td>
+<td>Not available</td>
+</tr>
+<tr>
+<td>Wendland C6 (<code>WC6</code>)</td>
+<td>Not available</td>
+</tr>
+<tr>
+<td>Divergence Cleaning</td>
+<td>Not available</td>
+</tr>
+<tr>
+<td>Chrono</td>
+<td>Experimental</td>
+</tr>
+<tr>
+<td>MoorDynPlus</td>
+<td>Experimental</td>
+</tr>
+<tr>
+<td>Flexible Structures</td>
+<td>Experimental</td>
+</tr>
+<tr>
+<td>Standard Shifting</td>
+<td>Discouraged in favour of Advanced Shifting</td>
+</tr>
+<tr>
+<td>Advanced Shifting</td>
+<td>Recommended</td>
+</tr>
+<tr>
+<td>Shifting disabled</td>
+<td>Permitted; not a general recommendation</td>
+</tr>
+</tbody>
+</table>
+<p>Experimental does not mean unsupported or necessarily unstable. These classifications do not imply that all possible combinations have been numerically validated.</p>
+<p>Some Variable Resolution examples involving flow past cylinders use <code>ShiftAdvCoef=-0.8</code> to account for recirculation regions and high Reynolds numbers. This case-specific choice is larger in magnitude than the general recommendation described in the <a href="../shiftingadv/">Advanced Shifting guide</a>.</p>
 <table>
 <thead>
 <tr>
@@ -4831,7 +4916,7 @@ f_b=\frac{\sum_j f_j W_{bj}V_j}{\sum_j W_{bj}V_j},
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 20:13:47 UTC">December 1, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 12:28:31 UTC">December 2, 2026</span>
   </span>
 
     
