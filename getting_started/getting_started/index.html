@@ -91,7 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 05 December 2026, 07:16 UTC.
+  Last updated: 05 December 2026, 07:34 UTC.
 
           </div>
           
@@ -4148,8 +4148,7 @@
 </div>
 <h2 id="3-installing-dualsphysics">3. Installing DualSPHysics<a class="headerlink" href="#3-installing-dualsphysics" title="Link to this heading">&para;</a></h2>
 <p>The DualSPHysics package comes as an organised set of folders (<a href="#package-folders">see below</a>). The downloadable archive will be typically named as “DualSPHysics_v#.zip”.</p>
-<p>The package is available from the official <a href="https://dual.sphysics.org/downloads/" rel="noopener" target="_blank">Downloads page</a>.</p>
-<p>Expand this archive in your desired folder location so that the internal file structure is visible. E.g. using the file browser or at the command line type <code>unzip DualSPHysics_v6.0.zip</code>.</p>
+<p>The package is available from the official <a href="https://dual.sphysics.org/downloads/" rel="noopener" target="_blank">Downloads page</a>. When the download is complete, expand this archive in your desired folder location so that the internal file structure is visible, and you should see something like:</p>
 <p><a id="package-folders"></a>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>DualSPHysics_v6.0/
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── bin/
@@ -4166,16 +4165,16 @@
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>├── Files_DualSPHysics_v6.0.pdf
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>└── LICENSE
 </span></code></pre></div></p>
-<p>Since the executables are pre-compiled for Windows and Linux environments, these do not need to be compiled and are called directly from the batch files for each case – see <a href="#4-running-simulations">“4. Running Simulations”</a>.</p>
+<p>The package comes with pre-compiled executable for Windows and Linux environments (for CPU and GPU Nvidia), and in principle, they can be called directly from the batch files for each case without further operation – see <a href="#4-running-simulations">“4. Running Simulations”</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Linux: file permissions</p>
-<p>On Linux, extracted files may lose their permission to be executed. Run the script <code>chpermissions.sh</code>, in the root of the package, once after extracting.</p>
+<p>On Linux, extracted files may lose their permission to be executed. Run the script <code>chpermissions.sh</code>, in the root of the package, once after extracting. You may also need to give <code>chmod +x</code> to this file prior to executing it.</p>
 </div>
 <h3 id="notes-for-installing-on-cluster-machines">Notes for installing on cluster machines<a class="headerlink" href="#notes-for-installing-on-cluster-machines" title="Link to this heading">&para;</a></h3>
-<p>The DualSPHysics software can be installed and run on cluster machines. Cluster machines are predominantly Linux-based. As mentioned above, no code compilation is necessary to use the code. Local security policies might require Administrators to set permissions on the batch and executable files (located in folder <code>bin/linux</code>). You will need to contact the Administrator of your cluster machine to help with this.</p>
+<p>The DualSPHysics software can be installed and run on cluster machines. Cluster machines are predominantly Linux-based. As mentioned above, no code compilation is necessary to use the code, however you may need to recompile it from source should your system lack the same libraries. Local security policies might require Administrators to set permissions on the batch and executable files (located in folder <code>bin/linux</code>). You will need to contact the Administrator of your cluster machine to help with this.</p>
 <p>Clusters often use submission scripts to submit a simulation to queues (e.g., slurm). The batch files (.sh/.bat) that come with each test case will need to be modified/incorporated into the submission scripts – see example under <a href="#4-running-simulations">“4. Running Simulations”</a>.</p>
 <h2 id="4-running-simulations">4. Running Simulations<a class="headerlink" href="#4-running-simulations" title="Link to this heading">&para;</a></h2>
-<p>Running simulations in DualSPHysics is straightforward. Here we will take you through the 2 main ways to run the simulations. If you prefer to use the GUI, then fast forward to the <a href="#7-designsphysics">“7. DesignSPHysics”</a> section below. In the section <a href="#5-basic-post-processing">“5. Basic Post-Processing”</a>, we will take you through the basic visualisation process.
+<p>Running simulations in DualSPHysics is straightforward. Here we will take you through the two main ways to run the simulations. If you prefer to use the GUI, then fast forward to the <a href="#7-designsphysics">“7. DesignSPHysics”</a> section below. In the section <a href="#5-basic-post-processing">“5. Basic Post-Processing”</a>, we will take you through the basic visualisation process.
 For running on a cluster, see <a href="#notes-for-installing-on-cluster-machines">Notes for installing on cluster machines</a>.</p>
 <p><strong>Navigate to example case</strong>: For this simple example, we will run the “00_GettingStarted” Case. This is located in the “examples/benchmarks” folder:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>DualSPHysics_v6.0/examples/benchmarks/00_GettingStarted/
