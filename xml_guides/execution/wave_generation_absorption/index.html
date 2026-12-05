@@ -91,7 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 03 December 2026, 14:59 UTC.
+  Last updated: 05 December 2026, 07:16 UTC.
 
           </div>
           
@@ -693,6 +693,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -752,7 +756,7 @@
   <span class="md-ellipsis">
     
   
-    Run Your First Simulation
+    Getting started
   
 
     
@@ -780,7 +784,7 @@
   <span class="md-ellipsis">
     
   
-    The DualSPHysics Workflow
+    The DualSPHysics workflow
   
 
     
@@ -801,14 +805,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting_started/cpu-gpu-multigpu/" class="md-nav__link">
+      <a href="../../../getting_started/advanced/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    CPU, GPU and Multi-GPU Execution
+    Particles and spacing
   
 
     
@@ -836,7 +840,35 @@
   <span class="md-ellipsis">
     
   
-    Case Definition (XML)
+    Case definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting_started/build_your_own_case/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build your own case
   
 
     
@@ -865,6 +897,34 @@
     
   
     DesignSPHysics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting_started/cpu-gpu-multigpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code execution
   
 
     
@@ -4028,17 +4088,12 @@
 
 <h1 id="wave-generation-and-absorption">Wave Generation and Absorption<a class="headerlink" href="#wave-generation-and-absorption" title="Link to this heading">&para;</a></h1>
 <p style="margin-top: -2.5em; font-size: 0.95em; color: gray;">
-  Under review by José Domínguez and Alex Crespo
+  Under review by Corrado Altomare
 </p>
 
 <h2 id="regular-and-irregular-wave-paddles">Regular and irregular wave paddles<a class="headerlink" href="#regular-and-irregular-wave-paddles" title="Link to this heading">&para;</a></h2>
 <p>A wave paddle consists of moving boundary particles identified by a boundary marker (<code>mkbound</code>). These particles must be associated with an appropriate motion object (<code>objreal</code>) and a null movement, as their motion is prescribed by the wave-generation configuration.</p>
-<p>In this example, the motion reference is <code>ref="10"</code> and the boundary marker is <code>mkbound="10"</code>.</p>
-<figure>
-  <a href="../../../assets/images/xml_guide/general/wave-paddle-marker.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/wave-paddle-marker.png" alt="Historical paddle configuration illustration with motion reference 10 and boundary marker 10." loading="lazy"></a>
-  <figcaption><strong>Figure 1:</strong> Paddle marker and motion-object illustration, adapted from slide 107 of the original XML Guide. The matching numbers belong to this example; motion references and boundary markers need not always have identical values.</figcaption>
-</figure>
-
+<p>In this example, the wavemaker uses the motion reference <code>ref="10"</code> and the boundary marker <code>mkbound="10"</code>. These identifiers match in this case, but they are independent and do not necessarily have the same value.</p>
 <p>Under <code>special/wavepaddles</code>, <code>piston</code> generates regular waves by translation and <code>flap</code> generates them by rotation. The corresponding irregular-wave elements are <code>piston_spectrum</code> and <code>flap_spectrum</code>. The following regular-piston fragment is taken from the distributed format reference, with its own illustrative dimensions.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">&lt;piston&gt;</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nt">&lt;mkbound</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;10&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Mk-Bound of selected particles&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4090,7 +4145,7 @@
 </tr>
 <tr>
 <td><code>waveorder</code></td>
-<td>First- or second-order generation where provided by the selected method. The source discusses superharmonic corrections for regular waves and bound long-wave/subharmonic effects for irregular waves.</td>
+<td>First- or second-order generation where provided by the selected method. These include superharmonic corrections for regular waves and bound long-wave/subharmonic effects for irregular waves.</td>
 </tr>
 <tr>
 <td><code>gainstroke</code></td>
@@ -4110,15 +4165,16 @@
 </tr>
 <tr>
 <td><code>savemotion</code></td>
-<td>Save prescribed displacement and theoretical elevation/velocity at optional <code>xpos</code> and <code>zpos</code>. The source uses negative zpos for depth below still water.</td>
+<td>Save prescribed displacement and theoretical elevation/velocity at optional <code>xpos</code> and <code>zpos</code>. Negative <code>zpos</code> specifies depth below still water.</td>
 </tr>
 </tbody>
 </table>
 <p>When regular-piston <code>usefiledata</code> is active, <code>swlmod</code> is added to each elevation value read from the file, in the same vertical length unit (metres in the supplied SI convention). The displacement column is separately rebased to its initial value. The <code>_usefiledata</code> entry above remains inactive.</p>
 <p>Repeated <code>savemotion</code> entries can request different output series. Regular examples specify <code>periods</code> and <code>periodsteps</code>; irregular examples use total <code>time</code> and <code>timedt</code>. These are theoretical/prescribed signals, separate from measured solver results.</p>
+<p>The numerical comparisons in Figures 1, 2 and 5, and the time series in Figure 6, are illustrative results obtained before v6 and do not constitute a new validation of the current release.</p>
 <figure>
-  <a href="../../../assets/images/xml_guide/general/regular-wave-comparison.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/regular-wave-comparison.png" alt="Historical regular-wave comparison: theoretical and SPH free-surface elevation at x=2 m and vertical velocity at x=2 m, z=-0.15 m." loading="lazy"></a>
-  <figcaption><strong>Figure 2:</strong> <strong>Historical regular-wave example:</strong> theoretical and SPH free-surface elevation (upper panel) and vertical velocity (lower panel), sampled at x=2 m and, for velocity, z=-0.15 m. The comparison comes from the original XML Guide; it is not a new v6 validation.</figcaption>
+  <a href="../../../assets/images/xml_guide/general/regular-wave-comparison.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/regular-wave-comparison.png" alt="Regular-wave comparison: theoretical and SPH free-surface elevation at x=2 m and vertical velocity at x=2 m, z=-0.15 m." loading="lazy"></a>
+  <figcaption><strong>Figure 1:</strong> Regular waves: comparison of theoretical and SPH free-surface elevation (upper panel) and vertical velocity (lower panel) at x = 2 m. Vertical velocity is sampled at z = −0.15 m.</figcaption>
 </figure>
 
 <p>For irregular waves, <code>spectrum</code> selects <code>jonswap</code> or <code>pierson-moskowitz</code>. <code>peakcoef</code> is the JONSWAP peak-enhancement coefficient, illustrated as 3.3.</p>
@@ -4182,13 +4238,13 @@
 </span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="nt">&lt;/flap_spectrum&gt;</span>
 </span></code></pre></div>
 <figure>
-  <a href="../../../assets/images/xml_guide/general/irregular-wave-comparison.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/irregular-wave-comparison.png" alt="Historical irregular-wave comparison: second-order theory and SPH elevation and vertical velocity at the labelled measurement positions." loading="lazy"></a>
-  <figcaption><strong>Figure 3:</strong> <strong>Historical irregular-wave example:</strong> second-order theory and SPH free-surface elevation (upper panel) and vertical velocity (lower panel). Both use x=2 m; the velocity is sampled at z=-0.15 m, as labelled. These are results from the original XML Guide, not a new v6 validation.</figcaption>
+  <a href="../../../assets/images/xml_guide/general/irregular-wave-comparison.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/irregular-wave-comparison.png" alt="Irregular-wave comparison: second-order theory and SPH elevation and vertical velocity at the labelled measurement positions." loading="lazy"></a>
+  <figcaption><strong>Figure 2:</strong> Irregular waves: comparison of second-order theory and SPH free-surface elevation (upper panel) and vertical velocity (lower panel) at x = 2 m. Vertical velocity is sampled at z = −0.15 m.</figcaption>
 </figure>
 
 <figure>
-  <a href="../../../assets/images/xml_guide/general/spectrum-discretisations.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/spectrum-discretisations.png" alt="Regular, random, stretched and cosine-stretched spectral discretisations in the source illustration." loading="lazy"></a>
-  <figcaption><strong>Figure 4:</strong> Regular, random, stretched and cosine-stretched spectral discretisations in the source illustration.</figcaption>
+  <a href="../../../assets/images/xml_guide/general/spectrum-discretisations.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/spectrum-discretisations.png" alt="Regular, random, stretched and cosine-stretched spectral discretisations." loading="lazy"></a>
+  <figcaption><strong>Figure 3:</strong> Regular, random, stretched and cosine-stretched spectral discretisations.</figcaption>
 </figure>
 
 <p>A flap needs its rotation axis, specified by <code>flapaxis0</code> and <code>flapaxis1</code>, and the hinge-position configuration <code>variabledraft</code>. A flap and a piston have different kinematics; do not reuse the piston-spectrum element for a flap merely because an older illustration carries that tag.</p>
@@ -4202,10 +4258,10 @@
 <p><strong>Under review:</strong> The consistency of higher-order flap formulations for non-zero <code>variabledraft</code> is currently being reviewed.</p>
 <figure>
   <a href="../../../assets/images/xml_guide/general/flap-hinge.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/flap-hinge.png" alt="Flap geometry showing the hinge below the flume bottom (variabledraft &lt; 0), water depth and rotation angle." loading="lazy"></a>
-  <figcaption><strong>Figure 5:</strong> Flap geometry showing the hinge below the flume bottom (<code>variabledraft &lt; 0</code>), water depth and rotation angle.</figcaption>
+  <figcaption><strong>Figure 4:</strong> Flap geometry showing the hinge below the flume bottom (<code>variabledraft &lt; 0</code>), water depth and rotation angle.</figcaption>
 </figure>
 
-<p>The source illustrates selecting the initial portion of an irregular train using a generated series file named <code>WavePaddle_mkb0010_Serie.csv</code>. That is a source example filename, not a universal filename for every paddle: inspect the generated series associated with the actual marker before choosing <code>serieini</code>. The selected seed, component discretisation and initial series time jointly affect the reproduced signal.</p>
+<p>This example illustrates selecting the initial portion of an irregular train using a generated series file named <code>WavePaddle_mkb0010_Serie.csv</code>. That is an illustrative filename, not a universal filename for every paddle: inspect the generated series associated with the actual marker before choosing <code>serieini</code>. The selected seed, component discretisation and initial series time jointly affect the reproduced signal.</p>
 <p>The following <code>flap</code> fragment is adapted from the distributed XML format reference. It belongs under <code>case/execution/special/wavepaddles</code>; it is not a complete case. Marker selections, water level, axis geometry and input series must match the receiving case.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">&lt;flap&gt;</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nt">&lt;mkbound</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;11&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Mk-Bound of selected particles&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4256,13 +4312,14 @@
 </span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="nt">&lt;/piston_spectrum&gt;</span>
 </span></code></pre></div>
 <h2 id="single-and-multiple-solitary-waves">Single and multiple solitary waves<a class="headerlink" href="#single-and-multiple-solitary-waves" title="Link to this heading">&para;</a></h2>
-<p><code>piston_solitary</code> supports the source's Rayleigh/Serre, Boussinesq/Goring and KdV/Clamond–Germain generation choices, identified by theory values 1, 2 and 3. The distributed reference documents theory 2 as the default. Specify the actual height, depth, direction and movement duration coefficient.</p>
+<p><code>piston_solitary</code> supports Rayleigh/Serre, Boussinesq/Goring and KdV/Clamond–Germain generation choices, identified by theory values 1, 2 and 3. The distributed reference documents theory 2 as the default. Specify the actual height, depth, direction and movement duration coefficient.</p>
 <figure>
-  <a href="../../../assets/images/xml_guide/general/solitary-theory-comparison.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/solitary-theory-comparison.png" alt="Historical comparisons of Rayleigh, Boussinesq and KdV solitary-wave elevation with SPH results." loading="lazy"></a>
-  <figcaption><strong>Figure 6:</strong> <strong>Historical solitary-wave example:</strong> Rayleigh, Boussinesq and KdV formulations compared with SPH free-surface elevation for depth=0.4 m and H=0.12 m. The original comparison illustrates these configurations without establishing a general ranking of the theories or a new v6 validation.</figcaption>
+  <a href="../../../assets/images/xml_guide/general/solitary-theory-comparison.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/solitary-theory-comparison.png" alt="Comparisons of Rayleigh, Boussinesq and KdV solitary-wave elevation with SPH results." loading="lazy"></a>
+  <figcaption><strong>Figure 5:</strong> Comparison of Rayleigh, Boussinesq and KdV solitary-wave formulations with SPH free-surface elevation for a water depth of 0.4 m and a wave height of 0.12 m.</figcaption>
 </figure>
 
-<p>The source's first solitary wave has depth 0.4 m and height 0.12 m. Its three-wave illustration adds height 0.18 m and 0.24 m waves with <code>startcoef2=0.6</code> and <code>startcoef3=0.6</code>. These historical configurations are distinct from the independent format-reference fragment below. <code>savemotion</code> writes the imposed movement and theoretical elevation; its optional xpos selects the elevation point.</p>
+<p>These solitary-wave comparisons do not establish a general ranking of the theoretical formulations.</p>
+<p>The first wave in the three-wave example has depth 0.4 m and height 0.12 m. The sequence adds height 0.18 m and 0.24 m waves with <code>startcoef2=0.6</code> and <code>startcoef3=0.6</code>. These pre-v6 example configurations are distinct from the independent format-reference fragment below. <code>savemotion</code> writes the imposed movement and theoretical elevation; its optional xpos selects the elevation point.</p>
 <p>For <code>piston_solitary</code>, the <code>waves</code> parameter specifies the number of solitary waves in the sequence, ranging from 1 to 10 (default: 1). Unlike irregular wave generation, it does not represent the number of spectral components.</p>
 <p>For multiple solitary waves, the numbered parameters <code>startcoef2</code>, <code>durationcoef2</code> and <code>waveheight2</code>, and their subsequent equivalents up to wave 10, define the characteristics of each successive wave. The <code>startcoef</code> parameter controls the interval between consecutive wave start times relative to the generation duration of the preceding wave. If omitted, it defaults to 1. If a numbered <code>durationcoef</code> or <code>waveheight</code> parameter is omitted, its value is inherited from the preceding wave. Both coefficients are dimensionless, while wave heights are specified in metres.</p>
 <p>Here <code>startcoef</code> refers to the numbered parameters <code>startcoef2</code> to <code>startcoef10</code>; there is no unnumbered <code>startcoef</code> XML element.</p>
@@ -4319,8 +4376,8 @@
 </span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="nt">&lt;/piston_solitary&gt;</span>
 </span></code></pre></div>
 <figure>
-  <a href="../../../assets/images/xml_guide/general/multiple-solitary-waves.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/multiple-solitary-waves.png" alt="Historical three-wave example: piston displacement on the left and free-surface elevation at x=8 m on the right." loading="lazy"></a>
-  <figcaption><strong>Figure 7:</strong> piston displacement (left) and free-surface elevation at x=8 m (right) for the original three-solitary-wave example. The paired signals come from the historical XML Guide, not a new v6 validation.</figcaption>
+  <a href="../../../assets/images/xml_guide/general/multiple-solitary-waves.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/multiple-solitary-waves.png" alt="Three-solitary-wave example: piston displacement on the left and free-surface elevation at x=8 m on the right." loading="lazy"></a>
+  <figcaption><strong>Figure 6:</strong> Piston displacement (left) and free-surface elevation at x = 8 m (right) for a sequence of three solitary waves.</figcaption>
 </figure>
 
 <h2 id="active-wave-absorption">Active wave absorption<a class="headerlink" href="#active-wave-absorption" title="Link to this heading">&para;</a></h2>
@@ -4371,7 +4428,7 @@
 </tr>
 </tbody>
 </table>
-<p>The source explains drift correction as compensation when displacement exceeds a configured multiple of the piston stroke, applied over the configured number of periods. It is not a replacement for correctly setting the still-water level.</p>
+<p>Drift correction compensates when displacement exceeds a configured multiple of the piston stroke. The correction is applied over the configured number of periods. It is not a replacement for correctly setting the still-water level.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">&lt;awas_zsurf&gt;</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nt">&lt;startawas</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Time to start AWAS correction (default=start+ramp*waveperiod)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">&lt;swl</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.266&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Still water level (free-surface water)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4409,7 +4466,7 @@ v_{j,\mathrm{new}}=v_j\max\!\left(0,1-\Delta t\,R_{\max}r^2a_j\right).
 </span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">    </span><span class="nt">&lt;/domain&gt;</span>
 </span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="nt">&lt;/dampingzone&gt;</span>
 </span></code></pre></div>
-<p>The upper plot shows one X-direction damping zone from X=4 to 7 with an overlimit of 1, maximum reduction 10, and unit component factors. The lower plot combines two independent zones: the same 4-to-7 zone with overlimit 1, and a 1-to-0 zone with overlimit 0. These are source examples under <code>case/execution/special</code>, distinct from the earlier current-reference configuration.
+<p>The upper plot shows one X-direction damping zone from X=4 to 7 with an overlimit of 1, maximum reduction 10, and unit component factors. The lower plot combines two independent zones: the same 4-to-7 zone with overlimit 1, and a 1-to-0 zone with overlimit 0. These examples are configured under <code>case/execution/special</code>, distinct from the earlier current-reference configuration.
 <div class="highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="cm">&lt;!-- Upper plot --&gt;</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nt">&lt;special&gt;</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="nt">&lt;damping&gt;</span>
@@ -4439,16 +4496,16 @@ v_{j,\mathrm{new}}=v_j\max\!\left(0,1-\Delta t\,R_{\max}r^2a_j\right).
 </span><span id="__span-7-27"><a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a><span class="nt">&lt;/special&gt;</span>
 </span></code></pre></div></p>
 <figure>
-  <a href="../../../assets/images/xml_guide/general/damping-profiles.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/damping-profiles.png" alt="Source one-zone and two-zone damping profiles. The limits, extension and velocity-factor colour scale describe the configured regions." loading="lazy"></a>
-  <figcaption><strong>Figure 8:</strong> Source one-zone and two-zone damping profiles. The limits, extension and velocity-factor colour scale describe the configured regions.</figcaption>
+  <a href="../../../assets/images/xml_guide/general/damping-profiles.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/damping-profiles.png" alt="One-zone and two-zone damping profiles showing the zone limits, extension and velocity-factor colour scale." loading="lazy"></a>
+  <figcaption><strong>Figure 7:</strong> One-zone and two-zone damping profiles, showing the zone limits, extension and velocity-factor colour scale.</figcaption>
 </figure>
 
-<p>The upper source plot damps along the oblique direction from <code>(5,5,0)</code> to <code>(8,8,0)</code>, with overlimit 1. The lower plot damps from <code>(6,0,0)</code> to <code>(10,0,0)</code> with no overlimit and restricts the operation to the footprint <code>(5,2)</code>, <code>(10,2)</code>, <code>(10,8)</code>, <code>(5,8)</code>, between Z=0 and Z=10. In the old screenshot all four footprint children are named <code>point</code>; the current reference above names them <code>point1</code>–<code>point4</code>. Those spellings are recorded without asserting automatic compatibility. The lower source rows are retained as editable data, and the upper fragment uses the currently documented limit elements.</p>
+<p>The upper plot illustrates damping along the oblique direction from <code>(5,5,0)</code> to <code>(8,8,0)</code>, with <code>overlimit=1</code>. The lower plot illustrates damping from <code>(6,0,0)</code> to <code>(10,0,0)</code>, with no overlimit, restricted to the footprint defined by <code>(5,2)</code>, <code>(10,2)</code>, <code>(10,8)</code> and <code>(5,8)</code>, between Z=0 and Z=10. The footprint vertices are specified using <code>point1</code>, <code>point2</code>, <code>point3</code> and <code>point4</code>, as shown in the current XML format reference.</p>
 <table>
 <thead>
 <tr>
-<th>Lower source row</th>
-<th>Original attributes / comment</th>
+<th>Lower-plot setting</th>
+<th>Attributes / comment</th>
 </tr>
 </thead>
 <tbody>
@@ -4469,7 +4526,7 @@ v_{j,\mathrm{new}}=v_j\max\!\left(0,1-\Delta t\,R_{\max}r^2a_j\right).
 <td><code>zmin="0" zmax="10"</code>; “Box domain to apply damping (default=all domain)”</td>
 </tr>
 <tr>
-<td><code>point</code>, in order</td>
+<td><code>point1</code>–<code>point4</code>, in order</td>
 <td><code>(5,2)</code>, <code>(10,2)</code>, <code>(10,8)</code>, <code>(5,8)</code></td>
 </tr>
 </tbody>
@@ -4484,7 +4541,7 @@ v_{j,\mathrm{new}}=v_j\max\!\left(0,1-\Delta t\,R_{\max}r^2a_j\right).
 </span></code></pre></div>
 <figure>
   <a href="../../../assets/images/xml_guide/general/oblique-bounded-damping.png" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/oblique-bounded-damping.png" alt="Damping along an arbitrary direction and damping restricted to a defined footprint; axes and velocity-factor legends are retained." loading="lazy"></a>
-  <figcaption><strong>Figure 9:</strong> Damping along an arbitrary direction and damping restricted to a defined footprint; axes and velocity-factor legends are retained.</figcaption>
+  <figcaption><strong>Figure 8:</strong> Damping along an arbitrary direction and damping restricted to a defined footprint.</figcaption>
 </figure>
 
 <h2 id="multi-layer-pistons-and-external-coupling">Multi-layer pistons and external coupling<a class="headerlink" href="#multi-layer-pistons-and-external-coupling" title="Link to this heading">&para;</a></h2>
@@ -4631,7 +4688,7 @@ $$C(s;\psi,\beta)=\frac{\tanh[(s+\psi)\beta]-\tanh[(s-\psi)\beta]-A}{2\tanh(\psi
 <p>Here <span class="arithmatex">\(s\)</span> is the normalised spatial position, <span class="arithmatex">\(W\)</span> the full geometrical zone width, and <span class="arithmatex">\(x_c\)</span> the X coordinate of its centre. The dimensionless shape parameters <span class="arithmatex">\(\psi\)</span> and <span class="arithmatex">\(\beta\)</span> are supplied as <code>function/@psi</code> and <code>function/@beta</code>; their verified defaults are 0.9 and 1. For non-singular configurations, <span class="arithmatex">\(C=1\)</span> at the centre and <span class="arithmatex">\(C=0\)</span> at the endpoints. These spatial values must be distinguished from the effective component weights <span class="arithmatex">\(F_j\)</span> above.</p>
 <figure>
   <a href="../../../assets/images/xml_guide/general/relaxation-weighting.svg" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/relaxation-weighting.svg" alt="Weighting C versus normalised position for four illustrative non-singular shape-parameter pairs." loading="lazy"></a>
-  <figcaption><strong>Figure 10:</strong> Relaxation-zone weighting functions from the stated equation. The illustrated parameter combinations are examples, not officially supported parameter ranges or universal recommendations.</figcaption>
+  <figcaption><strong>Figure 9:</strong> Relaxation-zone weighting functions from the stated equation. The illustrated parameter combinations are examples, not officially supported parameter ranges or universal recommendations.</figcaption>
 </figure>
 
 <p>The <code>width</code> parameter defines the total geometrical width of the relaxation zone, centred at the position specified by <code>center</code>.</p>
@@ -4669,7 +4726,7 @@ $$C(s;\psi,\beta)=\frac{\tanh[(s+\psi)\beta]-\tanh[(s-\psi)\beta]-A}{2\tanh(\psi
 </tbody>
 </table>
 <p>The following fragments belong under <code>case/execution/special/relaxationzones</code>; they are not complete cases. Depth, water level, geometry and any input series must match the receiving case.</p>
-<p>The source regular-wave example uses H=0.16 m, T=2 s, depth=swl=0.7 m and width=0.2 m.</p>
+<p>The regular-wave example uses H=0.16 m, T=2 s, depth=swl=0.7 m and width=0.2 m.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">&lt;rzwaves_regular&gt;</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="nt">&lt;start</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Start time (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="nt">&lt;duration</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Movement duration, Zero is the end of simulation (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4756,11 +4813,11 @@ $$C(s;\psi,\beta)=\frac{\tanh[(s+\psi)\beta]-\tanh[(s-\psi)\beta]-A}{2\tanh(\psi
 <p>Both zones are configured independently. The need for rear damping and its extent depend on the computational domain and boundary conditions.</p>
 <figure>
   <a href="../../../assets/images/xml_guide/general/relaxation-rear-damping.svg" target="_blank" rel="noopener" title="Open figure at full resolution"><img src="../../../assets/images/xml_guide/general/relaxation-rear-damping.svg" alt="Conceptual layout with rear wall, rear fluid and passive damping, relaxation zone, and main wave-propagation domain." loading="lazy"></a>
-  <figcaption><strong>Figure 11:</strong> Conceptual layout, not to scale: rear passive damping and relaxation-zone blending are independently configured. No particular case coordinates or universal damping extent are implied.</figcaption>
+  <figcaption><strong>Figure 10:</strong> Conceptual layout, not to scale: rear passive damping and relaxation-zone blending are independently configured. No particular case coordinates or universal damping extent are implied.</figcaption>
 </figure>
 
 <h3 id="uniform-velocity-zone">Uniform velocity zone<a class="headerlink" href="#uniform-velocity-zone" title="Link to this heading">&para;</a></h3>
-<p>For a uniform zone, the current element is <code>rz_uniform</code>, with a <code>domainbox</code> containing point, size, direction and optional rotation axis. A <code>velocitytimes</code> series takes precedence over the constant <code>velocity</code> entry. Its source sequence is (time, velocity): (0,0), (2,0.5), (4,0), (5,0), (7,0.4), using seconds and m/s. The reference's <code>coefdt=1000</code> and <code>psi=0.9</code>, <code>beta=1</code> are documented configuration values; their presence must not be confused with the wave-paddle settings.</p>
+<p>For a uniform zone, the current element is <code>rz_uniform</code>, with a <code>domainbox</code> containing point, size, direction and optional rotation axis. A <code>velocitytimes</code> series takes precedence over the constant <code>velocity</code> entry. The example sequence is (time, velocity): (0,0), (2,0.5), (4,0), (5,0), (7,0.4), using seconds and m/s. The reference's <code>coefdt=1000</code> and <code>psi=0.9</code>, <code>beta=1</code> are documented configuration values; their presence must not be confused with the wave-paddle settings.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">&lt;rz_uniform&gt;</span>
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="nt">&lt;start</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Start time (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="nt">&lt;duration</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Duration, Zero is the end of simulation (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4810,7 +4867,7 @@ $$C(s;\psi,\beta)=\frac{\tanh[(s+\psi)\beta]-\tanh[(s-\psi)\beta]-A}{2\tanh(\psi
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 13:53:47 UTC">December 3, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 17:59:43 UTC">December 4, 2026</span>
   </span>
 
     

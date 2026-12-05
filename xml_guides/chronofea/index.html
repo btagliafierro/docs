@@ -91,7 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 03 December 2026, 14:59 UTC.
+  Last updated: 05 December 2026, 07:16 UTC.
 
           </div>
           
@@ -693,6 +693,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -752,7 +756,7 @@
   <span class="md-ellipsis">
     
   
-    Run Your First Simulation
+    Getting started
   
 
     
@@ -780,7 +784,7 @@
   <span class="md-ellipsis">
     
   
-    The DualSPHysics Workflow
+    The DualSPHysics workflow
   
 
     
@@ -801,14 +805,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../getting_started/cpu-gpu-multigpu/" class="md-nav__link">
+      <a href="../../getting_started/advanced/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    CPU, GPU and Multi-GPU Execution
+    Particles and spacing
   
 
     
@@ -836,7 +840,35 @@
   <span class="md-ellipsis">
     
   
-    Case Definition (XML)
+    Case definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/build_your_own_case/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build your own case
   
 
     
@@ -865,6 +897,34 @@
     
   
     DesignSPHysics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/cpu-gpu-multigpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code execution
   
 
     
@@ -4255,7 +4315,7 @@
 <tr>
 <td>Axial rigidity multiplier</td>
 <td><code>axrigmul/@value</code></td>
-<td>Dimensionless; default 1; intended axial rigidity multiplier. Effective application in the distributed release requires confirmation.</td>
+<td>Dimensionless; default 1; requested axial rigidity multiplier. Do not assume that non-unit values change axial rigidity in the selected build.</td>
 </tr>
 </tbody>
 </table>
@@ -4266,7 +4326,7 @@
 <p>In the inspected wrapper, <code>rgdamping</code> supplies <span class="arithmatex">\(\beta\)</span> with <span class="arithmatex">\(\alpha=0\)</span> in the Rayleigh model</p>
 <div class="arithmatex">\[\mathbf C=\alpha\mathbf M+\beta\mathbf K,\qquad
 \mathbf C=\beta\mathbf K_m\quad\text{on the implemented material-stiffness path}.\]</div>
-<p>Here <span class="arithmatex">\(\beta\)</span> has units s; a mass-proportional <span class="arithmatex">\(\alpha\)</span>, if used, would have units s⁻¹. For a compatible linear modal model with the same modal stiffness, <span class="arithmatex">\(\zeta_j=\beta\omega_j/2\)</span>. For example, <code>rgdamping=0.02</code> s gives <span class="arithmatex">\(\zeta=0.1\)</span> (10%) at <span class="arithmatex">\(\omega=10\)</span> rad/s and <span class="arithmatex">\(\zeta=1\)</span> at <span class="arithmatex">\(\omega=100\)</span> rad/s, rather than a universal 2% of critical damping. This modal relation is not generally applicable unchanged to nonlinear, prestressed or geometrically nonlinear configurations, where material stiffness <span class="arithmatex">\(\mathbf K_m\)</span> may differ from the full tangent stiffness. <code>rgdamping</code> must not be interpreted as the SPH viscosity or assumed to provide a universal percentage of critical damping. <code>axrigmul</code> is intended to multiply axial rigidity; its effective application in the distributed release requires confirmation. Retain the selected case's value pending that confirmation. Supply material properties explicitly rather than borrowing reference-example values.</p>
+<p>Here <span class="arithmatex">\(\beta\)</span> has units s; a mass-proportional <span class="arithmatex">\(\alpha\)</span>, if used, would have units s⁻¹. For a compatible linear modal model with the same modal stiffness, <span class="arithmatex">\(\zeta_j=\beta\omega_j/2\)</span>. For example, <code>rgdamping=0.02</code> s gives <span class="arithmatex">\(\zeta=0.1\)</span> (10%) at <span class="arithmatex">\(\omega=10\)</span> rad/s and <span class="arithmatex">\(\zeta=1\)</span> at <span class="arithmatex">\(\omega=100\)</span> rad/s, rather than a universal 2% of critical damping. This modal relation is not generally applicable unchanged to nonlinear, prestressed or geometrically nonlinear configurations, where material stiffness <span class="arithmatex">\(\mathbf K_m\)</span> may differ from the full tangent stiffness. <code>rgdamping</code> must not be interpreted as the SPH viscosity or assumed to provide a universal percentage of critical damping. <code>axrigmul</code> requests a multiplier for axial rigidity. Retain the selected case's value and verify its effect in the selected build before relying on axial-rigidity scaling. Supply material properties explicitly rather than borrowing reference-example values.</p>
 <h2 id="sphfea-coupling">SPH–FEA coupling<a class="headerlink" href="#sphfea-coupling" title="Link to this heading">&para;</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">Editorial review: potential content for Theory</p>
@@ -4419,7 +4479,7 @@
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="nt">&lt;savedata</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.0001&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Saves CSV with node positions and node forces (0=all steps)&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">        </span><span class="nt">&lt;start</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Start time to save data. (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">        </span><span class="nt">&lt;finish</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;10&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;End time to save data. (default=#TimeMax)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">        </span><span class="nt">&lt;precision</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;16&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Requested CSV precision (default=6); writer assignment is disabled in the inspected source.&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">        </span><span class="nt">&lt;precision</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;16&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Requested CSV precision (default=6)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="nt">&lt;/savedata&gt;</span>
 </span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="nt">&lt;savevtk</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Saves vtk with nodes and force points (default=false)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="nt">&lt;floating</span><span class="w"> </span><span class="na">mkbound=</span><span class="s">&quot;50&quot;</span><span class="nt">&gt;</span>
@@ -4445,7 +4505,7 @@
 </tr>
 <tr>
 <td><code>savedata/precision</code></td>
-<td>Requested CSV precision, reader default 6; writer precision assignment is disabled in the inspected source</td>
+<td>Requested CSV precision, reader default 6; the FEA CSV writers described here do not apply this setting</td>
 </tr>
 <tr>
 <td><code>savevtk</code></td>
@@ -4734,7 +4794,7 @@
 </span><span id="__span-14-46"><a id="__codelineno-14-46" name="__codelineno-14-46" href="#__codelineno-14-46"></a><span class="w">                </span><span class="nt">&lt;savedata</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Saves CSV with node positions, forces, velocities, accelerations and rotations (0=all steps)&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-14-47"><a id="__codelineno-14-47" name="__codelineno-14-47" href="#__codelineno-14-47"></a><span class="w">                    </span><span class="nt">&lt;start</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Start time to save data. (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-14-48"><a id="__codelineno-14-48" name="__codelineno-14-48" href="#__codelineno-14-48"></a><span class="w">                    </span><span class="nt">&lt;finish</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;10&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;End time to save data. (default=#TimeMax)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-14-49"><a id="__codelineno-14-49" name="__codelineno-14-49" href="#__codelineno-14-49"></a><span class="w">                    </span><span class="nt">&lt;precision</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;6&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Requested CSV precision (default=6); writer assignment is disabled in the inspected source.&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-14-49"><a id="__codelineno-14-49" name="__codelineno-14-49" href="#__codelineno-14-49"></a><span class="w">                    </span><span class="nt">&lt;precision</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;6&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Requested CSV precision (default=6)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-14-50"><a id="__codelineno-14-50" name="__codelineno-14-50" href="#__codelineno-14-50"></a><span class="w">                </span><span class="nt">&lt;/savedata&gt;</span>
 </span><span id="__span-14-51"><a id="__codelineno-14-51" name="__codelineno-14-51" href="#__codelineno-14-51"></a>
 </span><span id="__span-14-52"><a id="__codelineno-14-52" name="__codelineno-14-52" href="#__codelineno-14-52"></a><span class="w">                </span><span class="nt">&lt;savevtk</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Saves VTK nodes and geometry (default=false)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -4832,7 +4892,7 @@
 </span><span id="__span-14-144"><a id="__codelineno-14-144" name="__codelineno-14-144" href="#__codelineno-14-144"></a><span class="w">                        </span><span class="nt">&lt;poisson</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.3&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Poisson ratio. Zero is rejected, including the omitted-value default.&quot;</span><span class="nt">/&gt;</span>
 </span><span id="__span-14-145"><a id="__codelineno-14-145" name="__codelineno-14-145" href="#__codelineno-14-145"></a><span class="w">                        </span><span class="nt">&lt;youngmodulus</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;210e6&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot; Young elastic modulus.&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;N/m^2&quot;</span><span class="nt">/&gt;</span><span class="w"> </span>
 </span><span id="__span-14-146"><a id="__codelineno-14-146" name="__codelineno-14-146" href="#__codelineno-14-146"></a><span class="w">                        </span><span class="nt">&lt;rgdamping</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Stiffness-proportional Rayleigh coefficient beta (default=0).&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;s&quot;</span><span class="nt">/&gt;</span>
-</span><span id="__span-14-147"><a id="__codelineno-14-147" name="__codelineno-14-147" href="#__codelineno-14-147"></a><span class="w">                        </span><span class="nt">&lt;axrigmul</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1000&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Intended axial rigidity multiplier (dimensionless, default=1). Effective application in the distributed release requires confirmation.&quot;</span><span class="nt">/&gt;</span>
+</span><span id="__span-14-147"><a id="__codelineno-14-147" name="__codelineno-14-147" href="#__codelineno-14-147"></a><span class="w">                        </span><span class="nt">&lt;axrigmul</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1000&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Requested axial rigidity multiplier (dimensionless, default=1).&quot;</span><span class="nt">/&gt;</span>
 </span><span id="__span-14-148"><a id="__codelineno-14-148" name="__codelineno-14-148" href="#__codelineno-14-148"></a><span class="w">                    </span><span class="nt">&lt;/section&gt;</span>
 </span><span id="__span-14-149"><a id="__codelineno-14-149" name="__codelineno-14-149" href="#__codelineno-14-149"></a><span class="w">                </span><span class="nt">&lt;/beamEuler&gt;</span>
 </span><span id="__span-14-150"><a id="__codelineno-14-150" name="__codelineno-14-150" href="#__codelineno-14-150"></a><span class="w">            </span><span class="nt">&lt;/feafloating&gt;</span>
@@ -4852,7 +4912,7 @@
 </span><span id="__span-14-164"><a id="__codelineno-14-164" name="__codelineno-14-164" href="#__codelineno-14-164"></a><span class="w">                        </span><span class="nt">&lt;poisson</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.3&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Poisson ratio. Zero is rejected, including the omitted-value default.&quot;</span><span class="nt">/&gt;</span>
 </span><span id="__span-14-165"><a id="__codelineno-14-165" name="__codelineno-14-165" href="#__codelineno-14-165"></a><span class="w">                        </span><span class="nt">&lt;youngmodulus</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;210e6&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot; Young elastic modulus.&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;N/m^2&quot;</span><span class="nt">/&gt;</span><span class="w"> </span>
 </span><span id="__span-14-166"><a id="__codelineno-14-166" name="__codelineno-14-166" href="#__codelineno-14-166"></a><span class="w">                        </span><span class="nt">&lt;rgdamping</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Stiffness-proportional Rayleigh coefficient beta (default=0).&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;s&quot;</span><span class="nt">/&gt;</span>
-</span><span id="__span-14-167"><a id="__codelineno-14-167" name="__codelineno-14-167" href="#__codelineno-14-167"></a><span class="w">                        </span><span class="nt">&lt;axrigmul</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1000&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Intended axial rigidity multiplier (dimensionless, default=1). Effective application in the distributed release requires confirmation.&quot;</span><span class="nt">/&gt;</span>
+</span><span id="__span-14-167"><a id="__codelineno-14-167" name="__codelineno-14-167" href="#__codelineno-14-167"></a><span class="w">                        </span><span class="nt">&lt;axrigmul</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1000&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Requested axial rigidity multiplier (dimensionless, default=1).&quot;</span><span class="nt">/&gt;</span>
 </span><span id="__span-14-168"><a id="__codelineno-14-168" name="__codelineno-14-168" href="#__codelineno-14-168"></a><span class="w">                    </span><span class="nt">&lt;/section&gt;</span>
 </span><span id="__span-14-169"><a id="__codelineno-14-169" name="__codelineno-14-169" href="#__codelineno-14-169"></a><span class="w">                </span><span class="nt">&lt;/beamEuler&gt;</span>
 </span><span id="__span-14-170"><a id="__codelineno-14-170" name="__codelineno-14-170" href="#__codelineno-14-170"></a><span class="w">            </span><span class="nt">&lt;/feafloating&gt;</span>
@@ -4926,7 +4986,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 18:48:18 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 22:15:23 UTC">December 4, 2026</span>
   </span>
 
     

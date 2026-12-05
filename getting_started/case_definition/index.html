@@ -11,10 +11,10 @@
         <link rel="canonical" href="https://btagliafierro.github.io/docs/getting_started/case_definition/">
       
       
-        <link rel="prev" href="../cpu-gpu-multigpu/">
+        <link rel="prev" href="../advanced/">
       
       
-        <link rel="next" href="../designsphysics/">
+        <link rel="next" href="../build_your_own_case/">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>Case Definition (XML) - DualSPHysics Documentation</title>
+        <title>Case definition - DualSPHysics Documentation</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#input-xml-file-structure" class="md-skip">
+        <a href="#case-definition" class="md-skip">
           Skip to content
         </a>
       
@@ -91,7 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 03 December 2026, 14:59 UTC.
+  Last updated: 05 December 2026, 07:16 UTC.
 
           </div>
           
@@ -129,7 +129,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Case Definition (XML)
+              Case definition
             
           </span>
         </div>
@@ -695,6 +695,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -757,7 +761,7 @@
   <span class="md-ellipsis">
     
   
-    Run Your First Simulation
+    Getting started
   
 
     
@@ -785,7 +789,321 @@
   <span class="md-ellipsis">
     
   
-    The DualSPHysics Workflow
+    The DualSPHysics workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particles and spacing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case definition
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#physical-constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physical constants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Geometry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Geometry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#constants-and-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constants and variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-particle-lattice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The particle lattice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drawing-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drawing commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#normals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Normals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#special-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Special features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simulation-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulation domain
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build_your_own_case/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build your own case
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../designsphysics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DesignSPHysics
   
 
     
@@ -813,338 +1131,7 @@
   <span class="md-ellipsis">
     
   
-    CPU, GPU and Multi-GPU Execution
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Case Definition (XML)
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Case Definition (XML)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#input-xml-file-structure" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Input XML file structure
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#constants-definition" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Constants Definition
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Constants Definition">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#fluid-properties" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fluid Properties
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#density-initialization" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Density Initialization
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#speed-of-sound-configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Speed of Sound Configuration
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#smoothing-length" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Smoothing Length
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#time-step-control" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Time Step Control
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#marker-configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Marker Configuration
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#execution-parameters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Execution Parameters
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Execution Parameters">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#output-precision" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Output Precision
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#time-integration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Time Integration
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#kernel-function" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Kernel Function
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#viscosity-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Viscosity Model
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#density-diffusion-term" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Density Diffusion Term
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#particle-shifting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Particle Shifting
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#rigid-body-algorithm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Rigid Body Algorithm
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#time-step-calculation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Time Step Calculation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#simulation-duration-and-output" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Simulation Duration and Output
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#particle-validity-checks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Particle Validity Checks
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#simulation-domain" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Simulation Domain
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../designsphysics/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    DesignSPHysics
+    Code execution
   
 
     
@@ -3767,6 +3754,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -3775,10 +3764,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#input-xml-file-structure" class="md-nav__link">
+  <a href="#overview" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Input XML file structure
+        Overview
       
     </span>
   </a>
@@ -3786,22 +3775,44 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#constants-definition" class="md-nav__link">
+  <a href="#physical-constants" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Constants Definition
+        Physical constants
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Constants Definition">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Geometry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Geometry">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#fluid-properties" class="md-nav__link">
+  <a href="#constants-and-variables" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Fluid Properties
+        Constants and variables
       
     </span>
   </a>
@@ -3809,10 +3820,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#density-initialization" class="md-nav__link">
+  <a href="#the-particle-lattice" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Density Initialization
+        The particle lattice
       
     </span>
   </a>
@@ -3820,32 +3831,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#speed-of-sound-configuration" class="md-nav__link">
+  <a href="#drawing-commands" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Speed of Sound Configuration
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#smoothing-length" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Smoothing Length
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#time-step-control" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Time Step Control
+        Drawing commands
       
     </span>
   </a>
@@ -3858,10 +3847,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#marker-configuration" class="md-nav__link">
+  <a href="#normals" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Marker Configuration
+        Normals
       
     </span>
   </a>
@@ -3869,22 +3858,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#execution-parameters" class="md-nav__link">
+  <a href="#execution" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Execution Parameters
+        Execution
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Execution Parameters">
+    <nav class="md-nav" aria-label="Execution">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#output-precision" class="md-nav__link">
+  <a href="#special-features" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Output Precision
+        Special features
       
     </span>
   </a>
@@ -3892,98 +3881,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#time-integration" class="md-nav__link">
+  <a href="#parameters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Time Integration
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#kernel-function" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Kernel Function
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#viscosity-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Viscosity Model
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#density-diffusion-term" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Density Diffusion Term
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#particle-shifting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Particle Shifting
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#rigid-body-algorithm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Rigid Body Algorithm
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#time-step-calculation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Time Step Calculation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#simulation-duration-and-output" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Simulation Duration and Output
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#particle-validity-checks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Particle Validity Checks
+        Parameters
       
     </span>
   </a>
@@ -3994,7 +3895,7 @@
   <a href="#simulation-domain" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Simulation Domain
+        Simulation domain
       
     </span>
   </a>
@@ -4003,6 +3904,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
   
 </li>
       
@@ -4032,214 +3944,258 @@
   
 
 
-<h2 id="input-xml-file-structure"><strong>Input XML file structure</strong><a class="headerlink" href="#input-xml-file-structure" title="Link to this heading">&para;</a></h2>
-<p>The XML input file is organized into two main sections:</p>
+<h1 id="case-definition">Case definition<a class="headerlink" href="#case-definition" title="Link to this heading">&para;</a></h1>
+<p>A case is defined by one XML file, <code>&lt;CaseName&gt;_Def.xml</code>, which is intended to be read by GenCase. This page describes its structure, section by section, using as a support case <code>Dambreak2D_Def.xml</code> from <code>examples/benchmarks/00_GettingStarted/</code>, and explains the options that this file activates and the features it invokes from DualSPHysics. This document provides what you need to understand the basics, however, we refer you to <a href="../../benchmarks/dambreak_2d/">Dambreak 2D</a> benchmark for a more thourough explanation in detail. The <a href="../../xml_guides/general/#main-configuration">Main configuration</a> guide describes every element and parameter, including the options that this file does not use, and the other <a href="../../xml_guides/introduction/">XML guides</a> describe each feature in full.</p>
+<div class="admonition abstract">
+<p class="admonition-title">What you will learn</p>
 <ul>
-<li><strong><code>&lt;casedef&gt;</code></strong>: Defines the physical setup including fluid properties, domain geometry, and initial particle configuration<ul>
-<li><strong><code>&lt;geometry&gt;</code></strong>: Describes the geometrical layout of numerical environment for the simulation</li>
-<li><strong><code>&lt;floatings&gt;</code></strong>: Includes the parameters for the defition of fluid-driven bodies</li>
-<li><strong><code>&lt;normals&gt;</code></strong>: Manages the defintion and properties of normals used for boundary sets</li>
-<li><strong><code>&lt;motion&gt;</code></strong>: Includes the </li>
+<li>The two parts of a case file, <code>&lt;casedef&gt;</code> and <code>&lt;execution&gt;</code></li>
+<li>How constants and variables are defined, and use expressions</li>
+<li>Which parameters control the numerical formulation, the time step, and the output</li>
 </ul>
-</li>
-<li><strong><code>&lt;execution&gt;</code></strong>: Specifies numerical methods, time integration parameters, and output settings<ul>
-<li><strong><code>&lt;special&gt;</code></strong>: Specifies numerical methods, time integration parameters, and output settings</li>
-<li><strong><code>&lt;parameters&gt;</code></strong>: Specifies numerical methods, time integration parameters, and output settings</li>
-</ul>
-</li>
-</ul>
-<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">&lt;constantsdef&gt;</span><span class="w">                      </span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nt">&lt;gravity</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;-9.81&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Gravitational acceleration&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;m/s^2&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">&lt;rhop0</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1000&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Reference density of the fluid&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">&lt;rhopgradient</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Initial density gradient 1:Rhop0, 2:Water column, 3:Max. water height (default=2)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">&lt;hswl</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">auto=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Maximum still water level to calculate speedofsound using coefsound&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;metres (m)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="nt">&lt;gamma</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;7&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Polytropic constant for water used in the state equation&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="nt">&lt;speedsystem</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">auto=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Maximum system speed (by default the dam-break propagation is used)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="nt">&lt;coefsound</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;20&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient to multiply speedsystem&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="nt">&lt;speedsound</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">auto=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Speed of sound to use in the simulation (by default speedofsound=coefsound*speedsystem)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="nt">&lt;coefh</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient to calculate the smoothing length (h=coefh*sqrt(3*dp^2) in 3D)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span><span class="w">      </span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="nt">&lt;_hdp</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Alternative option to calculate the smoothing length (h=hdp*dp)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="nt">&lt;cflnumber</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient to multiply dt&quot;</span><span class="w"> </span><span class="nt">/&gt;</span><span class="w">          </span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nt">&lt;/constantsdef&gt;</span><span class="w"> </span>
-</span></code></pre></div>
-<h2 id="constants-definition">Constants Definition<a class="headerlink" href="#constants-definition" title="Link to this heading">&para;</a></h2>
-<p>The <code>&lt;constantsdef&gt;</code> section establishes the fundamental physical properties and numerical coefficients that govern the simulation behavior.</p>
-<h3 id="fluid-properties">Fluid Properties<a class="headerlink" href="#fluid-properties" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">&lt;gravity</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;-9.81&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Gravitational acceleration&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;m/s^2&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">&lt;rhop0</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1000&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Reference density of the fluid&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">&lt;gamma</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;7&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Polytropic constant for water used in the state equation&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span></code></pre></div>
-<p><strong>Gravity</strong>: Generally, it is used to simulate gravity's pull, and in this case it is set to -9.81 m/s² in the negative <span class="arithmatex">\(z\)</span>-direction (Earth's gravitational acceleration) in SI. The <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> components are zero since gravity acts only vertically.</p>
-<p><strong>Reference density (rhop0)</strong>: The reference density of the fluid being simulated. This value is used in the equation of state to relate pressure and density. All density calculations reference this baseline value.</p>
-<p><strong>Gamma</strong>: The polytropic constant (<span class="arithmatex">\(\gamma\)</span>=7) used in the weakly compressible equation of state for water. This value provides a good balance between computational efficiency and physical accuracy for liquid flows.</p>
-<h3 id="density-initialization">Density Initialization<a class="headerlink" href="#density-initialization" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">&lt;rhopgradient</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Initial density gradient 1:Rhop0, 2:Water column, 3:Max. water height (default=2)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span></code></pre></div>
-<p><strong>Density gradient mode</strong>: This parameter is used for the initialization of the density field for the fluid particles. <code>Option 1</code> assigns <span class="arithmatex">\(\rho_0\)</span> to all particles; <code>Option 2</code> means the initial density distribution accounts for the hydrostatic pressure gradient in the water column, following the gravity direction, creating a physically realistic initial condition. This may help reduce initial transients when the simulation starts. <code>Option 3</code> uses the max value of pressure according to the whole domain and the follows a global gradient rather than a local one. This option can be useful for floting body initialization.</p>
-<h3 id="speed-of-sound-configuration">Speed of Sound Configuration<a class="headerlink" href="#speed-of-sound-configuration" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">&lt;hswl</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">auto=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Maximum still water level to calculate speedofsound using coefsound&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;metres (m)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">&lt;speedsystem</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">auto=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Maximum system speed (by default the dam-break propagation is used)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">&lt;coefsound</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;20&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient to multiply speedsystem&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nt">&lt;speedsound</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">auto=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Speed of sound to use in the simulation (by default speedofsound=coefsound*speedsystem)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span></code></pre></div>
-<p><strong>Automatic speed of sound calculation</strong>: The speed of sound is automatically computed based on the maximum expected flow velocity. The <code>auto="true"</code> flag enables this automatic calculation.</p>
-<p><strong>Speed system</strong>: Represents the characteristic velocity scale of the problem. For dam breaks, this is typically estimated from Torricelli's formula: <span class="arithmatex">\(v = \sqrt{2gh}\)</span>, where <span class="arithmatex">\(h\)</span> is the initial water height, taken as max position minus the min position of fluid particles.</p>
-<p><strong>Sound speed coefficient</strong>: The artificial speed of sound is usually set to 20 times the maximum system speed. This ensures that density fluctuations remain small (typically <span class="arithmatex">\(\leq\)</span> 1%) while maintaining numerical stability. However, this definition may be case dependent. A higher coefficient makes the fluid less compressible but requires smaller time steps.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p><strong>Why artificial speed of sound?</strong>: Real water has a speed of sound around 1500 m/s, which would require mush smaller time steps. By using an artificially reduced speed of sound (typically 10-50 m/s for these flows), this approach allows maintaining weakly compressible behavior while making the simulation computationally feasible. However, this reduction applies only to scaled systems.</p>
+<p><strong>Before this page</strong>: <a href="../advanced/">Particles and spacing</a>.</p>
 </div>
-<h3 id="smoothing-length">Smoothing Length<a class="headerlink" href="#smoothing-length" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">&lt;coefh</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient to calculate the smoothing length (h=coefh*sqrt(3*dp^2) in 3D)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span><span class="w">      </span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">&lt;_hdp</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Alternative option to calculate the smoothing length (h=hdp*dp)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Link to this heading">&para;</a></h2>
+<p>The XML file has two main parts: <code>&lt;casedef&gt;</code>, which defines what is simulated, and is used by GenCase; <code>&lt;execution&gt;</code> that defines how the case is executed, and is passed to the solver.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>&lt;case&gt;
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── &lt;casedef&gt;                    your simulation (read by GenCase)
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│   ├── &lt;constantsdef&gt;           physical constants, such as, gravity, density, speed of sound, smoothing length
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── &lt;mkconfig&gt;               fluid and boundary markers count
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── &lt;geometry&gt;
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   │   ├── &lt;predefinition&gt;      constants and variables used in the rest of the file
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   │   ├── &lt;definition&gt;         spacing and drawing area
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   │   └── &lt;commands&gt;           drawing walls, fluid, bodies, wall surfaces
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   ├── &lt;floatings&gt;              floating bodies (if any)
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   ├── &lt;initials&gt;               initial conditions (if any)
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│   ├── &lt;motion&gt;                 imposed motions of boundaries (if any)
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   └── &lt;normals&gt;                mDBC normals computation
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>└── &lt;execution&gt;                  how your simulation is executed (passed to the solver)
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    ├── &lt;special&gt;                gauges, automatic wave generation, damping, imposed accelerations, inlet,
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    └── &lt;parameters&gt;             numerical formulation, time step, duration, output, domain
 </span></code></pre></div>
-<p><strong>Smoothing length coefficient</strong>: The smoothing length <span class="arithmatex">\(h\)</span> determines the size of the interaction region between particles. With <code>coefh=1.0</code>, the smoothing length is calculated as <span class="arithmatex">\(h = \text{coefh} \times \sqrt{3dp^2}\)</span> in 3D, which equals approximately <span class="arithmatex">\(1.73\cdot dp\)</span>.</p>
-<p><strong>Alternative formula</strong>: The commented <code>_hdp</code> parameter shows an alternative approach where <span class="arithmatex">\(h = 2\cdot dp\)</span>. The underscore prefix disables this option, so in this case the <code>coefh</code> formula is used instead.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The smoothing length defines the "reach" of each particle's influence. Particles within a distance of <span class="arithmatex">\(2h\)</span> from each other can interact. Larger <span class="arithmatex">\(h\)</span> values create smoother fields but may over-diffuse sharp features.</p>
-</div>
-<h3 id="time-step-control">Time Step Control<a class="headerlink" href="#time-step-control" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">&lt;cflnumber</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient to multiply dt&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<p>In the following, the sections that are not included in the case are left out (here <code>Dambreak2D_Def.xml</code> has no <code>&lt;floatings&gt;</code>, <code>&lt;initials&gt;</code>, or <code>&lt;motion&gt;</code>).</p>
+<h2 id="physical-constants">Physical constants<a class="headerlink" href="#physical-constants" title="Link to this heading">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">&lt;constantsdef&gt;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="nt">&lt;gravity</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;-9.81&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Gravitational acceleration&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;m/s^2&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">&lt;rhop0</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;999&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Reference density of the fluid&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">&lt;rhopgradient</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Initial density gradient 1:Rhop0, 2:Water column, 3:Max. water height (default=2)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nt">&lt;hswl</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">auto=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Maximum still water level to calculate speedofsound using coefsound&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;metres (m)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="nt">&lt;gamma</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;7&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Polytropic constant for water used in the state equation&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nt">&lt;speedsystem</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">auto=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Maximum system speed (by default the dam-break propagation is used)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nt">&lt;coefsound</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;20&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient to multiply speedsystem&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nt">&lt;speedsound</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">auto=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Speed of sound to use in the simulation (by default speedofsound=coefsound*speedsystem)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="nt">&lt;coefh</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1.3&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient to calculate the smoothing length (h=coefh*sqrt(3*dp^2) in 3D)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="nt">&lt;cflnumber</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient to multiply dt&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="nt">&lt;/constantsdef&gt;</span>
 </span></code></pre></div>
-<p><strong>CFL number</strong>: The Courant–Friedrichs–Lewy (CFL) number of 0.20 scales the adaptive time step. The expression <span class="arithmatex">\(dt = 0.2 \cdot h/c\)</span>, where <span class="arithmatex">\(c\)</span> is the speed of sound, is an acoustic estimate, not the complete time-step selection rule. The solver also considers acceleration and viscous constraints, with additional limits when divergence cleaning or flexible structures are active. Prescribed time-step settings can also affect the selected value. A smaller CFL coefficient is not, by itself, a guarantee of stability.</p>
-<h1 id="marker-configuration"><strong>Marker Configuration</strong><a class="headerlink" href="#marker-configuration" title="Link to this heading">&para;</a></h1>
-<div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="w">    </span><span class="nt">&lt;mkconfig</span><span class="w"> </span><span class="na">boundcount=</span><span class="s">&quot;230&quot;</span><span class="w"> </span><span class="na">fluidcount=</span><span class="s">&quot;9&quot;</span><span class="nt">&gt;</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">        </span><span class="nt">&lt;mkorientfluid</span><span class="w"> </span><span class="na">mk=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">orient=</span><span class="s">&quot;Xyz&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="nt">&lt;/mkconfig&gt;</span>
+<p><strong>Gravity and density</strong>: <code>gravity</code> is the gravitational acceleration vector, and <code>rhop0</code> the reference density of the fluid. <code>rhopgradient</code> sets the initial density of the fluid, where 1 uses <code>rhop0</code> everywhere, 2 a hydrostatic profile in each water column, and 3 a hydrostatic profile from the maximum water height overall.</p>
+<p><strong>Speed of sound</strong>: DualSPHysics treats the fluid as weakly compressible, with an artificial speed of sound, in general, lower than the real one, to relax the time step. With <code>auto="true"</code>, GenCase computes the value for you. For example, the still-water level <code>hswl</code> is computed from the fluid, the system speed <code>speedsystem</code> as the dam-break velocity <span class="arithmatex">\(\sqrt{g\,h_{\mathrm{swl}}}\)</span>, and the speed of sound as <code>coefsound</code> times the system speed (see <a href="../../xml_guides/general/#equation-of-state-and-speed-of-sound">Equation of state and speed of sound</a>). <code>gamma</code> is the exponent of the equation of state, 7 is typically used for water.</p>
+<p><strong>Smoothing length</strong>: <code>coefh</code> sets the smoothing length <span class="arithmatex">\(h\)</span> (see <a href="../advanced/#smoothing-length-and-kernel">Smoothing length and kernel</a>).</p>
+<p><strong>Time step</strong>: <code>cflnumber</code> scales the time step at every step, to account for the Courant condition.</p>
+<h2 id="markers">Markers<a class="headerlink" href="#markers" title="Link to this heading">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">&lt;mkconfig</span><span class="w"> </span><span class="na">boundcount=</span><span class="s">&quot;230&quot;</span><span class="w"> </span><span class="na">fluidcount=</span><span class="s">&quot;9&quot;</span><span class="nt">&gt;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nt">&lt;mkorientfluid</span><span class="w"> </span><span class="na">mk=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">orient=</span><span class="s">&quot;Xyz&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">&lt;/mkconfig&gt;</span>
 </span></code></pre></div>
-<p><strong>Boundary markers</strong>: Up to 240 different boundary types can be defined (mk=0 to mk=239). This allows for tracking different wall sections, obstacles, or boundary conditions separately.</p>
-<p><strong>Fluid markers</strong>: Up to 9 different fluid types can be defined (mk=0 to mk=8). This is useful for multi-phase flows or tracking different fluid regions.</p>
-<h1 id="execution-parameters"><strong>Execution Parameters</strong><a class="headerlink" href="#execution-parameters" title="Link to this heading">&para;</a></h1>
-<p>The <code>&lt;execution&gt;</code> section controls the numerical methods and simulation settings.</p>
-<h3 id="output-precision">Output Precision<a class="headerlink" href="#output-precision" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;SavePosDouble&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Saves particle position using double precision (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<p><code>fluidcount</code> and <code>boundcount</code> set the number of fluid and boundary markers (<code>mk</code>) each case can use (see <a href="../workflow/#particle-types-and-the-mk-number">Particle types and the mk number</a>).</p>
+<h2 id="geometry">Geometry<a class="headerlink" href="#geometry" title="Link to this heading">&para;</a></h2>
+<h3 id="constants-and-variables">Constants and variables<a class="headerlink" href="#constants-and-variables" title="Link to this heading">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">&lt;predefinition&gt;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">Dp=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">FluidLength=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">FluidHeight=</span><span class="s">&quot;2*FluidLength&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nt">&lt;/predefinition&gt;</span>
 </span></code></pre></div>
-<p><strong>Single precision output</strong>: With value="0", particle positions are saved in single-precision (32-bit) format, reducing file sizes by ~50% compared to double precision. Internal calculations still use double precision for accuracy; this only affects output files.</p>
-<p><strong>When to use double precision</strong>: Use <code>value="1"</code> for cases requiring very precise particle tracking over long times or when post-processing requires high precision (e.g., computing derivatives).</p>
-<h3 id="time-integration">Time Integration<a class="headerlink" href="#time-integration" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;StepAlgorithm&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Step Algorithm 1:Verlet, 2:Symplectic (default=1)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;VerletSteps&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;40&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Verlet only: Number of steps to apply Euler timestepping (default=40)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<p><strong>Constants</strong>: <code>&lt;newvarcte&gt;</code> defines named constants, here the particle spacing <code>Dp</code> and the size of the water column. A value can be an expression of other constants, evaluated by the expression solver implemented in GenCase. Defining the dimensions once, as constants (<code>cte</code>), makes a case easy to parametrize.</p>
+<p><strong>Using constants</strong>: in the rest of the file, a <code>#</code> preceeding a value tells GenCase to evaluate it as an expression, for example <code>dp="#Dp"</code> or <code>x="#FluidLength"</code>.</p>
+<h3 id="the-particle-lattice">The particle lattice<a class="headerlink" href="#the-particle-lattice" title="Link to this heading">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">&lt;definition</span><span class="w"> </span><span class="na">dp=</span><span class="s">&quot;#Dp&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;metres (m)&quot;</span><span class="nt">&gt;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="nt">&lt;pointref</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">&lt;pointmin</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">&lt;pointmax</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;4.5&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;3.5&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nt">&lt;/definition&gt;</span>
 </span></code></pre></div>
-<p><strong>Verlet algorithm</strong>: <code>option 1</code> uses the velocity-Verlet scheme, which is second-order accurate in time and preserves energy well. It has been employed as a standard choice for SPH simulations.</p>
-<p><strong>Symplectic alternative</strong>: <code>option 2</code> is a symplectic integrator that provides better long-term energy conservation.</p>
-<h3 id="kernel-function">Kernel Function<a class="headerlink" href="#kernel-function" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Kernel&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Interaction Kernel 1:Cubic Spline, 2:Wendland (default=2)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<p><code>dp</code> defines the initial inter-particle spacing, <code>pointref</code> is the reference node of the lattice, and <code>pointmin</code> and <code>pointmax</code> the drawing area (see <a href="../advanced/#particle-spacing">Particle spacing</a>).</p>
+<h3 id="drawing-commands">Drawing commands<a class="headerlink" href="#drawing-commands" title="Link to this heading">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">&lt;commands&gt;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nt">&lt;list</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;GeometryForNormals&quot;</span><span class="nt">&gt;</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="nt">&lt;setactive</span><span class="w"> </span><span class="na">drawpoints=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">drawshapes=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">        </span><span class="nt">&lt;setshapemode&gt;</span>actual<span class="w"> </span>|<span class="w"> </span>bound<span class="nt">&lt;/setshapemode&gt;</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">        </span><span class="cm">&lt;!-- Tank mk=0 --&gt;</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">        </span><span class="nt">&lt;setmkbound</span><span class="w"> </span><span class="na">mk=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">        </span><span class="nt">&lt;setnormalinvert</span><span class="w"> </span><span class="na">invert=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">        </span><span class="nt">&lt;drawbox&gt;</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">            </span><span class="nt">&lt;boxfill&gt;</span>bottom<span class="w"> </span>|<span class="w"> </span>left<span class="w"> </span>|<span class="w"> </span>right<span class="w"> </span><span class="nt">&lt;/boxfill&gt;</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">            </span><span class="nt">&lt;point</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">            </span><span class="nt">&lt;size</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;4&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">            </span><span class="nt">&lt;layers</span><span class="w"> </span><span class="na">vdp=</span><span class="s">&quot;-0.5&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">        </span><span class="nt">&lt;/drawbox&gt;</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">        </span><span class="nt">&lt;setnormalinvert</span><span class="w"> </span><span class="na">invert=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">        </span><span class="nt">&lt;setfrdrawmode</span><span class="w"> </span><span class="na">auto=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">        </span><span class="nt">&lt;shapeout</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;hdp&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">        </span><span class="nt">&lt;resetdraw</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">    </span><span class="nt">&lt;/list&gt;</span>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">    </span><span class="nt">&lt;mainlist&gt;</span>
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">        </span><span class="cm">&lt;!-- Actual geometry for normals --&gt;</span>
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">        </span><span class="nt">&lt;runlist</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;GeometryForNormals&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">        </span><span class="cm">&lt;!-- Particle generation --&gt;</span>
+</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">        </span><span class="nt">&lt;setdrawmode</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;full&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="w">        </span><span class="nt">&lt;setmkfluid</span><span class="w"> </span><span class="na">mk=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="w">        </span><span class="nt">&lt;drawbox&gt;</span>
+</span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="w">            </span><span class="nt">&lt;boxfill&gt;</span>solid<span class="nt">&lt;/boxfill&gt;</span>
+</span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="w">            </span><span class="nt">&lt;point</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="w">            </span><span class="nt">&lt;size</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;#FluidLength&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;#FluidHeight&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-29"><a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="w">        </span><span class="nt">&lt;/drawbox&gt;</span>
+</span><span id="__span-5-30"><a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a><span class="w">        </span><span class="nt">&lt;setmkbound</span><span class="w"> </span><span class="na">mk=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-31"><a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a><span class="w">        </span><span class="nt">&lt;drawbox&gt;</span>
+</span><span id="__span-5-32"><a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a><span class="w">            </span><span class="nt">&lt;boxfill&gt;</span>bottom<span class="w"> </span>|<span class="w"> </span>left<span class="w"> </span>|<span class="w"> </span>right<span class="w"> </span><span class="nt">&lt;/boxfill&gt;</span>
+</span><span id="__span-5-33"><a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a><span class="w">            </span><span class="nt">&lt;point</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-34"><a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a><span class="w">            </span><span class="nt">&lt;size</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;4&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-35"><a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a><span class="w">            </span><span class="nt">&lt;layers</span><span class="w"> </span><span class="na">vdp=</span><span class="s">&quot;0,1,2,3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-36"><a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a><span class="w">        </span><span class="nt">&lt;/drawbox&gt;</span>
+</span><span id="__span-5-37"><a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a><span class="w">    </span><span class="nt">&lt;/mainlist&gt;</span>
+</span><span id="__span-5-38"><a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a><span class="nt">&lt;/commands&gt;</span>
 </span></code></pre></div>
-<p><strong>Cubic Spline kernel</strong>: <code>option 1</code> uses the standard cubic spline (M4 cubic) kernel function. This kernel has compact support (particles interact only within distance <span class="arithmatex">\(2h\)</span>) and provides good balance between smoothness and computational efficiency.</p>
-<p><strong>Wendland alternative</strong>: <code>option 2</code> provides a <span class="arithmatex">\(C²\)</span> continuous kernel with better tensile stability properties but is slightly more computationally expensive.</p>
-<p><strong>Physical role</strong>: The kernel function <span class="arithmatex">\(W(r,h)\)</span> acts as a weighting function, determining how much influence nearby particles have on each other. The cubic spline has a peak at <span class="arithmatex">\(r=0\)</span> and smoothly decreases to zero at <span class="arithmatex">\(r=2h\)</span>.</p>
-<h3 id="viscosity-model">Viscosity Model<a class="headerlink" href="#viscosity-model" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ViscoTreatment&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Viscosity formulation 1:Artificial, 2:Laminar+SPS, 3:Laminar (default=1)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Visco&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Viscosity value. Typically 0.01 for Artificial and 1e-6 m^2/s (water kinematic viscosity) for Laminar&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ViscoBoundFactor&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Multiply viscosity value with boundary (default=1)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<p><strong>Lists</strong>: GenCase executes <code>&lt;mainlist&gt;</code>, in order. A <code>&lt;list&gt;</code> is a named group of commands, executed where <code>&lt;runlist&gt;</code> is used to invoke it; here it draws the wall surface for the mDBC normals.</p>
+<p><strong>Commands</strong>: each command either sets the state for the next drawings (<code>setmkfluid</code>, <code>setmkbound</code>, <code>setdrawmode</code>, …), or draws (<code>drawbox</code>, <code>fillbox</code>, …). The drawing commands are listed in <a href="../workflow/#drawing-geometry">Drawing geometry</a>, and the <a href="../../benchmarks/dambreak_2d/#drawing-the-water-and-the-tank">Dambreak 2D</a> benchmark explains these ones line by line.</p>
+<h2 id="normals">Normals<a class="headerlink" href="#normals" title="Link to this heading">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">&lt;normals&gt;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="nt">&lt;distanceh</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;3.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Maximum distance (H*distanceh) to compute normals data (default=2)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="nt">&lt;geometryfile</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;[CaseName]_hdp_Actual.vtk&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;File with boundary geometry (VTK format). Use NONE to ignore it.&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nt">&lt;/normals&gt;</span>
 </span></code></pre></div>
-<p><strong>Artificial viscosity</strong>: <code>option 1</code> uses an artificial viscosity term with dimensionless coefficient <span class="arithmatex">\(\alpha=0.01\)</span>. This approach:</p>
+<p>GenCase computes the normals of the boundary particles from the wall surface saved by the list <code>GeometryForNormals</code>, for the particles up to <code>distanceh</code> times <span class="arithmatex">\(h\)</span> away from it (see <a href="../advanced/#the-wall-surface-for-mdbc">The wall surface for mDBC</a>).</p>
+<h2 id="execution">Execution<a class="headerlink" href="#execution" title="Link to this heading">&para;</a></h2>
+<h3 id="special-features">Special features<a class="headerlink" href="#special-features" title="Link to this heading">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">&lt;special&gt;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="nt">&lt;gauges&gt;</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">        </span>...
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="nt">&lt;/gauges&gt;</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="nt">&lt;/special&gt;</span>
+</span></code></pre></div>
+<p><code>&lt;special&gt;</code> holds the features that act at runtime, such as, gauges, as here, but also automatic wave generation, damping zones, imposed accelerations, and more, each described in the <a href="../../xml_guides/introduction/">XML guides</a>.</p>
+<h3 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Link to this heading">&para;</a></h3>
+<p><code>&lt;parameters&gt;</code> sets the numerical formulation and the control of the run. Each parameter is a <code>key</code> and a <code>value</code>, and its <code>comment</code> lists the possible options. From version 6 of the code, each case lists them all:</p>
+<details class="example">
+<summary>The <code>&lt;parameters&gt;</code> of <code>Dambreak2D_Def.xml</code></summary>
+<div class="highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">&lt;parameters</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;List of main parameters for DualSPHysics v6.0.26 or higher.&quot;</span><span class="nt">&gt;</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;SavePosDouble&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;N&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Saves particle position using double precision: Y/N (default=N)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;SaveExtraParts&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Part interval or list for saving extra data for restart option (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Boundary&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;mDBC&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Boundary method: DBC, mDBC, MIX:MixBC (default=DBC)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;SlipMode&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;NS&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Slip mode for mDBC: NS:No-slip, FS:Free slip, V0:TanVel=0, M22:mDBC 2022 (default=NS)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;NoPenetration&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;N&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Activate No-Penetration option for mDBC: Y/N (default=N)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;StepAlgorithm&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;SYM&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Step Algorithm: SYM:Symplectic, VER:Verlet (default=SYM)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;VerletSteps&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;40&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Verlet only: Number of steps to apply Euler timestepping (default=40)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Kernel&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;WC2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Interaction Kernel: WC2:WendlandC2, WC6:WendlandC6 (default=WC2)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ViscoTreatment&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;ART&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Viscosity formulation: LAM:Laminar, ART:Artificial (default=LAM)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Visco&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;#1e-6*8/(H*CoefSound*sqrt(9.81*FluidHeight))&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Viscosity value. Typically 0.01 for Artificial and 1e-6 m^2/s (water kinematic viscosity) for Laminar&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ViscoBoundFactor&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Multiply viscosity value with boundary (default=1)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Turbulence&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;NO&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Turbulence model: NO:None, SPS:Sub-particle scale (default=NO)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DensityDT&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;FO&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Density Diffusion Term: NO:None, FO:Fourtakas (default=NO)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DensityDTvalue&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;DDT value (default=0.1)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DivCleanKp&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Kappa parameter for Divergence Cleaning (equal to coefsound) (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Shifting&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Shifting mode 0:None, 1:Ignore bound, 2:Ignore fixed, 3:Full, 4:Full advanced (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ShiftCoef&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient for standard shifting computation (default=-2)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ShiftTFS&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Threshold to detect free surface. Typically 1.5 for 2D and 2.75 for 3D (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ShiftAdvCoef&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient for advanced shifting computation (default=-0.01)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ShiftAdvALE&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;N&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;ALE formulation for advanced shifting: Y/N (default=N)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ShiftAdvNCPress&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;N&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Non conservative pressure formulation for advanced shifting: Y/N (default=N)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;RigidAlgorithm&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;SPH&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Rigid Algorithm: FREE:collision-free, SPH, DEM, CHR:Chrono collision (default=SPH)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;FtPause&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Time to freeze the floatings at simulation start (warmup) (default=0)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;FtIgnoreRadius&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;N&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Ignores floating body radius with periodic conditions: Y/N (default=N)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;CoefDtMin&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.001&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient to calculate minimum time step dtmin=coefdtmin*h/speedsound (default=0.05)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtIni&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Initial time step. Use 0 to default use (default=h/speedsound)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtMin&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Minimum time step. Use 0 to default use (default=coefdtmin*h/speedsound)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtFixed&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Fixed Dt value. Use 0 to disable (default=disabled)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-30"><a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtFixedFile&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;NONE&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Dt values are loaded from file. Use NONE to disable (default=disabled)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;milliseconds (ms)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-31"><a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtAllParticles&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;N&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Velocity of all the particles is used to calculate DT. Y:All, N:Only fluid/floating (default=N)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-32"><a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;TimeMax&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1.5&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Time of simulation&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-33"><a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;TimeOut&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Time out data&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-34"><a id="__codelineno-8-34" name="__codelineno-8-34" href="#__codelineno-8-34"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;RhopOutMin&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;700&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Minimum density valid (default=700)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-35"><a id="__codelineno-8-35" name="__codelineno-8-35" href="#__codelineno-8-35"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;RhopOutMax&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1300&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Maximum density valid (default=1300)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-36"><a id="__codelineno-8-36" name="__codelineno-8-36" href="#__codelineno-8-36"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;WrnPartsOut&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;Y&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Active warning according to number of out particles: Y/N (default=Y)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-37"><a id="__codelineno-8-37" name="__codelineno-8-37" href="#__codelineno-8-37"></a><span class="w">    </span><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;MinFluidStop&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Minimum proportion of initial fluid particles to continue the simulation 0:Never stops, 0.1:Stops when fluid drops to 10%. (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-8-38"><a id="__codelineno-8-38" name="__codelineno-8-38" href="#__codelineno-8-38"></a><span class="w">    </span>...
+</span><span id="__span-8-39"><a id="__codelineno-8-39" name="__codelineno-8-39" href="#__codelineno-8-39"></a><span class="nt">&lt;/parameters&gt;</span>
+</span></code></pre></div>
+</details>
+<p><strong>Active options</strong>: in this file are:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Boundary</code>, <code>SlipMode</code>, <code>NoPenetration</code></td>
+<td><code>mDBC</code>, <code>NS</code>, <code>N</code></td>
+<td>mDBC walls with no-slip, without the no-penetration option</td>
+</tr>
+<tr>
+<td><code>StepAlgorithm</code></td>
+<td><code>SYM</code></td>
+<td>Symplectic time integration</td>
+</tr>
+<tr>
+<td><code>Kernel</code></td>
+<td><code>WC2</code></td>
+<td>Wendland C2 kernel</td>
+</tr>
+<tr>
+<td><code>ViscoTreatment</code>, <code>Visco</code>, <code>ViscoBoundFactor</code></td>
+<td><code>ART</code>, <code>0.001</code>, <code>1</code></td>
+<td>Artificial viscosity, with the coefficient computed from the kinematic viscosity of water</td>
+</tr>
+<tr>
+<td><code>Turbulence</code></td>
+<td><code>NO</code></td>
+<td>No turbulence model</td>
+</tr>
+<tr>
+<td><code>DensityDT</code>, <code>DensityDTvalue</code></td>
+<td><code>FO</code>, <code>0.1</code></td>
+<td>Fourtakas density diffusion, with coefficient 0.1</td>
+</tr>
+<tr>
+<td><code>CoefDtMin</code></td>
+<td><code>0.001</code></td>
+<td>Minimum time step: 0.001 times <span class="arithmatex">\(h\)</span> divided by the speed of sound</td>
+</tr>
+<tr>
+<td><code>TimeMax</code>, <code>TimeOut</code></td>
+<td><code>1.5</code>, <code>0.01</code></td>
+<td>Simulated time and output interval, in seconds</td>
+</tr>
+<tr>
+<td><code>RhopOutMin</code>, <code>RhopOutMax</code></td>
+<td><code>700</code>, <code>1300</code></td>
+<td>Density range outside which a fluid particle is excluded</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Options present but not active</strong>: the other parameters are written with their neutral values, and have no effect here:</p>
 <ul>
-<li>Provides numerical stability by damping high-frequency oscillations</li>
-<li>Is computationally efficient</li>
-<li>Does not <em>directly</em> represent physical viscosity (water's kinematic viscosity is <span class="arithmatex">\(10^{-6}\)</span> m<span class="arithmatex">\(^2\)</span>/s)</li>
+<li><code>VerletSteps</code> applies only with <code>StepAlgorithm=VER</code>.</li>
+<li><code>DivCleanKp=0</code> and <code>Shifting=0</code> switch off divergence cleaning and shifting, so <code>ShiftCoef</code>, <code>ShiftTFS</code>, and the <code>ShiftAdv*</code> parameters are not used.</li>
+<li><code>RigidAlgorithm</code>, <code>FtPause</code>, and <code>FtIgnoreRadius</code> apply only to floating bodies, and the case has none.</li>
+<li><code>DtIni=0</code> and <code>DtMin=0</code> use the default initial and minimum time steps, and <code>DtFixed=0</code> and <code>DtFixedFile=NONE</code> leave the time step to the solver, which computes it at every step.</li>
+<li><code>SavePosDouble=N</code>, <code>SaveExtraParts=0</code>, <code>WrnPartsOut=Y</code>, and <code>MinFluidStop=0</code> keep the default saving, warnings, and stopping behavior.</li>
 </ul>
-<p><strong>Alternative formulations</strong>:</p>
-<ul>
-<li><code>option 2</code>: It includes viscosity and the Sub-Particle Scale (SPS) turbulence model for more physical representation;</li>
-<li><code>option 3</code>: Pure viscosity.</li>
-</ul>
-<p><strong>Viscosity at boundaries</strong>: <code>ViscoBoundFactor="1"</code> means boundary particles use the same viscosity coefficient as fluid particles. Setting this <span class="arithmatex">\(&gt;1\)</span> allows imitating surface roughness or other preferred behavior.</p>
-<p><strong>Typical values</strong>: For artificial viscosity in dam breaks, <span class="arithmatex">\(α\)</span> ranges from 0.01 (less dissipative) to 0.1 (more dissipative). Its definition may be problem dependent and require tuning. However, there is consolidated literature to which the reader is deferred.</p>
-<h3 id="density-diffusion-term">Density Diffusion Term<a class="headerlink" href="#density-diffusion-term" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DensityDT&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Density Diffusion Term 0:None, 1:Molteni, 2:Fourtakas, 3:Fourtakas(full) (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DensityDTvalue&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;DDT value (default=0.1)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<p>The <a href="../../xml_guides/general/#main-solver-parameters">Main solver parameters</a> of the Main configuration guide describe every option, including those not used here.</p>
+<p><strong>Expressions</strong>: values can be passed as expressions to be evaluated before the simulation starts. <code>Visco</code> is computed from the kinematic viscosity of water, 10⁻⁶ m²/s, with the smoothing length <code>H</code> and the speed of sound, <code>CoefSound</code> times <span class="arithmatex">\(\sqrt{g\,h}\)</span> with the water height <code>FluidHeight</code>. <code>H</code> and <code>CoefSound</code> are available as variables in <code>&lt;parameters&gt;</code>.</p>
+<p><strong>Excluded particles</strong>: a fluid particle whose density leaves the range <code>RhopOutMin</code>–<code>RhopOutMax</code>, or that leaves the domain, is removed from the simulation, with a warning (<code>WrnPartsOut</code>). <code>MinFluidStop</code> is a stopping criterion, which stops the run when the fluid particles still in the simulation drop below that proportion of the initial ones, for example 0.1 for 10%; 0 never stops it.</p>
+<h3 id="simulation-domain">Simulation domain<a class="headerlink" href="#simulation-domain" title="Link to this heading">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">&lt;simulationdomain</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Defines domain of simulation (default=Uses minimum and maximum position of the generated particles)&quot;</span><span class="nt">&gt;</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="nt">&lt;posmin</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;default&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;default&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;default&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;e.g.: x=0.5, y=default-1, z=default-10%&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="nt">&lt;posmax</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;default&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;default&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;default&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nt">&lt;/simulationdomain&gt;</span>
 </span></code></pre></div>
-<p><strong>Fourtakas formulation</strong>: <code>option 2</code> implements the density diffusion term proposed by Fourtakas et al., which:
-- Reduces long-term density drift and accumulation errors
-- Smooths density fields without excessive dissipation
-- Improves pressure field quality, especially near boundaries</p>
-<p><strong>Diffusion coefficient</strong>: <span class="arithmatex">\(\delta=0.1\)</span> controls the strength of density diffusion. Higher values provide more aggressive density correction but may over-smooth the solution.</p>
-<p><strong>Why density diffusion is needed</strong>: SPH simulations can accumulate density errors over time due to particle disorder and boundary interactions. The density diffusion term acts as a corrective mechanism, smoothing particle densities back toward more locally omogeneous values.</p>
-<p><strong>Alternative options</strong>:</p>
-<ul>
-<li><code>option 0</code>: No density diffusion (may lead to density fluctuations)</li>
-<li><code>option 1</code>: Molteni formulation (older approach)</li>
-<li><code>option 3</code>: Full Fourtakas formulation (more accurate but slower)</li>
-</ul>
-<h3 id="particle-shifting">Particle Shifting<a class="headerlink" href="#particle-shifting" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;Shifting&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Shifting mode 0:None, 1:Ignore bound, 2:Ignore fixed, 3:Full (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ShiftCoef&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;-2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient for shifting computation (default=-2)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;ShiftTFS&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Threshold to detect free surface. Typically 1.5 for 2D and 2.75 for 3D (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span></code></pre></div>
-<p><strong>No shifting</strong>: With <code>value="0"</code>, particles maintain their Lagrangian positions without artificial displacement. This is appropriate for violent flows like dam breaks where natural particle disorder is physical.</p>
-<p><strong>Shifting alternatives</strong>: 
-- options 1-3 activate particle shifting techniques that improve particle distribution and reduce void formation
-- Useful for low-Reynolds number flows or long-duration simulations
-- Can introduce non-physical effects in highly dynamic flows</p>
-<p><strong>Shift coefficient</strong>: The value -2 would be used if shifting were activated. Negative values indicate the shifting direction opposes concentration gradients.</p>
-<p><strong>Free surface detection</strong>: Would determine which particles are shifted if shifting were active. </p>
-<h3 id="rigid-body-algorithm">Rigid Body Algorithm<a class="headerlink" href="#rigid-body-algorithm" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;RigidAlgorithm&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Rigid Algorithm 0:collision-free, 1:SPH, 2:DEM, 3:Chrono (default=1)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;FtPause&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Time to freeze the floatings at simulation start (warmup) (default=0)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span></code></pre></div>
-<p><strong>SPH rigid body forces</strong>: <code>Option 1</code> computes forces on rigid bodies (like the building) using standard SPH pressure and viscous force calculations. The building is treated as a fixed rigid body.</p>
-<p><strong>Alternative methods</strong>:</p>
-<ul>
-<li><code>option 0</code>: No interaction (rigid bodies do not interact)</li>
-<li><code>option 2</code>: Discrete Element Method for contact mechanics</li>
-<li><code>option 3</code>: Chrono physics engine for complex multi-body dynamics</li>
-</ul>
-<p><strong>No floating bodies</strong>: <code>FtPause="0.0"</code> is irrelevant here since the building is fixed, not floating. For floating objects, this parameter allows them to remain stationary during an initial warm-up period before dynamics begin.</p>
-<h3 id="time-step-calculation">Time Step Calculation<a class="headerlink" href="#time-step-calculation" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;CoefDtMin&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.05&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Coefficient to calculate minimum time step dtmin=coefdtmin*h/speedsound (default=0.05)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtIni&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Initial time step. Use 0 to default use (default=h/speedsound)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtMin&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Minimum time step. Use 0 to default use (default=coefdtmin*h/speedsound)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtFixed&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Fixed Dt value. Use 0 to disable (default=disabled)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;DtAllParticles&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Velocity of particles used to calculate DT. 1:All, 0:Only fluid/floating (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span></code></pre></div>
-<p><strong>Minimum time step coefficient</strong>: The minimum allowed time step is <span class="arithmatex">\(dt_{min} = 0.05 × h/c\)</span>. This prevents the simulation from taking unreasonably small steps that would make it impractically slow.</p>
-<p><strong>Automatic initial time step</strong>: <code>DtIni="0"</code> requests automatic initialisation. The expression <span class="arithmatex">\(dt = CFL × h/c\)</span> is an acoustic estimate, not the complete initialisation rule. Initial and subsequent time steps also depend on the solver configuration and its other time-step controls.</p>
-<p><strong>Automatic minimum time step</strong>: <code>DtMin="0"</code> uses the formula <span class="arithmatex">\(dt_{min} = 0.05 × h/c\)</span> automatically.</p>
-<p><strong>Variable time stepping</strong>: <code>DtFixed="0"</code> enables adaptive time stepping. The code automatically adjusts dt each step based on:</p>
-<ul>
-<li>Maximum particle velocity</li>
-<li>Speed of sound</li>
-<li>CFL condition</li>
-<li>Force magnitudes</li>
-</ul>
-<p><strong>Time step based on fluid only</strong>: <code>DtAllParticles="0"</code> means the time step is determined by fluid particle velocities only, not boundary particles.</p>
-<h3 id="simulation-duration-and-output">Simulation Duration and Output<a class="headerlink" href="#simulation-duration-and-output" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;TimeMax&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1.6&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Time of simulation&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;TimeOut&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Time out data&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;seconds&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span></code></pre></div>
-<p><strong>Output frequency</strong>: Data is saved every 0.01 seconds, producing 1.6/0.01 = 160 output files. This provides sufficient temporal resolution for accurate visualization and analysis without creating excessive file sizes.</p>
-<h3 id="particle-validity-checks">Particle Validity Checks<a class="headerlink" href="#particle-validity-checks" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;PartsOutMax&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;%/100 of fluid particles allowed to be excluded from domain (default=1)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;decimal&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;RhopOutMin&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;700&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Minimum rhop valid (default=700)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="nt">&lt;parameter</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;RhopOutMax&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1300&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Maximum rhop valid (default=1300)&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;kg/m^3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span></code></pre></div>
-<p><strong>Maximum particle loss</strong>: Up to <span class="arithmatex">\(1%\)</span> of fluid particles (<code>value="1"</code> means 100×1%=1% as a decimal fraction) can exit the domain or become invalid before the simulation terminates with an error.</p>
-<p><strong>Density validity range</strong>: Particles with density outside 700-1300 kg/m³ are considered invalid and removed. This represents:</p>
-<ul>
-<li>Lower limit: 70% of reference density</li>
-<li>Upper limit: 130% of reference density (indicates excessive compression)</li>
-</ul>
-<p><strong>Why these limits?</strong>: In weakly compressible SPH, density variations should remain small (&lt;1-2% ideally). The <span class="arithmatex">\(±30%\)</span> range provides tolerance for numerical oscillations while catching catastrophic errors like particle penetration.</p>
-<p><strong>What happens to invalid particles</strong>: They are removed from the simulation and counted toward the <code>PartsOutMax</code> limit. If this limit is exceeded, the simulation terminates early, indicating numerical instability or poor parameter choices.</p>
-<h3 id="simulation-domain">Simulation Domain<a class="headerlink" href="#simulation-domain" title="Link to this heading">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nt">&lt;simulationdomain</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Defines domain of simulation&quot;</span><span class="nt">&gt;</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="nt">&lt;posmin</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;default&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;default&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;default&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;e.g.: x=0.5, y=default-1, z=default-10%&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="nt">&lt;posmax</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;default&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;default&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;default + 50%&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="nt">&lt;/simulationdomain&gt;</span>
-</span></code></pre></div>
-<p><strong>Automatic domain sizing</strong>: <code>x="default"</code>, <code>y="default"</code>, <code>z="default"</code> means the simulation domain is automatically determined from the initial minimum and maximum particle positions. These limits are determined by GenCase once all the particles are placed to define the initial conditions. GenCase tends to default values to narrow the domain as much as possible for numerical and computational efficience.</p>
-<div class="admonition warning">
-<p class="admonition-title">Unexpected behavior</p>
-<p>While for fluid particles going beyond this limit are excluded from the simulation, boundary particles cause its immediate failure.</p>
-</div>
-<p><strong>Extended upper boundary</strong>: <code>z="default + 50%"</code> extends the upper boundary by <span class="arithmatex">\(50%\)</span> in the <span class="arithmatex">\(z\)</span>-direction. If the initial maximum <span class="arithmatex">\(z\)</span>-position, providing space for:</p>
-<ul>
-<li>Water splashing above boundary particles (example Dambreak 2D)</li>
-<li>Moving or floating particles</li>
-</ul>
-<p><strong>Alternative specifications</strong>: You could manually set boundaries like <code>x="0"</code>, <code>y="0"</code>, <code>z="-0.1"</code> for <code>posmin</code> and <code>x="2"</code>, <code>y="1"</code>, <code>z="1"</code> for <code>posmax</code> to have full control over the computational domain.</p>
+<p><strong>Default domain</strong>: <code>default</code> makes the domain of the solver the box that envelops all the generated particles. A fluid particle that leaves the domain is excluded from the simulation.</p>
+<p><strong>Enlarging it</strong>: a limit can be moved with an offset or a percentage, for example <code>z="default + 50%"</code>, to leave room for water particles moving beyond an open tank, or for bodies that move out of the initial box. A boundary particle that leaves the domain stops the simulation with an error, so you need to make sure that the domain is large enough for their whole motion.</p>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Link to this heading">&para;</a></h2>
+<p><a href="../build_your_own_case/">Build your own case</a> changes the Dambreak 2D case step by step: the resolution, the water column, and a new obstacle.</p>
 
 
 
@@ -4260,7 +4216,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 3, 2026 09:58:57 UTC">November 3, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 00:25:03 UTC">December 5, 2026</span>
   </span>
 
     
@@ -4296,7 +4252,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../cpu-gpu-multigpu/" class="md-footer__link md-footer__link--prev" aria-label="Previous: CPU, GPU and Multi-GPU Execution">
+          <a href="../advanced/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Particles and spacing">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -4306,20 +4262,20 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                CPU, GPU and Multi-GPU Execution
+                Particles and spacing
               </div>
             </div>
           </a>
         
         
           
-          <a href="../designsphysics/" class="md-footer__link md-footer__link--next" aria-label="Next: DesignSPHysics">
+          <a href="../build_your_own_case/" class="md-footer__link md-footer__link--next" aria-label="Next: Build your own case">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                DesignSPHysics
+                Build your own case
               </div>
             </div>
             <div class="md-footer__button md-icon">

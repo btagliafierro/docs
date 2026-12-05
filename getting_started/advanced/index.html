@@ -11,6 +11,10 @@
         <link rel="canonical" href="https://btagliafierro.github.io/docs/getting_started/advanced/">
       
       
+        <link rel="prev" href="../workflow/">
+      
+      
+        <link rel="next" href="../case_definition/">
       
       
         
@@ -21,7 +25,7 @@
     
     
       
-        <title>Particles, spacing, and walls - DualSPHysics Documentation</title>
+        <title>Particles and spacing - DualSPHysics Documentation</title>
       
     
     
@@ -74,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#particles-spacing-and-walls" class="md-skip">
+        <a href="#particles-and-spacing" class="md-skip">
           Skip to content
         </a>
       
@@ -87,7 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 03 December 2026, 14:59 UTC.
+  Last updated: 05 December 2026, 07:16 UTC.
 
           </div>
           
@@ -125,7 +129,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Particles, spacing, and walls
+              Particles and spacing
             
           </span>
         </div>
@@ -309,10 +313,12 @@
   
   
   
+    
+  
   
     
     
-      <li class="md-tabs__item">
+      <li class="md-tabs__item md-tabs__item--active">
         <a href="../getting_started/" class="md-tabs__link">
           
   
@@ -672,8 +678,10 @@
         
   
   
+    
   
   
+  
     
     
       
@@ -687,23 +695,30 @@
       
         
       
+        
+      
+        
+      
     
     
     
+      
+        
+        
       
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -721,7 +736,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
@@ -746,7 +761,7 @@
   <span class="md-ellipsis">
     
   
-    Run Your First Simulation
+    Getting started
   
 
     
@@ -774,7 +789,7 @@
   <span class="md-ellipsis">
     
   
-    The DualSPHysics Workflow
+    The DualSPHysics workflow
   
 
     
@@ -792,17 +807,44 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../cpu-gpu-multigpu/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particles and spacing
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    CPU, GPU and Multi-GPU Execution
+    Particles and spacing
   
 
     
@@ -811,6 +853,81 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#particle-spacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Particle spacing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smoothing-length-and-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smoothing length and kernel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundary-particles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boundary particles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-wall-surface-for-mdbc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The wall surface for mDBC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -830,7 +947,35 @@
   <span class="md-ellipsis">
     
   
-    Case Definition (XML)
+    Case definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build_your_own_case/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build your own case
   
 
     
@@ -859,6 +1004,34 @@
     
   
     DesignSPHysics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cpu-gpu-multigpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code execution
   
 
     
@@ -3535,17 +3708,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#aligning-geometry-with-the-particle-grid" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Aligning geometry with the particle grid
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3582,15 +3744,15 @@
   
 
 
-<h1 id="particles-spacing-and-walls">Particles, spacing, and walls<a class="headerlink" href="#particles-spacing-and-walls" title="Link to this heading">&para;</a></h1>
-<p>Every case definition rests on a few ideas: the particles sit on a lattice with spacing <code>Dp</code>, each particle interacts with its neighbors within a fixed distance, and walls are made of boundary particles plus a description of the wall surface. This page explains these ideas, and how the benchmark cases use them to place the geometry.</p>
+<h1 id="particles-and-spacing">Particles and spacing<a class="headerlink" href="#particles-and-spacing" title="Link to this heading">&para;</a></h1>
+<p>DualSPHysics initializes its particles on a lattice with spacing <code>Dp</code>, and, in accordance with the SPH theory, each particle interacts with its neighbors within a fixed distance. This page presents guidelines on how to set up your spatial domain, drawing from the benchmark cases presented in <code>examples/benchmarks</code>.</p>
 <div class="admonition abstract">
 <p class="admonition-title">What you will learn</p>
 <ul>
-<li>What the particle spacing <code>Dp</code> and the smoothing length <code>h</code> are, and how they are related</li>
-<li>How many boundary layers a wall needs</li>
-<li>What the wall surface (hdp) is, and why it lies halfway between boundary and fluid particles</li>
-<li>How to place the geometry on the particle lattice with <code>roundpos</code>, and when to use FreeDraw</li>
+<li>The particle spacing <code>Dp</code> and the smoothing length <code>h</code></li>
+<li>Optimal boundary particle configuration</li>
+<li>mDBC implementation with the boundary surface (hdp)</li>
+<li>Geometry discretization via particle lattice with <code>roundpos</code></li>
 </ul>
 <p><strong>Before this page</strong>: <a href="../workflow/">The DualSPHysics workflow</a>.</p>
 </div>
@@ -3602,38 +3764,38 @@
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">&lt;pointmax</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;4.5&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;3.5&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nt">&lt;/definition&gt;</span>
 </span></code></pre></div>
-<p><strong>The lattice</strong>: the nodes are at <code>pointref</code> plus an integer number of <code>Dp</code> in each direction. Particles can only be created between <code>pointmin</code> and <code>pointmax</code>, which you can imagine as the drawing area. When the minimum and maximum <span class="arithmatex">\(y\)</span> are the same, the case is 2D.</p>
-<p><strong>Resolution</strong>: <code>Dp</code> sets the resolution of the simulation. Halving <code>Dp</code> doubles the number of particles across every length, so the number of particles grows by 4 in 2D and by 8 in 3D, and the number of time steps roughly doubles too. A useful rule is to have at least 10 to 20 particles across the smallest feature of interest, for example a water depth or an obstacle.</p>
+<p><strong>The lattice</strong>: the nodes are at <code>pointref</code> plus an natural number of <code>Dp</code> in each direction. Particles can only be created between <code>pointmin</code> and <code>pointmax</code>, which you can imagine as the drawing area. When the minimum and maximum dimensions in the same direction coincide (for example, in <span class="arithmatex">\(y\)</span>), the case is 2D.</p>
+<p><strong>Resolution</strong>: <code>Dp</code> dictates the initial inter-particle spacing of the simulation.</p>
 <h2 id="smoothing-length-and-kernel">Smoothing length and kernel<a class="headerlink" href="#smoothing-length-and-kernel" title="Link to this heading">&para;</a></h2>
-<p>Each particle interacts with the particles around it through a weighting function, the <strong>kernel</strong>, which is zero beyond the distance <span class="arithmatex">\(2h\)</span>. The <strong>smoothing length</strong> <span class="arithmatex">\(h\)</span> is computed by GenCase from <code>coefh</code>:</p>
+<p>Each particle interacts with the particles around it through a weighting function, the <strong>kernel</strong>, which is zero beyond the distance <span class="arithmatex">\(2h\)</span> that represent the radius of the kernel. In DualSPHysics, the <strong>smoothing length</strong> can be either directly assigned, or derived by GenCase using the user defined variable <code>coefh</code>:</p>
 <div class="arithmatex">\[
 h = \mathrm{coefh}\,\sqrt{2}\,Dp \quad \text{in 2D}, \qquad h = \mathrm{coefh}\,\sqrt{3}\,Dp \quad \text{in 3D}
 \]</div>
-<p>With <code>coefh=1.3</code>, as in the benchmarks, a particle interacts with its neighbors up to <span class="arithmatex">\(2h\)</span> = 3.7·Dp away in 2D, and 4.5·Dp in 3D. A larger <code>coefh</code> gives smoother fields but more neighbors per particle, and so more computing time.</p>
+<p>For example, using <code>coefh=1.3</code> returns an interaction radius of <span class="arithmatex">\(2h\)</span> = 3.7·Dp in 2D, and 4.5·Dp in 3D. A larger <code>coefh</code>, which implies larger kernel size, gives smoother fields but more neighbors per particle, and so more computing time.</p>
 <figure id="fig-kernel" style="text-align: center;">
   <a href="../../assets/images/getting_started/concepts/gs_kernel.svg" target="_blank" rel="noopener noreferrer">
     <img src="../../assets/images/getting_started/concepts/gs_kernel.svg" alt="Kernel support of a particle." style="width: 100%; max-width: 1000px; height: auto;">
   </a>
-  <figcaption><strong>Figure 1:</strong> Particle i and its kernel support of radius $2h$: only the particles inside it are neighbors. Values for 2D with `coefh=1.3`.</figcaption>
+  <figcaption><strong>Figure 1:</strong> Particle i and its kernel support of radius $2h$.</figcaption>
 </figure>
 
 <h2 id="boundary-particles">Boundary particles<a class="headerlink" href="#boundary-particles" title="Link to this heading">&para;</a></h2>
-<p>Walls are made of <strong>boundary particles</strong>: they do not move with the flow (or they follow an imposed motion), and they provide the fluid particles near a wall with neighbors on the other side.</p>
-<p><strong>Number of layers</strong>: a fluid particle next to a wall sits Dp/2 in front of it, and its kernel reaches <span class="arithmatex">\(2h\)</span> into the wall. The wall therefore needs enough layers of boundary particles to fill that reach: at least 4 layers in 2D, and 5 in 3D, with <code>coefh=1.3</code>. The benchmarks use 4 layers in 2D and 6 in 3D, with the command <code>layers</code> of <code>drawbox</code> (for example <code>&lt;layers vdp="0,1,2,3" /&gt;</code>).</p>
+<p>Solid walls are made of <strong>boundary particles</strong> and are typically used to provide geometrical constraints to the resolved particles in cases simulating realistic conditions.</p>
+<p><strong>Number of layers</strong>: a fluid particle next to a wall sits about Dp/2 in front of it, and its kernel reaches <span class="arithmatex">\(2h\)</span> into the wall. The wall therefore needs enough layers of boundary particles to ensure kernel completeness. In most applications, the boundary thickness should accommodate between 4 to 5 layers, thus making sure that the fluid particles can fill their <span class="arithmatex">\(2h\)</span> kernel radius, as shown in Figure 2. The <a href="../../xml_guides/general/#boundary-treatment">Main configuration</a> guide and the <a href="../../xml_guides/mdbc/">mDBC guide</a> discuss the layers needed for each boundary treatment.</p>
 <figure id="fig-layers" style="text-align: center;">
   <a href="../../assets/images/getting_started/concepts/gs_layers.svg" target="_blank" rel="noopener noreferrer">
     <img src="../../assets/images/getting_started/concepts/gs_layers.svg" alt="Boundary layers and the kernel reach." style="width: 100%; max-width: 1000px; height: auto;">
   </a>
-  <figcaption><strong>Figure 2:</strong> A fluid particle next to the wall, and the reach of its kernel into the wall: four layers cover it in 2D.</figcaption>
+  <figcaption><strong>Figure 2:</strong> A fluid particle next to a wall, interacting with boundary particles.</figcaption>
 </figure>
 
 <h2 id="the-wall-surface-for-mdbc">The wall surface for mDBC<a class="headerlink" href="#the-wall-surface-for-mdbc" title="Link to this heading">&para;</a></h2>
-<p>The benchmarks use <strong>mDBC</strong> (modified dynamic boundary conditions). With mDBC, each boundary particle takes its density and velocity from a point mirrored into the fluid across the wall surface, along the <strong>normal</strong> of the wall. GenCase computes these normals from a description of the wall surface, the <strong>hdp</strong> geometry (Figure 3):</p>
+<p>The benchmarks use <strong>mDBC</strong> (modified dynamic boundary conditions). Compared to DBC, mDBC boundary particles perform a more rigorus interaction, taking their density and velocity from a point mirrored into the fluid across the wall surface, along the local <strong>normal</strong>, which each particle owns. GenCase computes these normals from a description of the wall surface, which in our cases is conveniently collected in the <strong>hdp</strong> geometry (Figure 3):</p>
 <figure id="fig-mdbc" style="text-align: center;">
   <a href="../../assets/images/getting_started/concepts/gs_mdbc_ghost.svg" target="_blank" rel="noopener noreferrer">
     <img src="../../assets/images/getting_started/concepts/gs_mdbc_ghost.svg" alt="Normal and ghost node of a boundary particle." style="width: 100%; max-width: 1000px; height: auto;">
   </a>
-  <figcaption><strong>Figure 3:</strong> A boundary particle and its ghost node, mirrored across the wall surface along the normal: the values of the boundary particle are interpolated from the fluid around the ghost node.</figcaption>
+  <figcaption><strong>Figure 3:</strong> A boundary particle and its mirrored ghost node.</figcaption>
 </figure>
 
 <div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">&lt;list</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;GeometryForNormals&quot;</span><span class="nt">&gt;</span>
@@ -3643,30 +3805,26 @@ h = \mathrm{coefh}\,\sqrt{2}\,Dp \quad \text{in 2D}, \qquad h = \mathrm{coefh}\,
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nt">&lt;resetdraw</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nt">&lt;/list&gt;</span>
 </span></code></pre></div>
-<p><strong>Drawing the surface</strong>: the list draws surfaces only (<code>drawpoints="0"</code>, <code>drawshapes="1"</code>), and saves them as <code>CaseName_hdp_Actual.vtk</code>; the element <code>&lt;normals&gt;</code> then tells GenCase to compute the normals from that file.</p>
-<p><strong>Where the surface lies</strong>: the wall surface must lie <strong>halfway</strong> between the boundary particles and the fluid particles, Dp/2 from each, so that the mirrored points describe the real wall. The benchmarks build it in one of two ways:</p>
+<p><strong>Drawing the surface</strong>: the list <code>GeometryForNormals</code> draws only surfaces (<code>drawpoints="0"</code>, <code>drawshapes="1"</code>), and saves them as <code>CaseName_hdp_Actual.vtk</code>.</p>
+<p><strong>Surface location</strong>: in principle, and in accordance with its formulation, mDBC particles need to be located Dp/2 from the actual geometry, which lies <strong>halfway</strong> between the boundary particles and the fluid particles. By extension, if the particle position overlaps with the boundary surface, it reverses to DBC interaction.</p>
+<p>The benchmarks are build adopting two different strategies:</p>
 <ul>
-<li><strong>From the particle positions</strong>: the box of the boundary particles is drawn again as a surface, and moved half a spacing towards the fluid with <code>layers</code> (−0.5 for a container, +0.5 for a solid body). This is the approach of the <a href="../../benchmarks/dambreak_2d/#the-wall-surface-for-mdbc-hdp">Dambreak 2D</a> and <a href="../../benchmarks/dambreak_3d/">Dambreak 3D</a> benchmarks.</li>
-<li><strong>From the real walls</strong>: the surface is drawn exactly on the real walls, and the boundary particles Dp/2 outside them. This is the approach of the <a href="../../benchmarks/sloshing/">Sloshing</a> benchmark.</li>
+<li><strong>From the particle positions</strong>: the box of the boundary particles is drawn again as a surface, and offset half a spacing towards the fluid with the functionality <code>layers</code>. This is the approach of the <a href="../../benchmarks/dambreak_2d/#the-wall-surface-for-mdbc-hdp">Dambreak 2D</a> and <a href="../../benchmarks/dambreak_3d/">Dambreak 3D</a> benchmarks.</li>
+<li><strong>From the real walls</strong>: the mirroring surface (or the one we define <code>hdp</code>) is drawn exactly on the real wall position, and the boundary particles are offset Dp/2 from them. This is the approach of the <a href="../../benchmarks/sloshing/">Sloshing</a> benchmark.</li>
 </ul>
 <p>Both give the same layout; they differ only in which positions the case defines directly. See the <a href="../../xml_guides/mdbc/#generating-normals-from-actual-geometry">mDBC guide</a> for all the options.</p>
-<p><strong>Drawing order</strong>: when two drawings share a lattice node, the last one wins. A fluid box that starts on the first boundary layer is therefore drawn before the walls, so that the walls take those nodes (see <a href="../../benchmarks/dambreak_2d/#drawing-the-water-and-the-tank">Drawing the water and the tank</a>).</p>
-<h2 id="aligning-geometry-with-the-particle-grid">Aligning geometry with the particle grid<a class="headerlink" href="#aligning-geometry-with-the-particle-grid" title="Link to this heading">&para;</a></h2>
-<p>A case is defined by its real dimensions, but particles can only be created at the lattice nodes. The benchmarks keep each wall halfway between boundary and fluid particles, at any <code>Dp</code>, with three ingredients:</p>
-<ol>
-<li><strong>The lattice origin</strong>: <code>pointref</code>, equal to <code>pointmin</code>, is placed Dp/2 plus an integer number of spacings outside a reference corner of the tank. Every node is then at Dp/2 + k·Dp from the reference walls.</li>
-<li><strong>Rounding</strong>: every other wall is placed with the rounding functions. A wall that is not an integer number of spacings away moves by less than Dp/2, so the geometry converges to the real one as <code>Dp</code> decreases.</li>
-<li><strong>The wall surface from the particle positions</strong>: as in the previous section, so that it always lies halfway.</li>
-</ol>
-<p><strong>Rounding functions</strong>: <code>roundpos(pos, posmin, Dp)</code> returns the lattice node nearest to <code>pos</code>, for a lattice that starts at <code>posmin</code>:</p>
-<div class="arithmatex">\[
-\mathrm{roundpos}(pos,\ pos_{min},\ Dp) = pos_{min} + Dp \cdot \mathrm{round}\!\left(\frac{pos - pos_{min}}{Dp}\right)
-\]</div>
-<p><code>roundposx(pos)</code>, <code>roundposy(pos)</code>, and <code>roundposz(pos)</code> do the same on the lattice of the case; in <code>&lt;predefinition&gt;</code>, they need <code>PosMin_x</code>, <code>PosMin_y</code>, and <code>PosMin_z</code> to be defined first, with the same values as <code>pointmin</code>.</p>
-<p><strong>FreeDraw</strong>: a body that is not in the water at the start can be drawn with <code>&lt;setfrdrawmode auto="true" /&gt;</code>, which places its particles on a lattice of its own, starting exactly at the given position, instead of on the lattice of the case. The obstacle of the <a href="../../benchmarks/dambreak_3d/#exact-position-with-freedraw">Dambreak 3D</a> benchmark is drawn this way.</p>
-<p>The <a href="../../benchmarks/dambreak_3d/">Dambreak 3D</a> benchmark applies these steps to a complete case, with the numbers for each wall.</p>
+<p><strong>Exceptions to this construction rule</strong>: a wall surface exactly halfway between boundary and fluid particles is possible only for some geometry that follow the lattice of the case. In other cases, the boundary particles can still be placed Dp/2 inside the wall surface, but the fluid next to it cannot. This happens, for example, with:</p>
+<ul>
+<li><strong>Curved walls</strong>, such as the hemisphere of the <a href="../../benchmarks/heave_decay/">Heave decay</a> float, or geometry loaded from an STL file, in which the fluid stays on the lattice, thus generating distances from the surface that vary between 0 and Dp.</li>
+<li><strong>Bodies on a different lattice</strong>, drawn with FreeDraw or rotated into place, such as the slope and the armour blocks of the <a href="../../benchmarks/runup/">Wave run-up</a> benchmark, or the boxes of the <a href="../../benchmarks/dambreak_debris/">Dambreak debris</a> benchmark. There, these particles and the fluid follow two different lattices.</li>
+</ul>
+<div class="admonition remark">
+<p class="admonition-title">Complex geometries</p>
+<p>These cases still work with mDBC, but their initial state is less regular, and the results are more sensitive to <code>Dp</code> and to the placement of the geometry.</p>
+</div>
+<p><strong>Drawing order</strong>: when two elements share a lattice node, the last one wins. A fluid box that starts on the first boundary layer is therefore drawn before the walls, so that the walls take those nodes (see <a href="../../benchmarks/dambreak_2d/#drawing-the-water-and-the-tank">Drawing the water and the tank</a>).</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Link to this heading">&para;</a></h2>
-<p><a href="../case_definition/">Anatomy of a case file</a> describes the structure of the definition file, element by element.</p>
+<p><a href="../case_definition/">Case definition</a> describes the structure of the definition file, element by element.</p>
 
 
 
@@ -3687,7 +3845,7 @@ h = \mathrm{coefh}\,\sqrt{2}\,Dp \quad \text{in 2D}, \qquad h = \mathrm{coefh}\,
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 05:03:22 UTC">November 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 07:13:19 UTC">December 5, 2026</span>
   </span>
 
     
@@ -3718,6 +3876,44 @@ h = \mathrm{coefh}\,\sqrt{2}\,Dp \quad \text{in 2D}, \qquad h = \mathrm{coefh}\,
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../workflow/" class="md-footer__link md-footer__link--prev" aria-label="Previous: The DualSPHysics workflow">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                The DualSPHysics workflow
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../case_definition/" class="md-footer__link md-footer__link--next" aria-label="Next: Case definition">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Case definition
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
     
   
   <div class="md-footer-meta md-typeset">

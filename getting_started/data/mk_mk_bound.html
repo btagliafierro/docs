@@ -12,7 +12,7 @@
     box-sizing: border-box;
   }
 
-  .array-stage {
+  .sph-gif-container .array-stage {
     position: relative;
     width: 100%;
     height: 440px;
@@ -23,26 +23,26 @@
     box-sizing: border-box;
   }
 
-  .array-section-label {
+  .sph-gif-container .array-section-label {
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
   }
 
-  .label-fluid { 
+  .sph-gif-container .label-fluid { 
     color: #1a73e8; 
     margin-bottom: 8px;
   }
   
-  .label-target { 
+  .sph-gif-container .label-target { 
     color: #202124; 
     margin-top: 10px; 
     text-align: center;
   }
 
   /* Containers */
-  .source-container {
+  .sph-gif-container .source-container {
     position: relative;
     width: 100%;
     height: 180px;
@@ -53,7 +53,7 @@
     box-sizing: border-box;
   }
 
-  .target-container {
+  .sph-gif-container .target-container {
     position: absolute;
     bottom: 16px;
     left: 16px;
@@ -66,7 +66,7 @@
   }
 
   /* Grid Layouts */
-  .grid-track {
+  .sph-gif-container .grid-track {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
     gap: 8px;
@@ -74,7 +74,7 @@
   }
 
   /* Target Slot Cell */
-  .cell {
+  .sph-gif-container .cell {
     height: 52px;
     border-radius: 6px;
     border: 1.5px dashed #bdc1c6;
@@ -91,14 +91,14 @@
     text-align: center;
   }
 
-  .cell-reserve {
+  .sph-gif-container .cell-reserve {
     background: #f1f3f4;
     border: 1px solid #e0e0e0;
     color: #9aa0a6;
   }
 
   /* Sub-label text rendered directly BELOW each slot cell */
-  .slot-id-label {
+  .sph-gif-container .slot-id-label {
     font-size: 10px;
     font-weight: 700;
     color: #3c4043;
@@ -108,7 +108,7 @@
   }
 
   /* Animated Moving Blocks */
-  .block {
+  .sph-gif-container .block {
     position: absolute;
     width: calc((100% - 56px - 48px) / 8);
     height: 52px;
@@ -129,24 +129,24 @@
     z-index: 10;
   }
 
-  .block-subtext {
+  .sph-gif-container .block-subtext {
     font-size: 11px;
     margin-top: 1px;
     white-space: nowrap;
   }
 
-  .block-title {
+  .sph-gif-container .block-title {
     font-size: 10px;
     white-space: nowrap;
   }
 
-  .block-fluid {
+  .sph-gif-container .block-fluid {
     background: #e8f0fe;
     border: 1.5px solid #1a73e8;
     color: #1a73e8;
   }
 
-  .block-bound {
+  .sph-gif-container .block-bound {
     background: #fef7e0;
     border: 1.5px solid #e37400;
     color: #e37400;
@@ -155,31 +155,31 @@
   /* Initial Source Positions: Top = 60px (Fluid) and 124px (Bound) */
   /* Target Landed Position: Top = 308px */
 
-  .f0 {
+  .sph-gif-container .f0 {
     top: 60px;
     left: calc(28px + 0 * ((100% - 56px) / 8));
     animation-name: anim-f0;
   }
 
-  .f1 {
+  .sph-gif-container .f1 {
     top: 60px;
     left: calc(28px + 1 * ((100% - 56px) / 8));
     animation-name: anim-f1;
   }
 
-  .b0 {
+  .sph-gif-container .b0 {
     top: 124px;
     left: calc(28px + 0 * ((100% - 56px) / 8));
     animation-name: anim-b0;
   }
 
-  .b1 {
+  .sph-gif-container .b1 {
     top: 124px;
     left: calc(28px + 1 * ((100% - 56px) / 8));
     animation-name: anim-b1;
   }
 
-  .b2 {
+  .sph-gif-container .b2 {
     top: 124px;
     left: calc(28px + 2 * ((100% - 56px) / 8));
     animation-name: anim-b2;
@@ -345,6 +345,9 @@
       left: calc(28px + 2 * ((100% - 56px) / 8));
       transform: scale(1);
     }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sph-gif-container * { animation-delay: -4s !important; animation-play-state: paused !important; } /* frozen at mid-cycle: blocks in their final slots */
   }
 </style>
 

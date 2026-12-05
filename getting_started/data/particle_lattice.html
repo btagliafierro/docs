@@ -161,7 +161,7 @@
 
   <!-- Progress Bar & Pause/Play -->
   <div class="sph-control-bar">
-    <button class="sph-play-btn" onclick="togglePlay()" id="play-btn" title="Pause / Play">
+    <button class="sph-play-btn" id="play-btn" title="Pause / Play">
       <svg id="pause-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
       <svg id="play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M8 5v14l11-7z"/></svg>
     </button>
@@ -204,6 +204,8 @@
 </div>
 
 <script>
+(function () {
+  // Everything is kept inside this function, so that the panel cannot clash with other scripts on the page.
   const canvas = document.getElementById('genCanvas');
   const ctx = canvas.getContext('2d');
   const container = document.getElementById('canvas-container');
@@ -261,6 +263,7 @@
 
   function togglePlay() {
     isPlaying = !isPlaying;
+    lastTime = null;
     document.getElementById('pause-icon').style.display = isPlaying ? 'block' : 'none';
     document.getElementById('play-icon').style.display = isPlaying ? 'none' : 'block';
     if (isPlaying) requestAnimationFrame(loop);
@@ -426,9 +429,21 @@
     }
   }
 
+  document.getElementById('play-btn').addEventListener('click', togglePlay);
+
+  // Readers who prefer reduced motion get the last step, paused
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    isPlaying = false;
+    cycleProgress = 3.99;
+    document.getElementById('pause-icon').style.display = 'none';
+    document.getElementById('play-icon').style.display = 'block';
+  }
+
   // Initializing canvas sizing & loop
   setTimeout(() => {
     resizeCanvas();
     requestAnimationFrame(loop);
   }, 50);
+})();
 </script>

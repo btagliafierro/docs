@@ -8,9 +8,13 @@
       
       
       
-        <link rel="canonical" href="https://btagliafierro.github.io/docs/getting_started/examples_intro/">
+        <link rel="canonical" href="https://btagliafierro.github.io/docs/getting_started/build_your_own_case/">
       
       
+        <link rel="prev" href="../case_definition/">
+      
+      
+        <link rel="next" href="../designsphysics/">
       
       
         
@@ -21,7 +25,7 @@
     
     
       
-        <title>DualSPHysics Examples Gallery - DualSPHysics Documentation</title>
+        <title>Build your own case - DualSPHysics Documentation</title>
       
     
     
@@ -74,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#dualsphysics-examples-gallery" class="md-skip">
+        <a href="#build-your-own-case" class="md-skip">
           Skip to content
         </a>
       
@@ -87,7 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 03 December 2026, 14:59 UTC.
+  Last updated: 05 December 2026, 07:16 UTC.
 
           </div>
           
@@ -125,7 +129,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              DualSPHysics Examples Gallery
+              Build your own case
             
           </span>
         </div>
@@ -309,10 +313,12 @@
   
   
   
+    
+  
   
     
     
-      <li class="md-tabs__item">
+      <li class="md-tabs__item md-tabs__item--active">
         <a href="../getting_started/" class="md-tabs__link">
           
   
@@ -672,8 +678,10 @@
         
   
   
+    
   
   
+  
     
     
       
@@ -687,23 +695,30 @@
       
         
       
+        
+      
+        
+      
     
     
     
+      
+        
+        
       
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -721,7 +736,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
@@ -746,7 +761,7 @@
   <span class="md-ellipsis">
     
   
-    Run Your First Simulation
+    Getting started
   
 
     
@@ -774,7 +789,7 @@
   <span class="md-ellipsis">
     
   
-    The DualSPHysics Workflow
+    The DualSPHysics workflow
   
 
     
@@ -795,14 +810,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../cpu-gpu-multigpu/" class="md-nav__link">
+      <a href="../advanced/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    CPU, GPU and Multi-GPU Execution
+    Particles and spacing
   
 
     
@@ -830,7 +845,7 @@
   <span class="md-ellipsis">
     
   
-    Case Definition (XML)
+    Case definition
   
 
     
@@ -839,6 +854,175 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build your own case
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build your own case
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#copy-the-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Copy the case
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-a-coarser-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: a coarser resolution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-add-an-obstacle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: add an obstacle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 2: add an obstacle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#particles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Particles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wall-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wall surface
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-the-case-before-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the case before running
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -859,6 +1043,34 @@
     
   
     DesignSPHysics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cpu-gpu-multigpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code execution
   
 
     
@@ -3491,10 +3703,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-free-surface-hydrodynamics" class="md-nav__link">
+  <a href="#copy-the-case" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Free-Surface Hydrodynamics
+        Copy the case
       
     </span>
   </a>
@@ -3502,10 +3714,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#flexible-fsi" class="md-nav__link">
+  <a href="#step-1-a-coarser-resolution" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Flexible FSI
+        Step 1: a coarser resolution
       
     </span>
   </a>
@@ -3513,10 +3725,49 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-wsi" class="md-nav__link">
+  <a href="#step-2-add-an-obstacle" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. WSI
+        Step 2: add an obstacle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 2: add an obstacle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#particles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Particles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wall-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wall surface
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-the-case-before-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the case before running
       
     </span>
   </a>
@@ -3524,10 +3775,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-channel-flows" class="md-nav__link">
+  <a href="#run-it" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Channel Flows
+        Run it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
       
     </span>
   </a>
@@ -3560,176 +3822,126 @@
   
 
 
-<h1 id="dualsphysics-examples-gallery">DualSPHysics Examples Gallery<a class="headerlink" href="#dualsphysics-examples-gallery" title="Link to this heading">&para;</a></h1>
-<p>Explore validation cases and benchmark problems organized by physical phenomenon. Click any card to access setup guides, geometry files, XML configurations, and validation data.</p>
-<hr />
-<h2 id="1-free-surface-hydrodynamics">1. Free-Surface Hydrodynamics<a class="headerlink" href="#1-free-surface-hydrodynamics" title="Link to this heading">&para;</a></h2>
-<table border="0" width="100%" cellspacing="12" cellpadding="0">
-  <!-- First Row: 3 Framed Plots -->
-  <tr>
-    <td width="33%" valign="top" align="center">
-      <div style="border: 1px solid #e1e4e8; border-radius: 8px; padding: 12px; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-        <a href="../../benchmarks/dambreak_3d/">
-          <img src="../../assets/images/examples/dambreak_render.gif" width="100%" alt="3D dambreak simulation of a collapsing water column" style="border-radius: 4px; display: block;">
-        </a>
-        <div style="margin-top: 8px;">
-          <small><strong>3D Dam Break</strong><br>Collapse of a water column and structural impact.</small>
-        </div>
-      </div>
-    </td>
-    <td width="33%" valign="top" align="center">
-      <div style="border: 1px solid #e1e4e8; border-radius: 8px; padding: 12px; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-        <a href="../../benchmarks/sloshing/">
-          <img src="../../assets/images/examples/sloshing_render.gif" width="100%" alt="Liquid sloshing simulation inside a tank" style="border-radius: 4px; display: block;">
-        </a>
-        <div style="margin-top: 8px;">
-          <small><strong>Fluid Sloshing</strong><br>Dynamic liquid motion inside a moving container.</small>
-        </div>
-      </div>
-    </td>
-    <td width="33%" valign="top" align="center">
-      <div style="border: 1px solid #e1e4e8; border-radius: 8px; padding: 12px; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-        <a href="../../benchmarks/runup/">
-          <img src="../../assets/images/examples/runup_render.gif" width="100%" alt="Wave runup simulation on a sloping beach" style="border-radius: 4px; display: block;">
-        </a>
-        <div style="margin-top: 8px;">
-          <small><strong>Wave Runup</strong><br>Interaction of waves running up a sloped shore.</small>
-        </div>
-      </div>
-    </td>
-  </tr>
+<h1 id="build-your-own-case">Build your own case<a class="headerlink" href="#build-your-own-case" title="Link to this heading">&para;</a></h1>
+<p>The direct way to get started with a new case is to start from one of the examples provided in the package. This page uses the Dambreak 2D case, and breaks it down in small steps, running GenCase after each modification, starting from a coarser resolution, then including an obstacle at the bottom of the tank.</p>
+<div class="admonition abstract">
+<p class="admonition-title">What you will learn</p>
+<ul>
+<li>How to duplicate a case and adjust its launch script</li>
+<li>How to change the resolution</li>
+<li>Add a body</li>
+</ul>
+<p><strong>Time needed</strong>: about 30 minutes. <strong>Before this page</strong>: <a href="../case_definition/">Case definition</a>.</p>
+</div>
+<h2 id="copy-the-case">Copy the case<a class="headerlink" href="#copy-the-case" title="Link to this heading">&para;</a></h2>
+<ol>
+<li>Copy the folder <code>examples/benchmarks/00_GettingStarted/</code> to a new folder <strong>next to it</strong>, for example <code>examples/benchmarks/MyDambreak/</code>. Keeping it at the same depth implies that the relative path <code>../../../bin/</code> of the launch scripts still finds the programs.</li>
+<li>In the new folder, rename <code>Dambreak2D_Def.xml</code> to <code>MyDambreak_Def.xml</code>.</li>
+<li>
+<p>Open the launch script for your system (for example <code>wDambreak2D_win64_GPU.bat</code>) in a text editor, and change the case name:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">set</span> <span class="nv">name</span><span class="p">=</span>MyDambreak
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>MyDambreak
+</span></code></pre></div>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Delete the folder <code>Dambreak2D_out/</code>, if you copied it (best you do that before duplicating).</p>
+</li>
+</ol>
+<p>The results will now go to <code>MyDambreak_out/</code>.</p>
+<h2 id="step-1-a-coarser-resolution">Step 1: a coarser resolution<a class="headerlink" href="#step-1-a-coarser-resolution" title="Link to this heading">&para;</a></h2>
+<p>In <code>MyDambreak_Def.xml</code>, double the particle spacing:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">&lt;newvarcte</span><span class="w"> </span><span class="na">Dp=</span><span class="s">&quot;0.02&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span></code></pre></div>
+<p><strong>What changes</strong>: the number of fluid particles drops from about 20,000 to 5,000, and the run is several times faster, which is convenient while setting up a case. This would be much more critical in 3D. All the dimensions of the tank and of the water column are integer multiples of 0.02 m, so the geometry stays on the lattice (see <a href="../advanced/#aligning-geometry-with-the-particle-grid">Particles and spacing</a>).</p>
+<p><strong>Check it</strong>: run only GenCase, from the case folder, open the terminal and:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows</label><label for="__tabbed_2_2">Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>..\..\..\bin\windows\GenCase_win64.exe MyDambreak_Def MyDambreak_out/MyDambreak -save:all
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="si">${</span><span class="nv">LD_LIBRARY_PATH</span><span class="si">}</span>:../../../bin/linux
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>../../../bin/linux/GenCase_linux64<span class="w"> </span>MyDambreak_Def<span class="w"> </span>MyDambreak_out/MyDambreak<span class="w"> </span>-save:all
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Open <code>MyDambreak_out/MyDambreak.out</code>, and it should report about 5,000 fluid particles. Open <code>MyDambreak_Fluid.vtk</code> in ParaView to see the coarser water column.</p>
+<h2 id="step-2-add-an-obstacle">Step 2: add an obstacle<a class="headerlink" href="#step-2-add-an-obstacle" title="Link to this heading">&para;</a></h2>
+<p>The obstacle is a block 0.20 m wide and 0.30 m high, standing on the floor in the middle of the tank, at <span class="arithmatex">\(x\)</span> = 2.50 m (Figure 1). </p>
+<figure id="fig-tutorial" style="text-align: center;">
+  <a href="../../assets/images/getting_started/concepts/gs_tutorial_setup.svg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/images/getting_started/concepts/gs_tutorial_setup.svg" alt="Tank with the water column and the new obstacle." style="width: 100%; max-width: 900px; height: auto;">
+  </a>
+  <figcaption><strong>Figure 1:</strong> The Dambreak 2D case with the new obstacle. Dimensions in meters.</figcaption>
+</figure>
 
-  <!-- Second Row: 1 Framed Plot (Centered & Matching Width) -->
-  <tr>
-    <td colspan="3" align="center" valign="top">
-      <table border="0" width="33%" cellspacing="0" cellpadding="0">
-        <tr>
-          <td align="center">
-            <div style="border: 1px solid #e1e4e8; border-radius: 8px; padding: 12px; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-              <a href="../../benchmarks/wave_generation/">
-                <img src="../../assets/images/examples/waveReg_render.gif" width="100%" alt="Regular wave generation simulation" style="border-radius: 4px; display: block;">
-              </a>
-              <div style="margin-top: 8px;">
-                <small><strong>Wave Generation</strong><br>Numerical wave tank producing regular waves.</small>
-              </div>
-            </div>
-          </td>
-        </tr>
-      </table>
-    </td>
-  </tr>
-</table>
+<h3 id="particles">Particles<a class="headerlink" href="#particles" title="Link to this heading">&para;</a></h3>
+<p>In <code>&lt;mainlist&gt;</code>, after the tank, add:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="cm">&lt;!-- Obstacle mk=1 --&gt;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nt">&lt;setmkbound</span><span class="w"> </span><span class="na">mk=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nt">&lt;drawbox&gt;</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">&lt;boxfill&gt;</span>solid<span class="nt">&lt;/boxfill&gt;</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nt">&lt;point</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;2.5&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;#Dp&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="nt">&lt;size</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0.2&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;#0.3-Dp&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nt">&lt;/drawbox&gt;</span>
+</span></code></pre></div>
+<p><strong>Marker</strong>: <code>setmkbound mk="1"</code> gives the obstacle its own label, which can be useful, for example, to compute the water force on it.</p>
+<p><strong>Position</strong>: <code>boxfill solid</code> fills the whole block with boundary particles, on the lattice nodes from <span class="arithmatex">\(x\)</span> = 2.50 to 2.70 m. The block starts at <span class="arithmatex">\(z\)</span> = <code>Dp</code>, one row above the floor particles, as to not overal with the tank.</p>
+<h3 id="wall-surface">Wall surface<a class="headerlink" href="#wall-surface" title="Link to this heading">&para;</a></h3>
+<p>In the list <code>GeometryForNormals</code>, before <code>&lt;shapeout file="hdp" /&gt;</code>, add:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="cm">&lt;!-- Obstacle mk=1 --&gt;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">&lt;setmkbound</span><span class="w"> </span><span class="na">mk=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nt">&lt;drawbox&gt;</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="nt">&lt;boxfill&gt;</span>left<span class="w"> </span>|<span class="w"> </span>right<span class="w"> </span>|<span class="w"> </span>top<span class="nt">&lt;/boxfill&gt;</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="nt">&lt;point</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;2.5&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;#Dp&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="nt">&lt;size</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0.2&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;#0.3-Dp&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="nt">&lt;layers</span><span class="w"> </span><span class="na">vdp=</span><span class="s">&quot;0.5&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="nt">&lt;/drawbox&gt;</span>
+</span></code></pre></div>
+<p><strong>Same box</strong>: we can reuse here the box geometry we used for particles, and with <code>layers vdp="0.5"</code>, moves each face half a spacing outwards towards the wet part of the tank. This way, the wall surfaces lie halfway between the obstacle particles and the empty node of the lattice, as for the tank, where <code>layers vdp="-0.5"</code> moves the faces inwards. The bottom of the box moves down to the floor surface.</p>
+<p><strong>Faces</strong>: the filter <code>left | right | top</code> leaves out the bottom face.</p>
+<figure id="fig-obstacle" style="text-align: center;">
+  <a href="../../assets/images/getting_started/concepts/gs_obstacle_corner.svg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/images/getting_started/concepts/gs_obstacle_corner.svg" alt="Toe of the obstacle." style="width: 100%; max-width: 950px; height: auto;">
+  </a>
+  <figcaption><strong>Figure 2:</strong> The toe of the obstacle.</figcaption>
+</figure>
 
-<hr />
-<h2 id="flexible-fsi">Flexible FSI<a class="headerlink" href="#flexible-fsi" title="Link to this heading">&para;</a></h2>
-<table border="0" width="100%" cellspacing="12" cellpadding="0">
-  <!-- First Row: 2 Framed Plots -->
-  <tr>
-    <td width="80%" valign="top" align="center">
-      <div style="border: 1px solid #e1e4e8; border-radius: 8px; padding: 12px; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-          <img src="../../assets/images/examples/turek_render_hq.gif" width="100%" alt="Turek benchmark simulation" style="border-radius: 4px; display: block;">
-        <div style="margin-top: 8px;">
-          <small><strong>Turek Benchmark</strong><br>Fluid-structure interaction benchmark around an elastic flag.</small>
-        </div>
-      </div>
-    </td>
-    <td width="20%" valign="top" align="center">
-      <div style="border: 1px solid #e1e4e8; border-radius: 8px; padding: 12px; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-        <img src="../../assets/images/examples/floatingbeam_render.gif" width="100%" alt="Floating beam simulation" style="border-radius: 4px; display: block;">
-        <div style="margin-top: 8px;">
-          <small><strong>Floating Elastic Beam</strong><br>Dynamic response and deformation of a flexible floating beam.</small>
-        </div>
-      </div>
-    </td>
-  </tr>
-
-  <!-- Second Row: 2 Framed Plots -->
-  <tr>
-    <td width="50%" valign="top" align="center">
-      <div style="border: 1px solid #e1e4e8; border-radius: 8px; padding: 12px; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-          <img src="../../assets/images/examples/flexgate_render_hq.gif" width="100%" alt="Sluice gate simulation" style="border-radius: 4px; display: block;">
-        <div style="margin-top: 8px;">
-          <small><strong>Flexible Sluice Gate</strong><br>Fluid flow inducing deformation on an elastic gate structure.</small>
-        </div>
-      </div>
-    </td>
-    <td width="50%" valign="top" align="center">
-      <div style="border: 1px solid #e1e4e8; border-radius: 8px; padding: 12px; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-        <img src="../../assets/images/examples/CaseDambreak3D_FSI.gif" width="100%" alt="3D dam break with flexible plate simulation" style="border-radius: 4px; display: block;">
-        <div style="margin-top: 8px;">
-          <small><strong>3D Dam Break with Flexible Plate</strong><br>Hydrodynamic impact on an elastic obstacle in 3D.</small>
-        </div>
-      </div>
-    </td>
-  </tr>
-</table>
-
-<h2 id="3-wsi">3. WSI<a class="headerlink" href="#3-wsi" title="Link to this heading">&para;</a></h2>
-<table border="0" width="100%" cellspacing="12" cellpadding="0">
-  <!-- First Row: 3 Framed Plots -->
-  <tr>
-    <td width="40%" valign="top" align="center">
-      <div style="border: 1px solid #e1e4e8; border-radius: 8px; padding: 12px; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-        <img src="../../assets/images/examples/floating_render_hq.gif" width="100%" alt="Floating box in waves simulation" style="border-radius: 4px; display: block;">
-        <div style="margin-top: 8px;">
-          <small><strong>Floating Box</strong><br>Interaction of a floating structure with incoming waves.</small>
-        </div>
-      </div>
-    </td>
-    <td width="33%" valign="top" align="center">
-      <div style="border: 1px solid #e1e4e8; border-radius: 8px; padding: 12px; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-        <img src="../../assets/images/examples/mooredbuoy_render.gif" width="100%" alt="Moored buoy simulation" style="border-radius: 4px; display: block;">
-        <div style="margin-top: 8px;">
-          <small><strong>Moored Buoy</strong><br>Dynamic response and tether dynamics of a moored buoy.</small>
-        </div>
-      </div>
-    </td>
-    <td width="33%" valign="top" align="center">
-      <div style="border: 1px solid #e1e4e8; border-radius: 8px; padding: 12px; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-        <img src="../../assets/images/examples/multibody_render.gif" width="100%" alt="Multiple floating bodies in 3D simulation" style="border-radius: 4px; display: block;">
-        <div style="margin-top: 8px;">
-          <small><strong>Multi-Body 3D</strong><br>Hydrodynamic interaction between multiple floating bodies.</small>
-        </div>
-      </div>
-    </td>
-  </tr>
-
-  <!-- Second Row: 1 Framed Plot (Vessel, Centered) -->
-  <tr>
-    <td colspan="3" align="center" valign="top">
-      <table border="0" width="33%" cellspacing="0" cellpadding="0">
-        <tr>
-          <td align="center">
-            <div style="border: 1px solid #e1e4e8; border-radius: 8px; padding: 12px; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-              <img src="../../assets/images/examples/vessel_render.gif" width="100%" alt="Vessel response in head seas simulation" style="border-radius: 4px; display: block;">
-              <div style="margin-top: 8px;">
-                <small><strong>Vessel in Head Seas</strong><br>Ship motion response subject to head-sea wave action.</small>
-              </div>
-            </div>
-          </td>
-        </tr>
-      </table>
-    </td>
-  </tr>
-</table>
-
-<h2 id="4-channel-flows">4. Channel Flows<a class="headerlink" href="#4-channel-flows" title="Link to this heading">&para;</a></h2>
-<table border="0" width="100%">
-<tr>
-<td width="25%" valign="top" align="center">
-<img src="../../assets/images/examples/cylinder_render.gif" width="100%" alt="Flow past a cylinder simulation" style="border-radius: 6px;">
-</td>
-<td width="25%" valign="top" align="center">
-<img src="../../assets/images/examples/tandemcylinders_render.gif" width="100%" alt="Tandem cylinders simulation" style="border-radius: 6px;">
-</td>
-<td width="25%" valign="top" align="center">
-<img src="../../assets/images/examples/case_4inlet_render_hq.gif" width="100%" alt="Open-channel flow simulation" style="border-radius: 6px;">
-</td>
-<td width="25%" valign="top" align="center">
-<img src="../../assets/images/examples/impingingjet_render.gif" width="100%" alt="Impinging jet simulation" style="border-radius: 6px;">
-</td>
-</tr>
-</table>
+<div class="admonition tip">
+<p class="admonition-title">Where the obstacle really is</p>
+<p>With mDBC, the water sees the wall surfaces, which is theoretically placed at half a spacing from the particles. Water, indeed, feels that the obstacle is 0.20 m + Dp wide, and 0.30 m high above the floor surface. In the same way, the tank is one Dp narrower than its drawn box (see <a href="../../benchmarks/dambreak_2d/#the-wall-surface-for-mdbc-hdp">The wall surface for mDBC</a>).</p>
+</div>
+<h2 id="check-the-case-before-running">Check the case before running<a class="headerlink" href="#check-the-case-before-running" title="Link to this heading">&para;</a></h2>
+<p>Run GenCase again, and check:</p>
+<ul>
+<li><strong>The log</strong>, <code>MyDambreak_out/MyDambreak.out</code>: the number of fluid and boundary particles, and the final <code>mk</code> of the obstacle. With <code>fluidcount=9</code>, <code>mkbound=1</code> becomes <code>mk=11</code> (see <a href="../workflow/#particle-types-and-the-mk-number">Particle types and the mk number</a>).</li>
+<li><strong>The particles</strong>, <code>MyDambreak_Bound.vtk</code> and <code>MyDambreak_Fluid.vtk</code>: the obstacle stands on the floor at <span class="arithmatex">\(x\)</span> = 2.50 m, and the water column is where you expect it.</li>
+<li><strong>The wall surfaces</strong>, <code>MyDambreak_hdp_Actual.vtk</code>: shown together with the particles, each surface lies halfway between the boundary particles and the water side.</li>
+<li><strong>The normals</strong>, <code>CfgInit_Normals.vtk</code> (written when the solver starts): make sure all of them point towards the wetted portion of the domain. See <a href="../../faq/howto/visualise_mdbc_normals/">Visualise mDBC normals</a>.</li>
+</ul>
+<p><a href="troubleshooting.md">Troubleshooting</a> lists the most common ones.</p>
+<h2 id="run-it">Run it<a class="headerlink" href="#run-it" title="Link to this heading">&para;</a></h2>
+<p>Run the launch script as in <a href="../getting_started/#4-running-simulations">Getting started</a>, and open <code>MyDambreak_out/particles/</code> in ParaView: the water front now hits the obstacle, and runs up its face.</p>
+<p><strong>Next changes to try</strong>:</p>
+<ul>
+<li><strong>Duration</strong>: change <code>TimeMax</code> in <code>&lt;parameters&gt;</code>, for example to 2.50 s, to see the water reflect from the end wall.</li>
+<li><strong>Water column</strong>: change <code>FluidLength</code>; the height follows, as <code>FluidHeight="2*FluidLength"</code>.</li>
+<li><strong>Force on the obstacle</strong>: see <a href="../../faq/howto/measure_force/">Measure a force</a>, with <code>mk=11</code>.</li>
+<li><strong>Resolution</strong>: go back to <code>Dp="0.01"</code> for the final run.</li>
+</ul>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Link to this heading">&para;</a></h2>
+<p><a href="../cpu-gpu-multigpu/">CPU, GPU and Multi-GPU execution</a> explains how to choose where the simulation runs, and <a href="troubleshooting.md">Troubleshooting</a> holds general information of potential known issues. To go further, the <a href="../../benchmarks/">benchmarks</a> explain complete cases line by line, and the <a href="../../xml_guides/introduction/">XML guides</a> describe every feature you can add.</p>
 
 
 
@@ -3750,7 +3962,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 21, 2026 13:33:35 UTC">November 21, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 00:25:03 UTC">December 5, 2026</span>
   </span>
 
     
@@ -3781,6 +3993,44 @@
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../case_definition/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Case definition">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Case definition
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../designsphysics/" class="md-footer__link md-footer__link--next" aria-label="Next: DesignSPHysics">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                DesignSPHysics
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
     
   
   <div class="md-footer-meta md-typeset">

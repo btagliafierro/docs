@@ -91,7 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 03 December 2026, 14:59 UTC.
+  Last updated: 05 December 2026, 07:16 UTC.
 
           </div>
           
@@ -693,6 +693,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -752,7 +756,7 @@
   <span class="md-ellipsis">
     
   
-    Run Your First Simulation
+    Getting started
   
 
     
@@ -780,7 +784,7 @@
   <span class="md-ellipsis">
     
   
-    The DualSPHysics Workflow
+    The DualSPHysics workflow
   
 
     
@@ -801,14 +805,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../getting_started/cpu-gpu-multigpu/" class="md-nav__link">
+      <a href="../../getting_started/advanced/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    CPU, GPU and Multi-GPU Execution
+    Particles and spacing
   
 
     
@@ -836,7 +840,35 @@
   <span class="md-ellipsis">
     
   
-    Case Definition (XML)
+    Case definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/build_your_own_case/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build your own case
   
 
     
@@ -865,6 +897,34 @@
     
   
     DesignSPHysics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/cpu-gpu-multigpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code execution
   
 
     
@@ -4800,12 +4860,12 @@ k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
 </table>
 <p>These paths identify complete source configurations. The excerpts explain their syntax and numerical choices; they do not establish physical validation, convergence or equivalence between DBC/mDBC, constitutive models or stabilisation settings. Assess particle motion, clamp attachment, deformation and boundary interaction using the complete selected case and its available output tools. This guide does not define a new structural-output XML API or imply that every internal stress measure is automatically exported.</p>
 <h2 id="full-flexible-structures-xml-format-reference">Full Flexible Structures XML format reference<a class="headerlink" href="#full-flexible-structures-xml-format-reference" title="Link to this heading">&para;</a></h2>
-<p>Source: <code>doc/xml_format/_FmtXML__FlexibleStructure.xml</code>. The complete supplied format below retains its original 12 March 2024 header, comments, values, order and indentation. It illustrates the structural body declaration; it is not a complete executable simulation. Its <code>...</code> denotes additional definitions, while the decorative separators are part of the original reference collection.</p>
-<p>The example modulus and constitutive model are reference values, not defaults for every material. The current-reader additions <code>dtstaggered</code> and <code>rsterm</code> described above are absent from this older file; the verbatim reference is not rewritten to insert them.</p>
+<p>Source: <code>doc/xml_format/_FmtXML__FlexibleStructure.xml</code>. The complete format below follows the corrected v6.0 reference dated 4 December 2026, including the current class identifiers and original decorative separators. It illustrates the structural body declaration; it is not a complete executable simulation. Its <code>...</code> denotes additional definitions.</p>
+<p>The example modulus and constitutive model are reference values, not defaults for every material. The reference explicitly sets <code>dtstaggered=0</code> and <code>rsterm=0</code>, with the parameter comments shown below. These illustrative settings do not establish the final settings for the ten distributed Flexible Structures examples; their numerical validation and outstanding implementation questions remain separate tasks.</p>
 <p><strong>XML excerpt 17 — full-format-reference.</strong> Source: <code>doc/xml_format/_FmtXML__FlexibleStructure.xml</code>. This is the supplied illustrative format, not a complete executable case.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="cm">&lt;!-- *** DualSPHysics (12-03-2024) *** --&gt;</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="cm">&lt;!-- *** class: JSphFlexibleStructure (JSphFlexibleStructure)  *** --&gt;</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="cm">&lt;!-- *** DualSPHysics (04-12-2026) *** --&gt;</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="cm">&lt;!-- *** class: JSphFlexStruc (JSphFlexStrucBody)  *** --&gt;</span>
 </span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="cm">&lt;!-------------------------------------------------------------------------------&gt;</span>
 </span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="cm">&lt;!-------------------------------------------------------------------------------&gt;</span>
 </span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="cm">&lt;!-- *** Example of available execution parameters. *** --&gt;</span>
@@ -4820,11 +4880,13 @@ k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
 </span><span id="__span-16-15"><a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a><span class="w">                </span><span class="nt">&lt;poissratio</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.49&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Poisson ratio&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-16-16"><a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="w">                </span><span class="nt">&lt;constitmodel</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;3&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Constitutive model 1:Plane Strain (2D), 2:Plane Stress (2D), 3:St. Venant Kirchhoff (3D)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-16-17"><a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a><span class="w">                </span><span class="nt">&lt;hgfactor</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0.1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Hourglass correction factor: keep as low as possible (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-16-18"><a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a><span class="w">            </span><span class="nt">&lt;/flexstrucbody&gt;</span>
-</span><span id="__span-16-19"><a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a><span class="w">            </span>...
-</span><span id="__span-16-20"><a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a><span class="w">        </span><span class="nt">&lt;/flexstrucs&gt;</span>
-</span><span id="__span-16-21"><a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a><span class="w">    </span><span class="nt">&lt;/special&gt;</span>
-</span><span id="__span-16-22"><a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a><span class="nt">&lt;/execution&gt;</span>
+</span><span id="__span-16-18"><a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a><span class="w">                </span><span class="nt">&lt;dtstaggered</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Enable staggered fluid-structure time stepping: 0=No, 1=Yes (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-16-19"><a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a><span class="w">                </span><span class="nt">&lt;rsterm</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Enable Riemann stabilisation to reduce stress noise: 0=No, 1=Yes (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-16-20"><a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a><span class="w">            </span><span class="nt">&lt;/flexstrucbody&gt;</span>
+</span><span id="__span-16-21"><a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a><span class="w">            </span>...
+</span><span id="__span-16-22"><a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a><span class="w">        </span><span class="nt">&lt;/flexstrucs&gt;</span>
+</span><span id="__span-16-23"><a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a><span class="w">    </span><span class="nt">&lt;/special&gt;</span>
+</span><span id="__span-16-24"><a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a><span class="nt">&lt;/execution&gt;</span>
 </span></code></pre></div>
 <h2 id="references">References<a class="headerlink" href="#references" title="Link to this heading">&para;</a></h2>
 <p>O’Connor, J. and Rogers, B. D. (2021). <em>A fluid–structure interaction model for free-surface flows and flexible structures using smoothed particle hydrodynamics on a GPU</em>. Journal of Fluids and Structures, 104, 103312. DOI: <a href="https://doi.org/10.1016/j.jfluidstructs.2021.103312">10.1016/j.jfluidstructs.2021.103312</a>.</p>
@@ -4849,7 +4911,7 @@ k=\left\lfloor\frac{\Delta t_f}{\Delta t_s}\right\rfloor,
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 22:07:59 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 22:15:23 UTC">December 4, 2026</span>
   </span>
 
     

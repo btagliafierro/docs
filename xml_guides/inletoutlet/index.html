@@ -91,7 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 03 December 2026, 14:59 UTC.
+  Last updated: 05 December 2026, 07:16 UTC.
 
           </div>
           
@@ -693,6 +693,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -752,7 +756,7 @@
   <span class="md-ellipsis">
     
   
-    Run Your First Simulation
+    Getting started
   
 
     
@@ -780,7 +784,7 @@
   <span class="md-ellipsis">
     
   
-    The DualSPHysics Workflow
+    The DualSPHysics workflow
   
 
     
@@ -801,14 +805,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../getting_started/cpu-gpu-multigpu/" class="md-nav__link">
+      <a href="../../getting_started/advanced/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    CPU, GPU and Multi-GPU Execution
+    Particles and spacing
   
 
     
@@ -836,7 +840,35 @@
   <span class="md-ellipsis">
     
   
-    Case Definition (XML)
+    Case definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/build_your_own_case/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build your own case
   
 
     
@@ -865,6 +897,34 @@
     
   
     DesignSPHysics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/cpu-gpu-multigpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code execution
   
 
     
@@ -5130,7 +5190,10 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 <p>The input dataset should cover the entire spatial extent of the inlet/outlet buffer. The two interpolation methods may behave differently outside the supplied data range and should not be assumed to provide equivalent results.</p>
 <p>The <code>gridveldata</code> approach supports active wave absorption (AWAS) for inlet/outlet zones aligned with the X-axis. This functionality is particularly relevant for one-way coupling with external wave models. The current <code>meshdata</code> implementation does not support this inlet/outlet AWAS configuration.</p>
 <p>The example <code>examples/wavecoupling/07_Inlet_AWAS_Coupling</code> illustrates one-way coupling between SWASH and DualSPHysics using <code>gridveldata</code>. Velocity profiles obtained from SWASH are interpolated onto fixed vertical positions and supplied to the inlet buffer. Free-surface elevation is prescribed separately, while AWAS uses local water-level measurements to correct the imposed velocity and reduce wave reflections.</p>
-<p>The input CSV files are generated from SWASH results using the supplied preprocessing workflow before the receiving DualSPHysics calculation. The AWAS correction is local feedback within DualSPHysics; it does not send information back to SWASH and does not make the transfer between the two numerical models a two-way coupling.</p>
+<p>The input CSV files are generated from SWASH results using the supplied preprocessing workflow before the receiving DualSPHysics calculation. MATLAB defines the reference layer-to-fixed-level conversion procedure. The corrected Python converter follows the same linear interpolation and extrapolation procedure, preserving the original bottom and uppermost layer assignments.</p>
+<p>Using the original Buckley reference dataset, generated with SWASH 5.01, the corrected Python converter reproduced the MATLAB velocity CSV byte for byte. The surface elevation and AWAS target files retain different export precision in MATLAB and Python.</p>
+<p>The Buckley coupled case has also been successfully tested using SWASH 10.05A on Windows with GPU acceleration. Further experimental comparison and Linux validation are required before changing the reference SWASH version.</p>
+<p>The AWAS correction is local feedback within DualSPHysics; it does not send information back to SWASH and does not make the transfer between the two numerical models a two-way coupling.</p>
 <p><strong>XML excerpt 23 — swash-grid-velocity-awas.</strong> XML location: <code>case/execution/special/inout/inoutzone</code>. Source: <code>examples/wavecoupling/07_Inlet_AWAS_Coupling/CaseInlet_AWAS_Coupling_Def.xml</code>. This selection preserves the active configuration and omits inactive gauge-position alternatives; it requires the surrounding case and generated input files.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nt">&lt;imposevelocity</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;3&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Imposed velocity 0:fixed value, 1:variable value, 2:Extrapolated velocity, 3:Interpolated velocity (default=0)&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="nt">&lt;gridveldata</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;CaseBuckley_inlet.csv&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;CSV file with velocity data in different times and positions&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -5188,7 +5251,7 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 <p><code>flowvelocity</code> interprets the scalar velocity data as a volumetric flow rate. It is supported with uniform fixed or time-dependent input when surface elevation is fixed or undefined. It is not a substitute for arbitrary spatial profiles or a variable free-surface definition. The conversion uses the active interface points and the configured particle-volume ratio; the <code>ratio</code> is not another flow-rate value.</p>
 <p><strong>XML excerpt 26 — volumetric-flow-input.</strong> XML location: <code>case/execution/special/inout/inoutzone</code>. Source: <code>doc/xml_format/_FmtXML_InOut.xml</code>. This selection requires its surrounding case or zone; it is not a complete simulation.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nt">&lt;imposevelocity</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Imposed velocity 0:fixed value, 1:variable value, 2:Extrapolated velocity, 3:Interpolated velocity (default=0)&quot;</span><span class="nt">&gt;</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="nt">&lt;flowvelocity</span><span class="w"> </span><span class="na">active=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">units=</span><span class="s">&quot;l/s&quot;</span><span class="w"> </span><span class="na">ratio=</span><span class="s">&quot;1.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Velocity values are read as flow (units=l/s, gal/s or gal/min) and ratio is used to compute particle volume (ratio*dp^3).&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="nt">&lt;flowvelocity</span><span class="w"> </span><span class="na">active=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">units=</span><span class="s">&quot;l/s&quot;</span><span class="w"> </span><span class="na">ratio=</span><span class="s">&quot;1.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Velocity values are read as flow (units=l/s, gal/s or gal/min) and ratio scales the particle measure: ratio*dp^2 in 2-D and ratio*dp^3 in 3-D.&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">    </span><span class="nt">&lt;velocity</span><span class="w"> </span><span class="na">v=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Uniform velocity&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;l/s&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="nt">&lt;/imposevelocity&gt;</span>
 </span></code></pre></div>
@@ -5450,7 +5513,7 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 <p>Inspect the initial geometry and direction before interpreting a flow result. An XML parse does not establish correct physical behaviour, and a supplied data filename does not establish that the dataset covers the requested region or duration.</p>
 <p>For available configurations and variants, see the <a href="../../examples_catalogue/catalogue/inletoutlet/">Inlet/Outlet Examples Catalogue</a> and the <a href="../../examples_catalogue/catalogue/inletmesh/">InletMesh catalogue</a>.</p>
 <h2 id="extended-inletoutlet-xml-reference-examples">Extended Inlet/Outlet XML reference examples<a class="headerlink" href="#extended-inletoutlet-xml-reference-examples" title="Link to this heading">&para;</a></h2>
-<p>These examples are adapted from the supplied format references for DualSPHysics v6.0. They are illustrative templates at the stated XML locations, not complete executable simulation cases. Alternative geometries, physical-variable treatments and datasets are shown separately; select one compatible configuration rather than concatenating all the blocks. Omitted case context must be supplied by the user. Package reference files are unchanged.</p>
+<p>These examples are adapted from the supplied format references for DualSPHysics v6.0. They are illustrative templates at the stated XML locations, not complete executable simulation cases. Alternative geometries, physical-variable treatments and datasets are shown separately; select one compatible configuration rather than concatenating all the blocks. Omitted case context must be supplied by the user. The adapted excerpts reflect the corrected v6.0 package references.</p>
 <p>Its old <code>gridresetvelz</code> alternative is also outside the current legacy-grid reader's accepted list.</p>
 <h3 id="main-inletoutlet-structure">Main Inlet/Outlet structure<a class="headerlink" href="#main-inletoutlet-structure" title="Link to this heading">&para;</a></h3>
 <p><strong>XML excerpt 34 — reference-shared-controls-and-zones.</strong> XML location: <code>case/execution</code>. Adapted from: <code>doc/xml_format/_FmtXML_InOut.xml</code>. Two zones with their original controls; surrounding geometry and case parameters are required.</p>
@@ -5464,7 +5527,7 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 </span><span id="__span-33-8"><a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a><span class="w">        </span><span class="nt">&lt;/useboxlimit&gt;</span>
 </span><span id="__span-33-9"><a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a><span class="w">        </span><span class="nt">&lt;determlimit</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1e+3&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Use 1e-3 for first_order or 1e+3 for zeroth_order (default=1e+3)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-33-10"><a id="__codelineno-33-10" name="__codelineno-33-10" href="#__codelineno-33-10"></a><span class="w">        </span><span class="nt">&lt;extrapolatemode</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Calculation mode for rhop and velocity extrapolation from ghost nodes 1:fast-single, 2:single, 3:double (default=1)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-33-11"><a id="__codelineno-33-11" name="__codelineno-33-11" href="#__codelineno-33-11"></a><span class="w">        </span><span class="nt">&lt;refillingrate</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;10&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Advanced refilling rate to increase performance (default=10)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-33-11"><a id="__codelineno-33-11" name="__codelineno-33-11" href="#__codelineno-33-11"></a><span class="w">        </span><span class="nt">&lt;refillingrate</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;10&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Advanced refilling interval in solver steps; 0 or 1: every step (default=10)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-33-12"><a id="__codelineno-33-12" name="__codelineno-33-12" href="#__codelineno-33-12"></a><span class="w">        </span><span class="nt">&lt;inoutzone&gt;</span>
 </span><span id="__span-33-13"><a id="__codelineno-33-13" name="__codelineno-33-13" href="#__codelineno-33-13"></a><span class="w">            </span><span class="nt">&lt;refilling</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Refilling mode. 0:Simple full, 1:Simple below zsurf, 2:Advanced for reverse flows (very slow) (default=1)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-33-14"><a id="__codelineno-33-14" name="__codelineno-33-14" href="#__codelineno-33-14"></a><span class="w">            </span><span class="nt">&lt;inputtreatment</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Treatment of fluid entering the zone. 0:No changes, 1:Convert fluid (necessary for outlet), 2:Remove fluid (recommended for inlet)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -5476,7 +5539,7 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 </span><span id="__span-33-20"><a id="__codelineno-33-20" name="__codelineno-33-20" href="#__codelineno-33-20"></a><span class="w">                    </span><span class="nt">&lt;direction</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Direction to input fluid (optional with 2-D line definition)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-33-21"><a id="__codelineno-33-21" name="__codelineno-33-21" href="#__codelineno-33-21"></a><span class="w">                </span><span class="nt">&lt;/line&gt;</span>
 </span><span id="__span-33-22"><a id="__codelineno-33-22" name="__codelineno-33-22" href="#__codelineno-33-22"></a><span class="w">            </span><span class="nt">&lt;/zone2d&gt;</span>
-</span><span id="__span-33-23"><a id="__codelineno-33-23" name="__codelineno-33-23" href="#__codelineno-33-23"></a><span class="w">            </span><span class="nt">&lt;imposevelocity</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Imposed velocity 0:fixed value, 1:variable value, 2:Extrapolated value (default=0)&quot;</span><span class="nt">&gt;</span>
+</span><span id="__span-33-23"><a id="__codelineno-33-23" name="__codelineno-33-23" href="#__codelineno-33-23"></a><span class="w">            </span><span class="nt">&lt;imposevelocity</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Imposed velocity 0:fixed value, 1:variable value, 2:Extrapolated velocity, 3:Interpolated velocity (default=0)&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-33-24"><a id="__codelineno-33-24" name="__codelineno-33-24" href="#__codelineno-33-24"></a><span class="w">                </span><span class="nt">&lt;velocity</span><span class="w"> </span><span class="na">v=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Uniform velocity&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;m/s&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-33-25"><a id="__codelineno-33-25" name="__codelineno-33-25" href="#__codelineno-33-25"></a><span class="w">            </span><span class="nt">&lt;/imposevelocity&gt;</span>
 </span><span id="__span-33-26"><a id="__codelineno-33-26" name="__codelineno-33-26" href="#__codelineno-33-26"></a><span class="w">            </span><span class="nt">&lt;imposerhop</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Buffer density 0:Reference density, 1:Hydrostatic, 2:Extrapolated from ghost nodes (default=0)&quot;</span><span class="nt">/&gt;</span>
@@ -5492,7 +5555,7 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 </span><span id="__span-33-36"><a id="__codelineno-33-36" name="__codelineno-33-36" href="#__codelineno-33-36"></a><span class="w">                    </span><span class="nt">&lt;direction</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Direction to input fluid (optional with 2-D line definition)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-33-37"><a id="__codelineno-33-37" name="__codelineno-33-37" href="#__codelineno-33-37"></a><span class="w">                </span><span class="nt">&lt;/line&gt;</span>
 </span><span id="__span-33-38"><a id="__codelineno-33-38" name="__codelineno-33-38" href="#__codelineno-33-38"></a><span class="w">            </span><span class="nt">&lt;/zone2d&gt;</span>
-</span><span id="__span-33-39"><a id="__codelineno-33-39" name="__codelineno-33-39" href="#__codelineno-33-39"></a><span class="w">            </span><span class="nt">&lt;imposevelocity</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Imposed velocity 0:fixed value, 1:variable value, 2:Extrapolated value (default=0)&quot;</span><span class="nt">&gt;</span>
+</span><span id="__span-33-39"><a id="__codelineno-33-39" name="__codelineno-33-39" href="#__codelineno-33-39"></a><span class="w">            </span><span class="nt">&lt;imposevelocity</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Imposed velocity 0:fixed value, 1:variable value, 2:Extrapolated velocity, 3:Interpolated velocity (default=0)&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-33-40"><a id="__codelineno-33-40" name="__codelineno-33-40" href="#__codelineno-33-40"></a><span class="w">                </span><span class="nt">&lt;velocity</span><span class="w"> </span><span class="na">v=</span><span class="s">&quot;-2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Uniform velocity&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;m/s&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-33-41"><a id="__codelineno-33-41" name="__codelineno-33-41" href="#__codelineno-33-41"></a><span class="w">            </span><span class="nt">&lt;/imposevelocity&gt;</span>
 </span><span id="__span-33-42"><a id="__codelineno-33-42" name="__codelineno-33-42" href="#__codelineno-33-42"></a><span class="w">            </span><span class="nt">&lt;imposerhop</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Buffer density 0:Reference density, 1:Hydrostatic, 2:Extrapolated from ghost nodes (default=0)&quot;</span><span class="nt">/&gt;</span>
@@ -5524,20 +5587,21 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 </span><span id="__span-34-20"><a id="__codelineno-34-20" name="__codelineno-34-20" href="#__codelineno-34-20"></a><span class="w">                </span><span class="nt">&lt;point</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-34-21"><a id="__codelineno-34-21" name="__codelineno-34-21" href="#__codelineno-34-21"></a><span class="w">                </span><span class="nt">&lt;size</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;4&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-34-22"><a id="__codelineno-34-22" name="__codelineno-34-22" href="#__codelineno-34-22"></a><span class="w">            </span><span class="nt">&lt;/drawbox&gt;</span>
-</span><span id="__span-34-23"><a id="__codelineno-34-23" name="__codelineno-34-23" href="#__codelineno-34-23"></a><span class="w">            </span><span class="nt">&lt;setmkfluid</span><span class="w"> </span><span class="na">mk=</span><span class="s">&quot;3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-34-24"><a id="__codelineno-34-24" name="__codelineno-34-24" href="#__codelineno-34-24"></a><span class="w">            </span><span class="nt">&lt;drawbox&gt;</span>
-</span><span id="__span-34-25"><a id="__codelineno-34-25" name="__codelineno-34-25" href="#__codelineno-34-25"></a><span class="w">                </span><span class="nt">&lt;boxfill&gt;</span>right<span class="nt">&lt;/boxfill&gt;</span>
-</span><span id="__span-34-26"><a id="__codelineno-34-26" name="__codelineno-34-26" href="#__codelineno-34-26"></a><span class="w">                </span><span class="nt">&lt;point</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-34-27"><a id="__codelineno-34-27" name="__codelineno-34-27" href="#__codelineno-34-27"></a><span class="w">                </span><span class="nt">&lt;size</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;4&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-34-28"><a id="__codelineno-34-28" name="__codelineno-34-28" href="#__codelineno-34-28"></a><span class="w">            </span><span class="nt">&lt;/drawbox&gt;</span>
-</span><span id="__span-34-29"><a id="__codelineno-34-29" name="__codelineno-34-29" href="#__codelineno-34-29"></a><span class="w">            </span><span class="nt">&lt;setmkbound</span><span class="w"> </span><span class="na">mk=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-34-30"><a id="__codelineno-34-30" name="__codelineno-34-30" href="#__codelineno-34-30"></a><span class="w">            </span><span class="nt">&lt;drawline&gt;</span>
-</span><span id="__span-34-31"><a id="__codelineno-34-31" name="__codelineno-34-31" href="#__codelineno-34-31"></a><span class="w">                </span><span class="nt">&lt;point</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;-1.5&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-34-32"><a id="__codelineno-34-32" name="__codelineno-34-32" href="#__codelineno-34-32"></a><span class="w">                </span><span class="nt">&lt;point</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;3.8&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-34-33"><a id="__codelineno-34-33" name="__codelineno-34-33" href="#__codelineno-34-33"></a><span class="w">            </span><span class="nt">&lt;/drawline&gt;</span>
-</span><span id="__span-34-34"><a id="__codelineno-34-34" name="__codelineno-34-34" href="#__codelineno-34-34"></a><span class="w">        </span><span class="nt">&lt;/mainlist&gt;</span>
-</span><span id="__span-34-35"><a id="__codelineno-34-35" name="__codelineno-34-35" href="#__codelineno-34-35"></a><span class="w">    </span><span class="nt">&lt;/commands&gt;</span>
-</span><span id="__span-34-36"><a id="__codelineno-34-36" name="__codelineno-34-36" href="#__codelineno-34-36"></a><span class="nt">&lt;/geometry&gt;</span>
+</span><span id="__span-34-23"><a id="__codelineno-34-23" name="__codelineno-34-23" href="#__codelineno-34-23"></a><span class="w">            </span><span class="cm">&lt;!-- Repeated right-face drawing shown with another marker; check the intended marker assignment before using this illustrative geometry in a case. --&gt;</span>
+</span><span id="__span-34-24"><a id="__codelineno-34-24" name="__codelineno-34-24" href="#__codelineno-34-24"></a><span class="w">            </span><span class="nt">&lt;setmkfluid</span><span class="w"> </span><span class="na">mk=</span><span class="s">&quot;3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-34-25"><a id="__codelineno-34-25" name="__codelineno-34-25" href="#__codelineno-34-25"></a><span class="w">            </span><span class="nt">&lt;drawbox&gt;</span>
+</span><span id="__span-34-26"><a id="__codelineno-34-26" name="__codelineno-34-26" href="#__codelineno-34-26"></a><span class="w">                </span><span class="nt">&lt;boxfill&gt;</span>right<span class="nt">&lt;/boxfill&gt;</span>
+</span><span id="__span-34-27"><a id="__codelineno-34-27" name="__codelineno-34-27" href="#__codelineno-34-27"></a><span class="w">                </span><span class="nt">&lt;point</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;-1&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-34-28"><a id="__codelineno-34-28" name="__codelineno-34-28" href="#__codelineno-34-28"></a><span class="w">                </span><span class="nt">&lt;size</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;4&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-34-29"><a id="__codelineno-34-29" name="__codelineno-34-29" href="#__codelineno-34-29"></a><span class="w">            </span><span class="nt">&lt;/drawbox&gt;</span>
+</span><span id="__span-34-30"><a id="__codelineno-34-30" name="__codelineno-34-30" href="#__codelineno-34-30"></a><span class="w">            </span><span class="nt">&lt;setmkbound</span><span class="w"> </span><span class="na">mk=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-34-31"><a id="__codelineno-34-31" name="__codelineno-34-31" href="#__codelineno-34-31"></a><span class="w">            </span><span class="nt">&lt;drawline&gt;</span>
+</span><span id="__span-34-32"><a id="__codelineno-34-32" name="__codelineno-34-32" href="#__codelineno-34-32"></a><span class="w">                </span><span class="nt">&lt;point</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;-1.5&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-34-33"><a id="__codelineno-34-33" name="__codelineno-34-33" href="#__codelineno-34-33"></a><span class="w">                </span><span class="nt">&lt;point</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;3.8&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-34-34"><a id="__codelineno-34-34" name="__codelineno-34-34" href="#__codelineno-34-34"></a><span class="w">            </span><span class="nt">&lt;/drawline&gt;</span>
+</span><span id="__span-34-35"><a id="__codelineno-34-35" name="__codelineno-34-35" href="#__codelineno-34-35"></a><span class="w">        </span><span class="nt">&lt;/mainlist&gt;</span>
+</span><span id="__span-34-36"><a id="__codelineno-34-36" name="__codelineno-34-36" href="#__codelineno-34-36"></a><span class="w">    </span><span class="nt">&lt;/commands&gt;</span>
+</span><span id="__span-34-37"><a id="__codelineno-34-37" name="__codelineno-34-37" href="#__codelineno-34-37"></a><span class="nt">&lt;/geometry&gt;</span>
 </span></code></pre></div>
 <p><strong>XML excerpt 36 — reference-2d-seed-zones.</strong> XML location: <code>case/execution</code>. Adapted from: <code>doc/xml_format/_FmtXML_InOut.xml</code>. Geometry selections only; complete each zone with compatible particle-treatment and physical-variable controls.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="nt">&lt;special&gt;</span>
@@ -5603,6 +5667,7 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 </span><span id="__span-37-6"><a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a><span class="w">            </span><span class="nt">&lt;/zone3d&gt;</span>
 </span><span id="__span-37-7"><a id="__codelineno-37-7" name="__codelineno-37-7" href="#__codelineno-37-7"></a><span class="w">        </span><span class="nt">&lt;/inoutzone&gt;</span>
 </span></code></pre></div>
+<p>The following three <code>mkfluid="2"</code> zone definitions are mutually exclusive alternatives; select one for this seed marker. A simulation may contain multiple compatible inlet/outlet zones.</p>
 <p><strong>XML excerpt 39 — reference-3d-seed-alternative-2.</strong> XML location: <code>case/execution/special/inout</code>. Adapted from: <code>doc/xml_format/_FmtXML_InOut.xml</code>. Independent geometry alternative; repeated seed markers do not identify simultaneous zones. Required zone controls are omitted.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="nt">&lt;inoutzone&gt;</span>
 </span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">            </span><span class="nt">&lt;zone3d</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Input zone for 3-D simulations&quot;</span><span class="nt">&gt;</span>
@@ -5707,6 +5772,7 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 </span><span id="__span-45-9"><a id="__codelineno-45-9" name="__codelineno-45-9" href="#__codelineno-45-9"></a><span class="w">                </span><span class="nt">&lt;/box&gt;</span>
 </span><span id="__span-45-10"><a id="__codelineno-45-10" name="__codelineno-45-10" href="#__codelineno-45-10"></a><span class="w">            </span><span class="nt">&lt;/zone3d&gt;</span>
 </span></code></pre></div>
+<p>The circle definitions below are alternatives: select one of these zone definitions.</p>
 <p><strong>XML excerpt 47 — reference-3d-surface-alternative-4.</strong> XML location: <code>case/execution/special/inout/inoutzone</code>. Adapted from: <code>doc/xml_format/_FmtXML_InOut.xml</code>. Select one geometry for a compatible zone; required zone controls and physical-variable conditions are not shown.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="nt">&lt;zone3d</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Input zone for 3-D simulations&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="w">                </span><span class="nt">&lt;circle&gt;</span>
@@ -5820,7 +5886,7 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 </span></code></pre></div>
 <p><strong>XML excerpt 62 — reference-flow-rate.</strong> XML location: <code>case/execution/special/inout/inoutzone</code>. Adapted from: <code>doc/xml_format/_FmtXML_InOut.xml</code>. Independent physical-variable alternative; not an additional active definition of the same variable.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="nt">&lt;imposevelocity</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Imposed velocity 0:fixed value, 1:variable value, 2:Extrapolated velocity, 3:Interpolated velocity (default=0)&quot;</span><span class="nt">&gt;</span>
-</span><span id="__span-61-2"><a id="__codelineno-61-2" name="__codelineno-61-2" href="#__codelineno-61-2"></a><span class="w">        </span><span class="nt">&lt;flowvelocity</span><span class="w"> </span><span class="na">active=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">units=</span><span class="s">&quot;l/s&quot;</span><span class="w"> </span><span class="na">ratio=</span><span class="s">&quot;1.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Velocity values are read as flow (units=l/s, gal/s or gal/min) and ratio is used to compute particle volume (ratio*dp^3).&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-61-2"><a id="__codelineno-61-2" name="__codelineno-61-2" href="#__codelineno-61-2"></a><span class="w">        </span><span class="nt">&lt;flowvelocity</span><span class="w"> </span><span class="na">active=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">units=</span><span class="s">&quot;l/s&quot;</span><span class="w"> </span><span class="na">ratio=</span><span class="s">&quot;1.0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Velocity values are read as flow (units=l/s, gal/s or gal/min) and ratio scales the particle measure: ratio*dp^2 in 2-D and ratio*dp^3 in 3-D.&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-61-3"><a id="__codelineno-61-3" name="__codelineno-61-3" href="#__codelineno-61-3"></a><span class="w">        </span><span class="nt">&lt;velocity</span><span class="w"> </span><span class="na">v=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Uniform velocity&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;l/s&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-61-4"><a id="__codelineno-61-4" name="__codelineno-61-4" href="#__codelineno-61-4"></a><span class="w">    </span><span class="nt">&lt;/imposevelocity&gt;</span>
 </span></code></pre></div>
@@ -5930,10 +5996,11 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
 </span><span id="__span-77-3"><a id="__codelineno-77-3" name="__codelineno-77-3" href="#__codelineno-77-3"></a><span class="nt">&lt;remove</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Removes particles above the Zsurf limit (default=false)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span><span id="__span-77-4"><a id="__codelineno-77-4" name="__codelineno-77-4" href="#__codelineno-77-4"></a><span class="nt">&lt;meshdata</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;Case_Zsurf.mbi4&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Zsurf data from mesh-data file (CSV or binary).&quot;</span><span class="w"> </span><span class="na">units_comment=</span><span class="s">&quot;m&quot;</span><span class="nt">&gt;</span>
 </span><span id="__span-77-5"><a id="__codelineno-77-5" name="__codelineno-77-5" href="#__codelineno-77-5"></a><span class="w">            </span><span class="nt">&lt;initialtime</span><span class="w"> </span><span class="na">v=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Defines the initial time of mesh data (default=0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-77-6"><a id="__codelineno-77-6" name="__codelineno-77-6" href="#__codelineno-77-6"></a><span class="w">            </span><span class="nt">&lt;timeloop</span><span class="w"> </span><span class="na">tbegin=</span><span class="s">&quot;10&quot;</span><span class="w"> </span><span class="na">tend=</span><span class="s">&quot;12&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Defines the loop by start and end time (default=0,0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-77-7"><a id="__codelineno-77-7" name="__codelineno-77-7" href="#__codelineno-77-7"></a><span class="w">            </span><span class="nt">&lt;setpos</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Applies a position offset to the mesh data (default=0,0,0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-</span><span id="__span-77-8"><a id="__codelineno-77-8" name="__codelineno-77-8" href="#__codelineno-77-8"></a><span class="w">        </span><span class="nt">&lt;/meshdata&gt;</span>
-</span><span id="__span-77-9"><a id="__codelineno-77-9" name="__codelineno-77-9" href="#__codelineno-77-9"></a><span class="nt">&lt;/imposezsurf&gt;</span>
+</span><span id="__span-77-6"><a id="__codelineno-77-6" name="__codelineno-77-6" href="#__codelineno-77-6"></a><span class="w">            </span><span class="cm">&lt;!-- Free-surface timeloop is not supported by the bilinear/trilinear interpolation branch. --&gt;</span>
+</span><span id="__span-77-7"><a id="__codelineno-77-7" name="__codelineno-77-7" href="#__codelineno-77-7"></a><span class="w">            </span><span class="nt">&lt;timeloop</span><span class="w"> </span><span class="na">tbegin=</span><span class="s">&quot;10&quot;</span><span class="w"> </span><span class="na">tend=</span><span class="s">&quot;12&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Defines the loop by start and end time (default=0,0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-77-8"><a id="__codelineno-77-8" name="__codelineno-77-8" href="#__codelineno-77-8"></a><span class="w">            </span><span class="nt">&lt;setpos</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Applies a position offset to the mesh data (default=0,0,0)&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</span><span id="__span-77-9"><a id="__codelineno-77-9" name="__codelineno-77-9" href="#__codelineno-77-9"></a><span class="w">        </span><span class="nt">&lt;/meshdata&gt;</span>
+</span><span id="__span-77-10"><a id="__codelineno-77-10" name="__codelineno-77-10" href="#__codelineno-77-10"></a><span class="nt">&lt;/imposezsurf&gt;</span>
 </span></code></pre></div>
 <p><strong>XML excerpt 79 — mesh-imposezsurf-legacy-1.</strong> XML location: <code>case/execution/special/inout/inoutzone</code>. Adapted from: <code>doc/xml_format/_FmtXML_InOutMesh.xml</code>. Supported legacy attribute alternative.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-78-1"><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a><span class="nt">&lt;imposezsurf</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">comment=</span><span class="s">&quot;Inlet Z-surface 0:Imposed fixed value, 1:Imposed variable value, 2:Calculated from fluid domain (default=0)&quot;</span><span class="nt">&gt;</span>
@@ -5977,7 +6044,7 @@ f_o=f_g+(\mathbf r_o-\mathbf r_g)\cdot\nabla f_g.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 21:47:27 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 19:20:51 UTC">December 4, 2026</span>
   </span>
 
     

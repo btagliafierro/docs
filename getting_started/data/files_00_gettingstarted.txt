@@ -1,0 +1,23 @@
+```text
+00_GettingStarted/
+├── Command Prompt.lnk
+├── Dambreak2D_Def.xml
+├── post_00_GettingStarted.py
+├── wDambreak2D_win64_GPU.bat
+├── wDambreak2D_win64_CPU.bat
+├── xDambreak2D_linux64_GPU.sh
+├── xDambreak2D_linux64_CPU.sh
+└── reference/
+    └── EXP_DamTipPosition.txt
+```
+
+| File or folder | Purpose |
+| --- | --- |
+| `Command Prompt.lnk` | Shortcut that opens a Windows console in the case folder |
+| `Dambreak2D_Def.xml` | Case definition, read by GenCase |
+| `wDambreak2D_win64_*.bat` | Windows batch files, for the GPU or the CPU |
+| `xDambreak2D_linux64_*.sh` | Linux batch files, for the GPU or the CPU |
+| `post_00_GettingStarted.py` | Python script that compares the result with the experiment |
+| `reference/EXP_DamTipPosition.txt` | Experimental position of the water front |
+
+The folder `Dambreak2D_out/` is created when you run the case.

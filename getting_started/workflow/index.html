@@ -14,7 +14,7 @@
         <link rel="prev" href="../getting_started/">
       
       
-        <link rel="next" href="../cpu-gpu-multigpu/">
+        <link rel="next" href="../advanced/">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>The DualSPHysics Workflow - DualSPHysics Documentation</title>
+        <title>The DualSPHysics workflow - DualSPHysics Documentation</title>
       
     
     
@@ -91,7 +91,7 @@
             
   <strong>Draft for internal review.</strong>
   Some pages, figures, and videos are still in progress.
-  Last updated: 03 December 2026, 14:59 UTC.
+  Last updated: 05 December 2026, 07:16 UTC.
 
           </div>
           
@@ -129,7 +129,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              The DualSPHysics Workflow
+              The DualSPHysics workflow
             
           </span>
         </div>
@@ -695,6 +695,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -757,7 +761,7 @@
   <span class="md-ellipsis">
     
   
-    Run Your First Simulation
+    Getting started
   
 
     
@@ -794,7 +798,7 @@
   <span class="md-ellipsis">
     
   
-    The DualSPHysics Workflow
+    The DualSPHysics workflow
   
 
     
@@ -812,7 +816,7 @@
   <span class="md-ellipsis">
     
   
-    The DualSPHysics Workflow
+    The DualSPHysics workflow
   
 
     
@@ -972,10 +976,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#visualising-the-results-in-paraview" class="md-nav__link">
+  <a href="#visualizing-the-results-in-paraview" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Visualising the results in ParaView
+        Visualizing the results in ParaView
       
     </span>
   </a>
@@ -984,6 +988,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1003,14 +1018,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../cpu-gpu-multigpu/" class="md-nav__link">
+      <a href="../advanced/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    CPU, GPU and Multi-GPU Execution
+    Particles and spacing
   
 
     
@@ -1038,7 +1053,35 @@
   <span class="md-ellipsis">
     
   
-    Case Definition (XML)
+    Case definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build_your_own_case/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build your own case
   
 
     
@@ -1067,6 +1110,34 @@
     
   
     DesignSPHysics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cpu-gpu-multigpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code execution
   
 
     
@@ -3833,10 +3904,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#visualising-the-results-in-paraview" class="md-nav__link">
+  <a href="#visualizing-the-results-in-paraview" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Visualising the results in ParaView
+        Visualizing the results in ParaView
       
     </span>
   </a>
@@ -3845,6 +3916,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
   
 </li>
       
@@ -3874,14 +3956,24 @@
   
 
 
-<h1 id="the-dualsphysics-workflow">The DualSPHysics Workflow<a class="headerlink" href="#the-dualsphysics-workflow" title="Link to this heading">&para;</a></h1>
+<h1 id="the-dualsphysics-workflow">The DualSPHysics workflow<a class="headerlink" href="#the-dualsphysics-workflow" title="Link to this heading">&para;</a></h1>
 <p>Every DualSPHysics simulation goes through the same three stages:</p>
 <ol>
-<li><strong>Pre-processing.</strong> <em>GenCase</em> reads your case definition (an XML file) and creates the initial particles.</li>
-<li><strong>Running the case.</strong> The <em>DualSPHysics</em> solver advances the particles in time and writes the results.</li>
-<li><strong>Post-processing.</strong> A set of small tools turn those results into files you can visualise (in ParaView) or plot (in Python, Excel, MATLAB, …).</li>
+<li><strong>Pre-processing</strong>: <em>GenCase</em> reads the case definition (an XML file), and creates the initial particles.</li>
+<li><strong>Simulation</strong>: the <em>DualSPHysics</em> solver advances the particles in time, and occasionally writes output files.</li>
+<li><strong>Post-processing</strong>: a set of tools that converts the binaries produced by the solver into files to visualize (in ParaView) or to plot (in Python, or others).</li>
 </ol>
-<p>The three stages are separate programs that communicate only through files. A <strong>batch file</strong> in each case folder runs them in the right order, so a simulation normally starts with a single command. This page follows the <code>Dambreak2D</code> example in <code>DualSPHysics_v6.0/examples/benchmarks/00_GettingStarted/</code> through all three stages.</p>
+<p>These three stages are handled by separate programs that communicate only through files. A <strong>launch script</strong>, which you can find in each case folder, runs them in the right order. This page follows the <code>Dambreak2D</code> example of <a href="../getting_started/">Getting started</a> through the three stages.</p>
+<div class="admonition abstract">
+<p class="admonition-title">What you will learn</p>
+<ul>
+<li>Particle generation with GenCase</li>
+<li>The <code>mk</code> number marker, and their usage</li>
+<li>How to run the pipeline yourself</li>
+<li>How the launch script is built</li>
+</ul>
+<p><strong>Before this page</strong>: <a href="../getting_started/">Getting started</a>.</p>
+</div>
 <style>
   .sph-scheme-container {
     font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
@@ -4222,7 +4314,7 @@
 <td><code>CaseName.xml</code>, <code>CaseName.bi4</code>, geometry files (<code>.vtk</code>)</td>
 </tr>
 <tr>
-<td>Running</td>
+<td>Simulation</td>
 <td>DualSPHysics (CPU or GPU)</td>
 <td><code>CaseName.xml</code>, <code>CaseName.bi4</code></td>
 <td><code>data/Part_####.bi4</code>, <code>Run.out</code>, <code>Run.csv</code></td>
@@ -4231,27 +4323,27 @@
 <td>Post-processing</td>
 <td>PartVTK, MeasureTool, ComputeForces, IsoSurface, …</td>
 <td><code>data/Part_####.bi4</code></td>
-<td><code>.vtk</code> for ParaView, <code>.csv</code> for plots</td>
+<td><code>.vtk</code> files for ParaView, <code>.csv</code> files for plots</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition info">
 <p class="admonition-title">About the file names</p>
-<p><code>CaseName</code> stands for the name of your case, e.g. <code>Dambreak2D</code>. The <code>.bi4</code> files are DualSPHysics' own binary format: compact and fast to write, but not readable by other programs. That is why the post-processing stage exists.</p>
+<p><code>CaseName</code> stands for the name of your case, for example <code>Dambreak2D</code>. The <code>.bi4</code> files use the binary format of DualSPHysics, providing compact data flows to store.</p>
 </div>
 <hr />
 <h2 id="pre-processing-defining-the-case-with-gencase">Pre-processing: defining the case with GenCase<a class="headerlink" href="#pre-processing-defining-the-case-with-gencase" title="Link to this heading">&para;</a></h2>
-<p><strong>GenCase</strong> builds the initial state of the simulation from a definition file, <code>CaseName_Def.xml</code>. This file contains everything about the case:</p>
+<p><strong>GenCase</strong> builds the initial state of the simulation from the definition file, <code>CaseName_Def.xml</code>. This file contains everything about the case:</p>
 <ul>
-<li>the <strong>geometry</strong>: tanks, walls, obstacles, wavemakers, floating objects;</li>
-<li>the <strong>fluid</strong>: where it is initially and with which properties;</li>
-<li>the <strong>motion</strong> of moving objects, e.g. a piston wavemaker;</li>
+<li>the <strong>geometry</strong>: walls, obstacles, wavemakers, floating bodies;</li>
+<li>the <strong>fluid</strong>: fluid phases at time 0, and their properties;</li>
+<li>the <strong>motion</strong> of moving objects, for example a piston wavemaker;</li>
 <li>the <strong>simulation parameters</strong>: particle spacing, physical constants, formulation options, simulated time.</li>
 </ul>
-<p>GenCase is very fast: it creates millions of particles in seconds on an ordinary CPU.</p>
+<p>GenCase tipically is typically very fast, producing millions of particles in seconds on an ordinary CPU. <a href="../case_definition/">Case definition</a> describes the structure of the definition file, the <a href="../../xml_guides/general/#main-configuration">Main configuration</a> guide every element and parameter, and the <a href="../../benchmarks/">benchmarks</a> complete cases explained line by line.</p>
 <h3 id="how-particles-are-created">How particles are created<a class="headerlink" href="#how-particles-are-created" title="Link to this heading">&para;</a></h3>
-<p>GenCase places all particles on a regular <strong>Cartesian lattice</strong>. The spacing between lattice nodes is the particle spacing <code>dp</code>, the single most important parameter of a simulation: halving <code>dp</code> doubles the resolution, but multiplies the number of particles by 4 in 2-D and by 8 in 3-D.</p>
-<p>Objects are drawn <em>onto</em> the lattice. For each object, GenCase selects the lattice nodes that fall inside it, or on its surface, and creates particles only there. The diagram below shows this for a triangle in 2-D: the lattice is laid over the triangle's bounding box, the triangle's edges are traced, and particles are created at the nodes inside.</p>
+<p>GenCase places the particles on regular <strong>lattices</strong> (or Cartesian grids), and different grids may be staggered using the function <code>FreeDraw</code> mode (<code>&lt;setfrdrawmode auto="true" /&gt;</code>), which organizes particles following a new lattice, following a new initialization; <a href="../advanced/#aligning-geometry-with-the-particle-grid">Particles and spacing</a> explains when the benchmarks use it. The distance between the lattice nodes is the particle spacing <code>Dp</code>, which. among other things, determines the initial number of particles in your simulations. By halving <code>Dp</code> it multiplies the number of particles by 4 in 2D and by 8 in 3D, thus make sure you use a sensible value to represent your case.</p>
+<p>Objects are normally drawn <em>onto</em> the lattice. For each object, GenCase selects the lattice nodes that fall inside its solid geometry, or on its surface, and particles are created only there. The panel below shows this for a triangle in 2D. You can see how the lattice is laid over the bounding box of the triangle, then the edges of the triangle are traced, and finally only the particles inside are retained.</p>
 <style>
   .sph-gen-container {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -4415,7 +4507,7 @@
 
   <!-- Progress Bar & Pause/Play -->
   <div class="sph-control-bar">
-    <button class="sph-play-btn" onclick="togglePlay()" id="play-btn" title="Pause / Play">
+    <button class="sph-play-btn" id="play-btn" title="Pause / Play">
       <svg id="pause-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
       <svg id="play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M8 5v14l11-7z"/></svg>
     </button>
@@ -4458,6 +4550,8 @@
 </div>
 
 <script>
+(function () {
+  // Everything is kept inside this function, so that the panel cannot clash with other scripts on the page.
   const canvas = document.getElementById('genCanvas');
   const ctx = canvas.getContext('2d');
   const container = document.getElementById('canvas-container');
@@ -4515,6 +4609,7 @@
 
   function togglePlay() {
     isPlaying = !isPlaying;
+    lastTime = null;
     document.getElementById('pause-icon').style.display = isPlaying ? 'block' : 'none';
     document.getElementById('play-icon').style.display = isPlaying ? 'none' : 'block';
     if (isPlaying) requestAnimationFrame(loop);
@@ -4680,16 +4775,27 @@
     }
   }
 
+  document.getElementById('play-btn').addEventListener('click', togglePlay);
+
+  // Readers who prefer reduced motion get the last step, paused
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    isPlaying = false;
+    cycleProgress = 3.99;
+    document.getElementById('pause-icon').style.display = 'none';
+    document.getElementById('play-icon').style.display = 'block';
+  }
+
   // Initializing canvas sizing & loop
   setTimeout(() => {
     resizeCanvas();
     requestAnimationFrame(loop);
   }, 50);
+})();
 </script>
 
-<p>Because the geometry is described independently of the lattice, the same case can be run at any resolution just by changing <code>dp</code>. Nothing else in the definition file needs to change.</p>
 <h3 id="drawing-geometry">Drawing geometry<a class="headerlink" href="#drawing-geometry" title="Link to this heading">&para;</a></h3>
-<p>The definition file offers a set of drawing commands:</p>
+<p>The definition file offers a set of drawing commands, described in full in the <a href="../../xml_guides/general/#geometry-generation-and-computational-bounds">Main configuration</a> guide:</p>
 <table>
 <thead>
 <tr>
@@ -4704,7 +4810,7 @@
 </tr>
 <tr>
 <td>Surfaces</td>
-<td><code>&lt;drawtriangle /&gt;</code>, <code>&lt;drawquadri /&gt;</code>, <code>&lt;drawtrianglesstrip /&gt;</code>, <code>&lt;drawtrianglesfan /&gt;</code>, <code>&lt;drawpolygon&gt;</code>, <code>&lt;drawtriangles /&gt;</code></td>
+<td><code>&lt;drawtriangle /&gt;</code>, <code>&lt;drawquadri /&gt;</code>, <code>&lt;drawrect /&gt;</code>, <code>&lt;drawtrianglesstrip /&gt;</code>, <code>&lt;drawtrianglesfan /&gt;</code>, <code>&lt;drawpolygon&gt;</code>, <code>&lt;drawtriangles /&gt;</code></td>
 </tr>
 <tr>
 <td>Volumes</td>
@@ -4724,26 +4830,26 @@
 </tr>
 </tbody>
 </table>
-<p>For complex, real-world geometry, draw the object in any CAD tool, export it as <strong>STL</strong>, <strong>PLY</strong> or <strong>VTK</strong>, and load it with the matching <code>&lt;drawfile... /&gt;</code> command. Imported and drawn objects can be combined freely in the same case.</p>
+<p>For complex geometries, draw the object in any CAD tool, export it as <strong>STL</strong>, <strong>PLY</strong>, or <strong>VTK</strong>, and load it with the matching <code>&lt;drawfile... /&gt;</code> command. You can then combine as many objects as you need in the same case.</p>
 <p>The <strong>draw mode</strong> decides which lattice nodes of an object receive particles:</p>
 <ul>
 <li><code>&lt;setdrawmode mode="face" /&gt;</code>: only the surface of the object;</li>
 <li><code>&lt;setdrawmode mode="solid" /&gt;</code>: only the inside;</li>
 <li><code>&lt;setdrawmode mode="full" /&gt;</code>: both.</li>
 </ul>
-<p>Once the walls exist, the fill commands flood a region with fluid up to those walls, which works even for very complex containers.</p>
+<p>When two drawings share a lattice node, <strong>the last one wins</strong>. Thus, it is clear how the order of the commands matters. Once the walls exist, the fill commands fills a region with fluid (or solid) up to bounding walls. One advantage for this approach is that it works for very complex containers and geometries, of course carring a discretization error proportional to <code>Dp</code>.</p>
 <h3 id="particle-types-and-the-mk-number">Particle types and the mk number<a class="headerlink" href="#particle-types-and-the-mk-number" title="Link to this heading">&para;</a></h3>
-<p>Each particle created is of one of three types, set before drawing:</p>
+<p>Each particle is of one of three types:</p>
 <ul>
-<li><strong>fluid</strong>: <code>&lt;setmkfluid mk="..." /&gt;</code></li>
-<li><strong>boundary</strong>: <code>&lt;setmkbound mk="..." /&gt;</code></li>
-<li><strong>none</strong> (the nodes are left empty): <code>&lt;setmkvoid /&gt;</code></li>
+<li><strong>fluid</strong>: <code>&lt;setmkfluid mk="..." /&gt;</code>;</li>
+<li><strong>boundary</strong>: <code>&lt;setmkbound mk="..." /&gt;</code>;</li>
+<li><strong>none</strong> (the nodes are left empty): <code>&lt;setmkvoid /&gt;</code>.</li>
 </ul>
-<p>The <code>mk</code> value is a marker that labels a group of particles sharing the same role, for example "the tank walls" or "the moving gate". Later you use it to give that group a motion, to make it a floating body, or to compute the force acting on it.</p>
-<p>The marker you write in the XML is not the final <code>mk</code> stored with the particles. GenCase shifts the numbers so that fluid and boundary markers never overlap:</p>
+<p>The <code>mk</code> value is a marker that labels a group of particles with the same role, for example "the tank walls" or "the moving gate". It is later used to provide these groups with motion, to make it a floating body, or to compute the force acting on it during the post process.</p>
+<p>Note that GenCase shifts the numbers so that fluid and boundary markers never overlap, and they get rearrenged as follows:</p>
 <ul>
-<li><strong>mk of fluid particles</strong> = <code>mkfluid</code> + 1</li>
-<li><strong>mk of boundary particles</strong> = <code>mkbound</code> + 1 + <code>fluidcount</code> (usually <code>fluidcount</code> = 9)</li>
+<li><strong>mk of fluid particles</strong> = <code>mkfluid</code> + 1;</li>
+<li><strong>mk of boundary particles</strong> = <code>mkbound</code> + 1 + <code>fluidcount</code> (usually <code>fluidcount</code> = 9).</li>
 </ul>
 <style>
   .sph-gif-container {
@@ -4759,7 +4865,7 @@
     box-sizing: border-box;
   }
 
-  .array-stage {
+  .sph-gif-container .array-stage {
     position: relative;
     width: 100%;
     height: 440px;
@@ -4770,26 +4876,26 @@
     box-sizing: border-box;
   }
 
-  .array-section-label {
+  .sph-gif-container .array-section-label {
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
   }
 
-  .label-fluid { 
+  .sph-gif-container .label-fluid { 
     color: #1a73e8; 
     margin-bottom: 8px;
   }
 
-  .label-target { 
+  .sph-gif-container .label-target { 
     color: #202124; 
     margin-top: 10px; 
     text-align: center;
   }
 
   /* Containers */
-  .source-container {
+  .sph-gif-container .source-container {
     position: relative;
     width: 100%;
     height: 180px;
@@ -4800,7 +4906,7 @@
     box-sizing: border-box;
   }
 
-  .target-container {
+  .sph-gif-container .target-container {
     position: absolute;
     bottom: 16px;
     left: 16px;
@@ -4813,7 +4919,7 @@
   }
 
   /* Grid Layouts */
-  .grid-track {
+  .sph-gif-container .grid-track {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
     gap: 8px;
@@ -4821,7 +4927,7 @@
   }
 
   /* Target Slot Cell */
-  .cell {
+  .sph-gif-container .cell {
     height: 52px;
     border-radius: 6px;
     border: 1.5px dashed #bdc1c6;
@@ -4838,14 +4944,14 @@
     text-align: center;
   }
 
-  .cell-reserve {
+  .sph-gif-container .cell-reserve {
     background: #f1f3f4;
     border: 1px solid #e0e0e0;
     color: #9aa0a6;
   }
 
   /* Sub-label text rendered directly BELOW each slot cell */
-  .slot-id-label {
+  .sph-gif-container .slot-id-label {
     font-size: 10px;
     font-weight: 700;
     color: #3c4043;
@@ -4855,7 +4961,7 @@
   }
 
   /* Animated Moving Blocks */
-  .block {
+  .sph-gif-container .block {
     position: absolute;
     width: calc((100% - 56px - 48px) / 8);
     height: 52px;
@@ -4876,24 +4982,24 @@
     z-index: 10;
   }
 
-  .block-subtext {
+  .sph-gif-container .block-subtext {
     font-size: 11px;
     margin-top: 1px;
     white-space: nowrap;
   }
 
-  .block-title {
+  .sph-gif-container .block-title {
     font-size: 10px;
     white-space: nowrap;
   }
 
-  .block-fluid {
+  .sph-gif-container .block-fluid {
     background: #e8f0fe;
     border: 1.5px solid #1a73e8;
     color: #1a73e8;
   }
 
-  .block-bound {
+  .sph-gif-container .block-bound {
     background: #fef7e0;
     border: 1.5px solid #e37400;
     color: #e37400;
@@ -4902,31 +5008,31 @@
   /* Initial Source Positions: Top = 60px (Fluid) and 124px (Bound) */
   /* Target Landed Position: Top = 308px */
 
-  .f0 {
+  .sph-gif-container .f0 {
     top: 60px;
     left: calc(28px + 0 * ((100% - 56px) / 8));
     animation-name: anim-f0;
   }
 
-  .f1 {
+  .sph-gif-container .f1 {
     top: 60px;
     left: calc(28px + 1 * ((100% - 56px) / 8));
     animation-name: anim-f1;
   }
 
-  .b0 {
+  .sph-gif-container .b0 {
     top: 124px;
     left: calc(28px + 0 * ((100% - 56px) / 8));
     animation-name: anim-b0;
   }
 
-  .b1 {
+  .sph-gif-container .b1 {
     top: 124px;
     left: calc(28px + 1 * ((100% - 56px) / 8));
     animation-name: anim-b1;
   }
 
-  .b2 {
+  .sph-gif-container .b2 {
     top: 124px;
     left: calc(28px + 2 * ((100% - 56px) / 8));
     animation-name: anim-b2;
@@ -5093,6 +5199,9 @@
       transform: scale(1);
     }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .sph-gif-container * { animation-delay: -4s !important; animation-play-state: paused !important; } /* frozen at mid-cycle: blocks in their final slots */
+  }
 </style>
 
 <div class="sph-gif-container">
@@ -5162,11 +5271,11 @@
 
 <div class="admonition tip">
 <p class="admonition-title">Check the final mk values</p>
-<p>GenCase writes the final <code>mk</code> of every particle group to <code>CaseName.out</code>. When a post-processing command needs an <code>mk</code> (for example <code>-onlymk:</code> in ComputeForces), take the value from that file.</p>
+<p>GenCase writes the final <code>mk</code> of every group of particles to <code>CaseName.out</code>. When a post-processing command needs an <code>mk</code> (for example <code>-onlymk:</code> in ComputeForces), use the value from this file.</p>
 </div>
 <p>Fluid particles can also receive initial conditions with <code>&lt;initials /&gt;</code>, for example an initial velocity (<code>&lt;velocity /&gt;</code>) or a solitary wave (<code>&lt;velwave /&gt;</code>), and groups of boundary particles can be declared as floating bodies with <code>&lt;floatings /&gt;</code>.</p>
 <h3 id="running-gencase">Running GenCase<a class="headerlink" href="#running-gencase" title="Link to this heading">&para;</a></h3>
-<p>From <code>DualSPHysics_v6.0/examples/benchmarks/00_GettingStarted/</code>, GenCase takes the editable definition filename without <code>.xml</code> (keeping <code>_Def</code>) and the generated output prefix. These commands expand the names and paths used in the GPU scripts. Run the Linux environment assignments once in the terminal before the manual commands below:</p>
+<p>From <code>DualSPHysics_v6.0/examples/benchmarks/00_GettingStarted/</code>, GenCase takes the definition file name without <code>.xml</code> (keeping <code>_Def</code>), and the name of the case to create:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">Linux</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -5174,14 +5283,13 @@
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">dirbin</span><span class="o">=</span>../../../bin/linux
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="si">${</span><span class="nv">LD_LIBRARY_PATH</span><span class="si">}</span>:<span class="si">${</span><span class="nv">dirbin</span><span class="si">}</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>../../../bin/linux/GenCase_linux64<span class="w"> </span>Dambreak2D_Def<span class="w"> </span>Dambreak2D_out/Dambreak2D<span class="w"> </span>-save:all
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="si">${</span><span class="nv">LD_LIBRARY_PATH</span><span class="si">}</span>:../../../bin/linux
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>../../../bin/linux/GenCase_linux64<span class="w"> </span>Dambreak2D_Def<span class="w"> </span>Dambreak2D_out/Dambreak2D<span class="w"> </span>-save:all
 </span></code></pre></div>
 </div>
 </div>
 </div>
-<p><code>-save:all</code> asks GenCase to also write the geometry as VTK files. Inside <code>Dambreak2D_out/</code> you then find:</p>
+<p>On Linux, <code>LD_LIBRARY_PATH</code> adds <code>bin/linux</code> to the folders where the programs look for their libraries. You only need to set it once in the terminal environment running the programs by hand. <code>-save:all</code> asks GenCase to write the geometry as VTK files too. Inside <code>Dambreak2D_out/</code>, you then find:</p>
 <table>
 <thead>
 <tr>
@@ -5192,36 +5300,35 @@
 <tbody>
 <tr>
 <td><code>Dambreak2D.xml</code></td>
-<td>the generated case configuration read by the solver; distinct from the editable <code>Dambreak2D_Def.xml</code></td>
+<td>The case as read by the solver; different from the editable <code>Dambreak2D_Def.xml</code></td>
 </tr>
 <tr>
 <td><code>Dambreak2D.bi4</code></td>
-<td>the initial particles (binary)</td>
+<td>The initial particles (binary)</td>
 </tr>
 <tr>
 <td><code>Dambreak2D.out</code></td>
-<td>GenCase's log: number of particles, final <code>mk</code> values, warnings</td>
+<td>The log of GenCase</td>
 </tr>
 <tr>
 <td><code>Dambreak2D_All.vtk</code>, <code>_Bound.vtk</code>, <code>_Fluid.vtk</code></td>
-<td>the initial particles (all, boundary only, fluid only) for ParaView</td>
+<td>The initial particles (all, boundary only, fluid only) for ParaView</td>
 </tr>
 <tr>
-<td>other <code>.vtk</code> files</td>
-<td>additional diagnostic geometry</td>
+<td><code>Dambreak2D_hdp_Actual.vtk</code></td>
+<td>The wall surface used for the mDBC normals</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition tip">
 <p class="admonition-title">Look before you run</p>
-<p>Open <code>Dambreak2D_Bound.vtk</code> and <code>Dambreak2D_Fluid.vtk</code> in ParaView before starting a long simulation. A misplaced wall or a tank filled to the wrong level is much cheaper to spot here than after hours of computation.</p>
+<p>Open <code>Dambreak2D_Bound.vtk</code> and <code>Dambreak2D_Fluid.vtk</code> in ParaView before starting long simulations. <a href="../build_your_own_case/#check-the-case-before-running">Build your own case</a> lists what to check.</p>
 </div>
 <hr />
 <h2 id="running-the-case">Running the case<a class="headerlink" href="#running-the-case" title="Link to this heading">&para;</a></h2>
-<p>GenCase prepares the initial particles and case files; the DualSPHysics solver then runs the numerical simulation. CPU execution uses the host processor, while GPU execution uses a compatible NVIDIA GPU with CUDA. Executables are available for Windows and Linux. Windows examples typically use BAT scripts; Linux examples use shell scripts or equivalent commands. These scripts show the complete preparation, simulation and post-processing sequence.</p>
-<p>For executable selection, command-line options, hardware requirements and Multi-GPU execution, see <a href="../cpu-gpu-multigpu/">CPU, GPU and Multi-GPU Execution</a>.</p>
+<p>GenCase prepares the initial conditions for your simulation; DualSPHysics then runs the simulation, on the CPU or on an NVIDIA GPU with CUDA. For the choice of executable, the command-line options, and Multi-GPU execution, see <a href="../cpu-gpu-multigpu/">CPU, GPU and Multi-GPU execution</a>.</p>
 <h3 id="the-solver">The solver<a class="headerlink" href="#the-solver" title="Link to this heading">&para;</a></h3>
-<p>The <strong>DualSPHysics</strong> executable reads the files written by GenCase and simulates the flow. It comes in two versions:</p>
+<p>The <strong>DualSPHysics</strong> executable reads the files written by GenCase, and starts executing the simulation pipeline. It comes in two versions:</p>
 <table>
 <thead>
 <tr>
@@ -5243,8 +5350,6 @@
 </tr>
 </tbody>
 </table>
-<p>These are the executable names in the v6.0 package. The GPU scripts define both CPU and GPU executables but invoke the GPU one. CPU and GPU availability does not establish identical numerical results or a fixed speedup. Check feature compatibility and assess numerical agreement and runtime for the intended case, software build and hardware.</p>
-<p>The solver takes the case name (as written by GenCase, without extension) and the output folder:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows</label><label for="__tabbed_2_2">Linux</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -5257,7 +5362,7 @@
 </div>
 </div>
 </div>
-<p><code>-gpu</code> selects the graphics card. For CPU execution, choose the CPU launch script and corresponding CPU executable listed above. While it runs, the solver prints its progress in the terminal: the simulated time reached, the number of particles, and an estimate of the remaining run time.</p>
+<p><code>-gpu</code> selects the graphics card; for the CPU, use the CPU executable instead. While it runs, the solver prints its progress, which includes the simulated time up to that point, the number of particles, and an estimate of the remaining run time.</p>
 <p>The results are written to <code>Dambreak2D_out/</code>:</p>
 <table>
 <thead>
@@ -5269,32 +5374,32 @@
 <tbody>
 <tr>
 <td><code>data/Part_0000.bi4</code>, <code>Part_0001.bi4</code>, …</td>
-<td>the state of all particles at each output time (one file per saved instant)</td>
+<td>A snapshot of the state of all particles at each output time</td>
 </tr>
 <tr>
 <td><code>data/PartOut_000.obi4</code></td>
-<td>excluded particles, including those outside the permitted domain or density limits</td>
+<td>The particles excluded during the run, for leaving the domain or the density limits</td>
 </tr>
 <tr>
 <td><code>Run.out</code></td>
-<td>the solver's log: configuration, progress, warnings, total run time</td>
+<td>The log of the solver</td>
 </tr>
 <tr>
 <td><code>Run.csv</code>, <code>RunPARTs.csv</code></td>
-<td>overall run summary and per-PART statistics, in table form</td>
+<td>Summary of the run, and statistics at each output time</td>
 </tr>
 <tr>
-<td><code>GaugesSWL_Swl_z003.csv</code>, <code>gaugesvtks/GaugesSWL_Swl_z003_####.vtk</code></td>
-<td>horizontal front-position measurements and per-output VTK gauge points, enabled by the case XML</td>
+<td><code>GaugesSWL_Swl_z003.csv</code>, <code>gaugesvtks/</code></td>
+<td>The readings of the gauge defined in the XML</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition tip">
 <p class="admonition-title">Command-line options</p>
-<p>Run the solver with <code>-h</code> to list every option it accepts. Many parameters of the XML file (for example the simulated time or the formulation options) can be overridden from the command line. This is handy for quick tests without editing the case.</p>
+<p>Run the solver with <code>-h</code> to list all its options. Many parameters of the XML file, for example the simulated time, can be overridden from the command line, which is handy for quick tests without editing the case.</p>
 </div>
 <h3 id="the-batch-files">The batch files<a class="headerlink" href="#the-batch-files" title="Link to this heading">&para;</a></h3>
-<p>Typing these commands by hand every time would be tedious, and the post-processing steps add many more. The final v6.0 distribution therefore includes <strong>batch files</strong> for this case that run the chain. Their names tell you the system (<code>w…_win64</code> for Windows, <code>x…_linux64</code> for Linux) and the processor they use:</p>
+<p>Typing these commands every time would be tedious, and when you count the post-processing pipeline, it can become quite time consuming. Each case therefore comes with <strong>launch scripts</strong> (batch files on Windows, shell scripts on Linux) that run the whole chain. You can find them as separated <code>w…_win64</code> for Windows, <code>x…_linux64</code> for Linux, and the hardware they evoke:</p>
 <table>
 <thead>
 <tr>
@@ -5326,15 +5431,14 @@
 </tr>
 </tbody>
 </table>
-<p>Choose the Windows or Linux script for your platform, then CPU or GPU for your hardware. Run it from <code>DualSPHysics_v6.0/examples/benchmarks/00_GettingStarted/</code>, retaining the package layout.</p>
-<p>A batch file is a plain text file: open it in any text editor to read or change it. The available GPU scripts follow the structure below, in five blocks. The excerpts are from <code>xDambreak2D_linux64_GPU.sh</code>; the Windows GPU BAT uses <code>set name=...</code> instead of <code>export name=...</code>, and <code>%name%</code> instead of <code>${name}</code>.</p>
+<p>A launch script is a plain text file, and you can open it in any text editor to read or change it. All scripts have the same five blocks. The excerpts below are from <code>xDambreak2D_linux64_GPU.sh</code>; the Windows scripts use <code>set name=...</code> instead of <code>export name=...</code>, and <code>%name%</code> instead of <code>${name}</code>.</p>
 <h4 id="1-case-name-and-output-folders">1. Case name and output folders<a class="headerlink" href="#1-case-name-and-output-folders" title="Link to this heading">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>Dambreak2D
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">dirout</span><span class="o">=</span><span class="si">${</span><span class="nv">name</span><span class="si">}</span>_out
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">diroutdata</span><span class="o">=</span><span class="si">${</span><span class="nv">dirout</span><span class="si">}</span>/data
 </span></code></pre></div>
-<p><code>name</code> must match the definition file (<code>Dambreak2D_Def.xml</code>). All results go to <code>Dambreak2D_out/</code>, with the particle data in its <code>data/</code> subfolder.</p>
-<h4 id="2-where-the-executables-are">2. Where the executables are<a class="headerlink" href="#2-where-the-executables-are" title="Link to this heading">&para;</a></h4>
+<p><code>name</code> needs to match the definition file (<code>Dambreak2D_Def.xml</code>). All results go to <code>Dambreak2D_out/</code>, with the particle data in its <code>data/</code> subfolder.</p>
+<h4 id="2-where-the-programs-are">2. Where the programs are<a class="headerlink" href="#2-where-the-programs-are" title="Link to this heading">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">dirbin</span><span class="o">=</span>../../../bin/linux
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="si">${</span><span class="nv">LD_LIBRARY_PATH</span><span class="si">}</span>:<span class="si">${</span><span class="nv">dirbin</span><span class="si">}</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">gencase</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">dirbin</span><span class="si">}</span><span class="s2">/GenCase_linux64&quot;</span>
@@ -5343,15 +5447,15 @@
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">partvtk</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">dirbin</span><span class="si">}</span><span class="s2">/PartVTK_linux64&quot;</span>
 </span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nb">export</span><span class="w"> </span><span class="nv">measuretool</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">dirbin</span><span class="si">}</span><span class="s2">/MeasureTool_linux64&quot;</span>
 </span></code></pre></div>
-<p><code>dirbin</code> points to the folder with the programs, relative to the case folder. If you copy a case to another location, this is the line to update.</p>
+<p><code>dirbin</code> points to the folder with the executable, relative to the case folder. If you copy a case to another location, you may need to update this line.</p>
 <h4 id="3-what-to-do-if-results-already-exist">3. What to do if results already exist<a class="headerlink" href="#3-what-to-do-if-results-already-exist" title="Link to this heading">&para;</a></h4>
-<p>If <code>Dambreak2D_out/</code> already exists, the batch file stops and asks:</p>
+<p>If the folder <code>Dambreak2D_out/</code> already exists, the script stops and asks:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>The folder &quot;Dambreak2D_out&quot; already exists. Choose an option.
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  [1]- Delete it and continue.
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  [2]- Execute post-processing.
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>  [3]- Abort and exit.
 </span></code></pre></div>
-<p>Option <strong>2</strong> is worth remembering: it keeps the simulation results and only reruns the post-processing, for example after you have changed which variables PartVTK writes.</p>
+<p>Option <strong>2</strong> is worth remembering becasue it keeps the simulation results, and lets you run the post-processing again, for example after you have edited the post-process line commands. Also, you can run the post process while DualSPHysics is still computing.</p>
 <h4 id="4-pre-processing-and-simulation">4. Pre-processing and simulation<a class="headerlink" href="#4-pre-processing-and-simulation" title="Link to this heading">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="si">${</span><span class="nv">gencase</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">name</span><span class="si">}</span>_Def<span class="w"> </span><span class="si">${</span><span class="nv">dirout</span><span class="si">}</span>/<span class="si">${</span><span class="nv">name</span><span class="si">}</span><span class="w"> </span>-save:all
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$?</span><span class="w"> </span>-ne<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span>fail<span class="p">;</span><span class="w"> </span><span class="k">fi</span>
@@ -5359,22 +5463,22 @@
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="si">${</span><span class="nv">dualsphysicsgpu</span><span class="si">}</span><span class="w"> </span>-gpu<span class="w"> </span><span class="si">${</span><span class="nv">dirout</span><span class="si">}</span>/<span class="si">${</span><span class="nv">name</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">dirout</span><span class="si">}</span>
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$?</span><span class="w"> </span>-ne<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span>fail<span class="p">;</span><span class="w"> </span><span class="k">fi</span>
 </span></code></pre></div>
-<p>These are exactly the two commands of the previous sections. The line after each one checks whether the program finished successfully, and stops the whole chain if it did not. That way a GenCase error is never followed by a meaningless simulation.</p>
+<p>These are the two commands presented during the previous sections. The line after each command checks whether the program finished successfully, and stops the whole chain if it did not. This allows you to immediately visualize the failing message, and deploy the correct remedy.</p>
 <h4 id="5-post-processing">5. Post-processing<a class="headerlink" href="#5-post-processing" title="Link to this heading">&para;</a></h4>
-<p>The GPU scripts call PartVTK and PartVTKOut to write <code>particles/</code>, then IsoSurface to write <code>surface/</code>. They do not call MeasureTool, ComputeForces or FlowTool merely because executable variables are defined. Both GPU scripts use <code>-saveslice</code> with the <code>surface/Slices</code> prefix to request <code>Slices_####.vtk</code>; neither requests a separate <code>Surface_####.vtk</code> series. Runtime <code>gaugesvtks/</code> and the gauge CSV are written by the solver, not these post-processing calls. These commands are explained in the next section.</p>
+<p>The Dambreak 2D scripts call PartVTK and PartVTKOut to write <code>particles/</code>, and IsoSurface to write the slices of the free surface to <code>surface/</code>. The gauge readings are written by the solver at runtime.</p>
 <div class="admonition tip">
-<p class="admonition-title">Adapting a batch file to your own case</p>
-<p>The easiest way to set up a new case is to copy an example folder and change:</p>
+<p class="admonition-title">Adapting a launch script to your own case</p>
+<p>The easiest way to set up a new case is to copy an example folder, and change:</p>
 <ol>
 <li><code>name</code>, to match your <code>_Def.xml</code> file;</li>
 <li><code>dirbin</code>, if the folder has moved relative to <code>bin/</code>;</li>
-<li>the post-processing commands: delete those you do not need and adjust the options of the others (particle types, <code>mk</code> values, measurement points).</li>
+<li>the post-processing commands: delete those you do not need, and adjust the options of the others (particle types, <code>mk</code> values, measuring points).</li>
 </ol>
-<p>On clusters, the same commands go into the job submission script. See the notes on cluster machines in <a href="../getting_started/#install-dualsphysics">Run Your First Simulation</a>.</p>
+<p>On clusters, the same commands go into the job submission script.</p>
 </div>
 <hr />
 <h2 id="post-processing">Post-processing<a class="headerlink" href="#post-processing" title="Link to this heading">&para;</a></h2>
-<p>The solver's output, <code>data/Part_####.bi4</code>, is complete but not directly usable. The post-processing tools read it and extract what you need.</p>
+<p>The output of the solver, <code>data/Part_####.bi4</code>, is complete but not directly usable. The post-processing tools read it, and extract what you need.</p>
 <h3 id="the-tools">The tools<a class="headerlink" href="#the-tools" title="Link to this heading">&para;</a></h3>
 <table>
 <thead>
@@ -5387,54 +5491,54 @@
 <tbody>
 <tr>
 <td><strong>PartVTK</strong></td>
-<td>converts particles to VTK or CSV, with a choice of particles and variables</td>
+<td>Converts particles to VTK or CSV, with a choice of particles and variables</td>
 <td><code>particles/PartFluid_####.vtk</code></td>
 </tr>
 <tr>
 <td><strong>PartVTKOut</strong></td>
-<td>the same for particles that left the domain</td>
+<td>The same, for the particles excluded during the run</td>
 <td><code>particles/PartFluidOut_####.vtk</code></td>
 </tr>
 <tr>
 <td><strong>BoundaryVTK</strong></td>
-<td>writes the geometry of moving and floating boundaries at each output time</td>
+<td>Writes the geometry of moving and floating boundaries at each output time</td>
 <td>surface <code>.vtk</code> files</td>
 </tr>
 <tr>
 <td><strong>MeasureTool</strong></td>
-<td>interpolates velocity, pressure or free-surface elevation at chosen points (numerical gauges)</td>
+<td>Interpolates velocity, pressure, or free-surface elevation at chosen points (numerical gauges)</td>
 <td><code>.csv</code> time series, <code>.vtk</code> points</td>
 </tr>
 <tr>
 <td><strong>ComputeForces</strong></td>
-<td>computes the force exerted by the fluid on a group of boundary particles</td>
+<td>Computes the force of the fluid on a group of boundary particles</td>
 <td><code>.csv</code> time series</td>
 </tr>
 <tr>
 <td><strong>FloatingInfo</strong></td>
-<td>reports the motion of floating bodies: position, velocity, rotation</td>
+<td>Reports the motion of floating bodies: position, velocity, rotation</td>
 <td><code>.csv</code> time series</td>
 </tr>
 <tr>
 <td><strong>IsoSurface</strong></td>
-<td>builds the free surface as a surface mesh, and slices through it</td>
-<td><code>surface/Surface_####.vtk</code></td>
+<td>Builds the free surface as a surface mesh, or slices through it</td>
+<td><code>surface/Surface_####.vtk</code>, <code>surface/Slices_####.vtk</code></td>
 </tr>
 <tr>
 <td><strong>FlowTool</strong></td>
-<td>counts particles and flow through user-defined boxes</td>
+<td>Counts particles and flow through user-defined boxes</td>
 <td><code>.csv</code>, <code>.vtk</code></td>
 </tr>
 <tr>
 <td><strong>TracerParts</strong></td>
-<td>follows the trajectories of selected particles</td>
+<td>Follows the trajectories of selected particles</td>
 <td><code>.vtk</code> lines</td>
 </tr>
 </tbody>
 </table>
 <p>Every tool prints the full list of its options when run with <code>-h</code>.</p>
 <h3 id="running-a-post-processing-tool">Running a post-processing tool<a class="headerlink" href="#running-a-post-processing-tool" title="Link to this heading">&para;</a></h3>
-<p>All tools share the same pattern: <code>-dirdata</code> says where the particle data are, and one or more <code>-save...</code> options say what to write. After running GenCase and the solver, the Dam Break GPU scripts convert the generated fluid particles to VTK. The following commands expand their variables so you can run them manually from <code>DualSPHysics_v6.0/examples/benchmarks/00_GettingStarted/</code>; they require <code>Dambreak2D_out/data/</code>, which is created by the solver, not supplied as an input:</p>
+<p>All tools share the same pattern: <code>-dirdata</code> says where the particle data is, and one or more <code>-save...</code> options say what to write. After the run, this command converts the fluid particles to VTK, as the Dambreak 2D scripts do:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Windows</label><label for="__tabbed_3_2">Linux</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -5457,50 +5561,47 @@
 <tbody>
 <tr>
 <td><code>-dirdata Dambreak2D_out/data</code></td>
-<td>read the particle data from this folder</td>
+<td>Read the particle data from this folder</td>
 </tr>
 <tr>
 <td><code>-savevtk .../PartFluid</code></td>
-<td>write VTK files named <code>PartFluid_0000.vtk</code>, <code>PartFluid_0001.vtk</code>, …</td>
+<td>Write VTK files named <code>PartFluid_0000.vtk</code>, <code>PartFluid_0001.vtk</code>, …</td>
 </tr>
 <tr>
 <td><code>-onlytype:-all,+fluid</code></td>
-<td>start from no particles (<code>-all</code>), then include fluid particles (<code>+fluid</code>); both GPU scripts use this option</td>
+<td>Start from no particles (<code>-all</code>), then add the fluid particles (<code>+fluid</code>)</td>
 </tr>
 <tr>
 <td><code>-vars:+idp,+vel,+rhop,+press,+vor,+energy</code></td>
-<td>include particle ID, velocity, density, pressure, vorticity and energy variables, as requested in both GPU scripts</td>
+<td>Write the particle id, velocity, density, pressure, vorticity, and energy</td>
 </tr>
 </tbody>
 </table>
-<p>The particle selection reads left to right: <code>-all</code> removes everything, then each <code>+</code> adds a group back. The available groups are <code>all</code>, <code>bound</code>, <code>fixed</code>, <code>moving</code>, <code>floating</code> and <code>fluid</code>. Particles can also be selected by marker (<code>-onlymk:</code>), by position (<code>-onlypos:</code>) or by velocity (<code>-onlyvel:</code>).</p>
-<p>Two more options are worth knowing from the start:</p>
-<ul>
-<li><code>-vars:</code> chooses the variables written with each particle, for example <code>-vars:+idp,+vel,+rhop,+press</code> for particle id, velocity, density and pressure. Fewer variables make smaller files.</li>
-<li><code>-savecsv</code> writes a table instead of VTK files, ready to open in Python or Excel.</li>
-</ul>
-<h3 id="visualising-the-results-in-paraview">Visualising the results in ParaView<a class="headerlink" href="#visualising-the-results-in-paraview" title="Link to this heading">&para;</a></h3>
-<p><a href="https://www.paraview.org">ParaView</a> is a free, open-source visualisation program that reads VTK files directly. The steps below show the Dam Break particles coloured by velocity.</p>
+<p>The particle selection reads from left to right: <code>-all</code> removes the default options, and each <code>+</code> adds a group back. The groups are <code>all</code>, <code>bound</code>, <code>fixed</code>, <code>moving</code>, <code>floating</code>, and <code>fluid</code>. Particles can also be selected by marker (<code>-onlymk:</code>), by position (<code>-onlypos:</code>), or by velocity (<code>-onlyvel:</code>). Fewer variables in <code>-vars:</code> make smaller files, and <code>-savecsv</code> writes a table instead of VTK files, ready to open in Python or Excel.</p>
+<h3 id="visualizing-the-results-in-paraview">Visualizing the results in ParaView<a class="headerlink" href="#visualizing-the-results-in-paraview" title="Link to this heading">&para;</a></h3>
+<p><a href="https://www.paraview.org" rel="noopener" target="_blank">ParaView</a> is a free, open-source visualization program that reads VTK files directly. The steps below show the Dambreak 2D particles colored by velocity.</p>
 <p><strong>1. Load the particles.</strong>
-<strong>File → Open</strong>, go to <code>Dambreak2D_out/particles/</code> and select <code>PartFluid_..vtk</code>. ParaView groups the numbered files into a single time series. Click <strong>Apply</strong> in the Properties panel.</p>
+<strong>File → Open</strong>, go to <code>Dambreak2D_out/particles/</code>, and select <code>PartFluid_..vtk</code>. ParaView groups the numbered files into one time series. Click <strong>Apply</strong> in the Properties panel.</p>
 <!-- clip: docs/assets/images/user_guide/paraview/pv_open_series.gif -->
 
-<p><strong>2. Colour by velocity.</strong>
-In the toolbar, change the colouring from <em>Solid Color</em> to <strong>Vel</strong>. Click <em>Rescale to Data Range</em> if the colours look washed out.</p>
+<p><strong>2. Color by velocity.</strong>
+In the toolbar, change the coloring from <em>ID</em> to <strong>Vel</strong>. Click <em>Rescale to Data Range</em> if the colors look saturated.</p>
 <!-- clip: docs/assets/images/user_guide/paraview/pv_colour_by_velocity.gif -->
 
 <p><strong>3. Show the tank.</strong>
-Open <code>Dambreak2D_out/Dambreak2D_Bound.vtk</code> (written by GenCase) and click <strong>Apply</strong>. The walls give the flow its context. In the Properties panel, lower their <em>Opacity</em> so they do not hide the fluid.</p>
+Open <code>Dambreak2D_out/particles/PartBound_..vtk</code>, and click <strong>Apply</strong>. In the Properties panel, lower its <em>Opacity</em>, so that the walls do not hide the fluid.</p>
 <p><strong>4. Play the simulation.</strong>
-Press <strong>Play</strong> in the toolbar at the top. The time shown in the toolbar is the simulated time.</p>
+Press <strong>Play</strong> in the toolbar.</p>
 <!-- clip: docs/assets/images/user_guide/paraview/pv_play_animation.gif -->
 
 <p><strong>5. Save an image or a video.</strong>
-<strong>File → Save Screenshot</strong> saves the current view; <strong>File → Save Animation</strong> saves every time step as images or as a video.</p>
+<strong>File → Save Screenshot</strong> saves the current view; <strong>File → Save Animation</strong> saves every output time as images or as a video.</p>
 <div class="admonition tip">
 <p class="admonition-title">Large simulations</p>
 <p>3-D simulations can have millions of particles per file. For a first look, write only the variables you need with <code>-vars:</code>, or only some output times with the <code>-first:</code> and <code>-last:</code> options of PartVTK.</p>
 </div>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Link to this heading">&para;</a></h2>
+<p><a href="../advanced/">Particles and spacing</a> explains the particle spacing, the smoothing length, and how walls are represented: the ideas behind every case definition.</p>
 
 
 
@@ -5521,7 +5622,7 @@ Press <strong>Play</strong> in the toolbar at the top. The time shown in the too
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 10, 2026 11:17:45 UTC">November 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 07:13:19 UTC">December 5, 2026</span>
   </span>
 
     
@@ -5557,7 +5658,7 @@ Press <strong>Play</strong> in the toolbar at the top. The time shown in the too
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../getting_started/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Run Your First Simulation">
+          <a href="../getting_started/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Getting started">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -5567,20 +5668,20 @@ Press <strong>Play</strong> in the toolbar at the top. The time shown in the too
                 Previous
               </span>
               <div class="md-ellipsis">
-                Run Your First Simulation
+                Getting started
               </div>
             </div>
           </a>
         
         
           
-          <a href="../cpu-gpu-multigpu/" class="md-footer__link md-footer__link--next" aria-label="Next: CPU, GPU and Multi-GPU Execution">
+          <a href="../advanced/" class="md-footer__link md-footer__link--next" aria-label="Next: Particles and spacing">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                CPU, GPU and Multi-GPU Execution
+                Particles and spacing
               </div>
             </div>
             <div class="md-footer__button md-icon">
