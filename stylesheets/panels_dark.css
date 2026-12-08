@@ -1,0 +1,15 @@
+/* ------------------------------------------------------------------
+   Getting-started panels in the dark (slate) scheme.
+   These panels are drawn with light colors. In dark mode they are inverted
+   as a whole (with the hue kept), and their images are inverted back, so
+   that photos and logos keep their original colors. The grid-alignment
+   panel (.ga-container) uses the theme variables directly and is not listed.
+   ------------------------------------------------------------------ */
+[data-md-color-scheme="slate"] :is(.workflow-container, .sph-scheme-container, .sph-gen-container, .sph-gif-container) {
+  filter: invert(1) hue-rotate(180deg);
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+[data-md-color-scheme="slate"] :is(.workflow-container, .sph-scheme-container, .sph-gen-container, .sph-gif-container) :is(img, video) {
+  filter: invert(1) hue-rotate(180deg);
+}
